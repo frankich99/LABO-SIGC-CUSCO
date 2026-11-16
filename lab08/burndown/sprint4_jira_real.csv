@@ -1,0 +1,24 @@
+clave,historia,resumen,responsable,estado_jira,story_points,epica,es_padre_dividida,cuenta_en_alcance
+SC-13,HU-10,Gestionar usuarios y roles,Carolay Ccama Enriquez,Por hacer,5,SC-7,no,si
+SC-14,HU-07,Registrar institución con logo,Aldo Yaranga Achahui,Por hacer,13,SC-7,si,no
+SC-16,HU-06,Crear capacitación,Noe Franklin Choquenaira Quispe,Por hacer,5,SC-8,no,si
+SC-18,HU-13,Iniciar sesión con DNI,Carolay Ccama Enriquez,Por hacer,3,SC-7,no,si
+SC-19,HU-01,Inscribirme a una capacitación usando mi DNI,Noe Franklin Choquenaira Quispe,Listo,8,SC-8,no,si
+SC-20,HU-03,Pasar asistencia escaneando un código QR,Aldo Yaranga Achahui,En curso,13,SC-9,si,no
+SC-21,HU-04,Registrar notas y calcular aprobación automáticamente,Noe Franklin Choquenaira Quispe,Por hacer,5,SC-10,no,si
+SC-22,HU-05,Generar y descargar certificado PDF con código QR,Noe Franklin Choquenaira Quispe,Por hacer,13,SC-11,si,no
+SC-23,HU-08,Verificar autenticidad de certificado mediante código QR,Noe Franklin Choquenaira Quispe,Por hacer,3,SC-11,no,si
+SC-24,HU-09,Tablero de control de ejecución del PDP e indicadores,Carolay Ccama Enriquez,Por hacer,5,SC-12,no,si
+SC-25,HU-02,Recibir correo de confirmación al inscribirme,Noe Franklin Choquenaira Quispe,Por hacer,2,SC-12,no,si
+SC-26,HU-12,Consultar catálogo público de cursos disponibles,Noe Franklin Choquenaira Quispe,Por hacer,3,SC-8,no,si
+SC-28,HU-07.1,"Registrar institución con RUC, razón social y logo",Carolay Ccama Enriquez,Por hacer,3,SC-7,no,si
+SC-31,HU-03.1,Generar QR dinámico por sesión,Aldo Yaranga Achahui,En curso,5,SC-9,no,si
+SC-32,HU-03.2,Registrar ingreso y salida con lector de DNI,Aldo Yaranga Achahui,En curso,5,SC-9,no,si
+SC-33,HU-03.3,Evitar marcaciones duplicadas y ver la lista de la sesión,Aldo Yaranga Achahui,En curso,3,SC-9,no,si
+SC-34,HU-05.1,Validar aptitud al certificado con umbral de asistencia,Noe Franklin Choquenaira Quispe,Por hacer,3,SC-11,no,si
+SC-35,HU-05.2,"Emitir certificado virtual con firma digital, QR y registro en el SGD",Noe Franklin Choquenaira Quispe,En curso,5,SC-11,no,si
+SC-36,HU-05.3,Emitir certificados en lote para todo un curso,Noe Franklin Choquenaira Quispe,Por hacer,5,SC-11,no,si
+SC-41,HU-14,Registrar el PDP anual y programar sus capacitaciones,Carolay Ccama Enriquez,En curso,4,SC-8,no,si
+SC-42,HU-15,Gestionar servidores por unidad orgánica y cargo,Carolay Ccama Enriquez,Por hacer,4,SC-7,no,si
+SC-43,HU-16,"Capacitaciones virtuales y externas con materiales, grabación y evaluación",Noe Franklin Choquenaira Quispe,Por hacer,5,SC-8,no,si
+SC-44,Spike,Integrar la API de RENIEC provista por la MDSJ,Noe Franklin Choquenaira Quispe,Por hacer,5,SC-7,no,si

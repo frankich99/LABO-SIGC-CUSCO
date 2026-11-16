@@ -1,0 +1,18 @@
+\section{Conclusiones}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{El Burndown expuso un problema que el tablero no mostraba.} Con los datos reales de Jira, el SC Sprint 4 tiene una línea real plana en 78~SP y un 9.3\,\% de cumplimiento. El gráfico permitió identificar tres causas concretas: sobrecompromiso (86~SP), doble conteo de 39~SP por historias padre ya divididas e historias que no se cerraron en Jira durante el sprint.
+    \item \textbf{La comparación ideal vs. real permite reaccionar a tiempo.} En el Sprint 5, la desviación superó el umbral de 6~SP el Día 4 y llegó a +11~SP el Día 5, cuando aún quedaba la mitad del sprint. Las acciones correctivas (escalar el bloqueo a la OTI de la MDSJ y aplicar \textit{swarming}) redujeron la brecha a +2~SP el Día 9.
+    \item \textbf{Cada desviación tuvo una causa identificable.} El salto hacia arriba correspondió a un aumento de alcance validado (firma digital de \texttt{SC-35}) y el tramo plano a una dependencia externa (lector de DNI de \texttt{SC-32}). La forma de la línea real basta para distinguir ambos casos.
+    \item \textbf{La velocidad orienta la planificación.} El Sprint 5 cerró 28~SP de 30 comprometidos (93.3\,\%). Ese valor, y no el compromiso del Sprint 4, debe usarse como techo para el Sprint 6.
+    \item \textbf{La actualización diaria es la condición para que la métrica sirva.} El libro de Excel con fórmulas y el script conectado a Jira reducen la actualización a registrar hechos, lo que hace sostenible el trabajo extra durante todo el sprint.
+\end{enumerate}
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\begin{enumerate}[leftmargin=*, label={[\arabic*]}]
+    \item Schwaber, K. y Sutherland, J. (2020). \textit{La Guía Scrum}. \url{https://scrumguides.org/}
+    \item Cohn, M. (2005). \textit{Agile Estimating and Planning}. Prentice Hall.
+    \item Atlassian. \textit{Burndown chart} (Agile Coach y documentación de Jira Software Cloud).
+    \item Laboratorios 05 y 06 del proyecto SIGC-CUSCO: estimación con Planning Poker y flujo Kanban en Jira. Repositorio \url{https://github.com/frankich99/LABO-SIGC-CUSCO}.
+\end{enumerate}

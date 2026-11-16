@@ -1,0 +1,153 @@
+\subsection{Parte 2: Construcción del gráfico}
+
+Para construir el Burndown se necesitan dos series de datos: los \textbf{días del sprint} y los \textbf{story points pendientes} al cierre de cada día. El gráfico se armó tres veces, cada una con un propósito distinto:
+
+\begin{enumerate}[leftmargin=*]
+    \item con los datos de ejemplo de la guía, para validar el procedimiento;
+    \item con los datos \textbf{reales} del \textit{SC Sprint 4} obtenidos de Jira el 16 de noviembre de 2026;
+    \item con el registro diario del \textit{SC Sprint 5}, replanificado a partir del análisis del Sprint 4.
+\end{enumerate}
+
+\subsubsection{Ejemplo de la guía}
+La guía entrega tres cortes: 30, 25 y 20 SP restantes en los días 1, 2 y 3. Suponiendo un sprint de 10 días con el Día 1 como punto de partida, la línea ideal baja $30/9 \approx 3.3$~SP por día, mientras que el equipo del ejemplo quema 5~SP por día.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Datos de ejemplo de la guía y su comparación con la línea ideal.}
+\label{tab:ejemplo}
+\begin{tabular}{C{1.4cm} C{3.0cm} C{2.6cm} C{3.2cm}}
+\toprule
+\textbf{Día} & \textbf{Puntos restantes} & \textbf{Línea ideal} & \textbf{Desviación} \\
+\midrule
+1 & 30 & 30.0 & \phantom{$-$}0.0 \\
+2 & 25 & 26.7 & $-$1.7 (adelanto) \\
+3 & 20 & 23.3 & $-$3.3 (adelanto) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.74\textwidth]{fig2_ejemplo_guia.png}
+    \caption{Burndown construido con los datos de ejemplo de la guía.}
+    \label{fig:ejemplo}
+\end{figure}
+
+\noindent Con ese ritmo (5~SP/día) el trabajo se terminaría el \textbf{Día 7}, tres días antes del cierre. Es el patrón C de la Figura~\ref{fig:patrones}: el equipo podría incorporar otra historia priorizada o revisar si las estimaciones estuvieron infladas.
+
+\subsubsection{Datos reales del SC Sprint 4 en Jira}
+\label{sec:sprint4}
+Se consultó el proyecto \texttt{SC} en Jira Software (tablero 136, sprint 283, \textit{SC Sprint 4}, del 26-oct al 09-nov-2026). Al 16-nov el sprint seguía \textbf{activo}, siete días después de su fecha de cierre, con 23 issues: 16 en \textit{Por hacer}, 6 en \textit{En curso} y 1 en \textit{Listo}.
+
+\begin{cajaalerta}{Hallazgo: alcance duplicado en Jira}
+Jira suma \textbf{125 SP} en el sprint, pero las historias padre \texttt{SC-14} (HU-07), \texttt{SC-20} (HU-03) y \texttt{SC-22} (HU-05), de 13~SP cada una y con la etiqueta \texttt{dividida}, conviven en el sprint con las sub-historias en que se refinaron en el Laboratorio 05 (\texttt{SC-28}, \texttt{SC-31} a \texttt{SC-36}). Esos \textbf{39 SP se cuentan dos veces}. El alcance real es de \textbf{86 SP}, y con ese valor se construyó el Burndown.
+\end{cajaalerta}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Estado real del SC Sprint 4 por integrante (Jira, 16-nov-2026).}
+\label{tab:sprint4}
+\begin{tabular}{P{4.9cm} C{1.3cm} C{1.9cm} C{2.0cm} C{1.6cm} C{1.5cm}}
+\toprule
+\textbf{Integrante} & \textbf{Issues} & \textbf{SP en Jira} & \textbf{SP sin duplicar} & \textbf{En curso} & \textbf{Listo} \\
+\midrule
+Choquenaira Quispe, Noe Franklin & 12 & 62 & 49 & 5 & 8 \\
+Yaranga Achahui, Aldo & 5 & 39 & 13 & 13 & 0 \\
+Ccama Enriquez, Carolay & 6 & 24 & 24 & 4 & 0 \\
+\midrule
+\textbf{Total} & \textbf{23} & \textbf{125} & \textbf{86} & \textbf{22} & \textbf{8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\textwidth]{fig3_sprint4_real_jira.png}
+    \caption{Burndown real del SC Sprint 4 reconstruido con los datos de Jira (alcance sin duplicados).}
+    \label{fig:sprint4}
+\end{figure}
+
+\IfFileExists{imagenes/captura_jira_burndown.png}{%
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{captura_jira_burndown.png}
+    \caption{Informe de Burndown del SC Sprint 4 generado por Jira Software (Informes $\rightarrow$ Burndown Chart).}
+    \label{fig:jira_burndown}
+\end{figure}}{}
+
+\noindent La línea real es \textbf{plana}: la única historia cerrada (\texttt{SC-19}, 8~SP) pasó a \textit{Listo} el 26-oct, antes de entrar al sprint, y no hubo otro cierre en todo el periodo. Según el historial de cambios de Jira, ninguna otra historia pasó a \textit{Listo} en todo el periodo, y la historia padre \texttt{SC-20} (HU-03) recién pasó a \textit{En curso} el 16-nov. Al cierre planificado quedaba una brecha de 78~SP.
+
+\subsubsection{Planificación del SC Sprint 5}
+Con lo aprendido en el Sprint 4, el equipo replanificó un sprint corto y realista con tres reglas: \textbf{(i)} no incluir historias padre ya divididas; \textbf{(ii)} terminar primero lo que ya está \textit{En curso} (principio de Kanban del Laboratorio 06: \textit{dejar de empezar y empezar a terminar}); \textbf{(iii)} comprometer alrededor de 10~SP por integrante. La velocidad de 8~SP del Sprint 4 no se usó como base porque refleja historias sin cerrar en Jira y no la capacidad real del equipo.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Sprint Backlog del SC Sprint 5 (16-nov al 27-nov-2026, 10 días hábiles).}
+\label{tab:backlog5}
+\begin{tabularx}{\textwidth}{P{1.2cm} P{1.4cm} Y P{3.3cm} C{1.0cm}}
+\toprule
+\textbf{Clave} & \textbf{HU} & \textbf{Historia de usuario} & \textbf{Responsable} & \textbf{SP} \\
+\midrule
+\texttt{SC-31} & HU-03.1 & Generar QR dinámico por sesión & Aldo Yaranga & 5 \\
+\texttt{SC-32} & HU-03.2 & Registrar ingreso y salida con lector de DNI & Aldo Yaranga & 5 \\
+\texttt{SC-33} & HU-03.3 & Evitar marcaciones duplicadas y ver la lista de la sesión & Aldo Yaranga & 3 \\
+\texttt{SC-34} & HU-05.1 & Validar aptitud al certificado con umbral de asistencia & Franklin Choquenaira & 3 \\
+\texttt{SC-35} & HU-05.2 & Emitir certificado virtual con firma digital, QR y registro en el SGD & Franklin Choquenaira & 5 \\
+\texttt{SC-41} & HU-14 & Registrar el PDP anual y programar sus capacitaciones & Carolay Ccama & 4 \\
+\texttt{SC-13} & HU-10 & Gestionar usuarios y roles & Carolay Ccama & 5 \\
+\midrule
+\multicolumn{4}{r}{\textbf{Compromiso inicial ($C$)}} & \textbf{30} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent El compromiso queda en 13~SP para Aldo, 8~SP para Franklin y 9~SP para Carolay. Franklin recibe menos carga comprometida porque, como líder técnico, asume la revisión de código del sprint y la coordinación con la OTI de la MDSJ. La línea ideal baja $C/N = 30/10 = 3$~SP por día.
+
+\subsubsection{Registro diario y Burndown del SC Sprint 5}
+
+\begin{cajainfo}{Origen de los datos del Sprint 5}
+El \textbf{Día 0} (compromiso de 30~SP y estados de las historias) corresponde a Jira al 16-nov-2026. Los \textbf{Días 1 a 10} son un \textbf{escenario simulado} construido para este laboratorio con eventos plausibles del proyecto. Por ejemplo, la re-estimación de \texttt{SC-35} a 8~SP ya está sugerida en la descripción de la historia en Jira. Durante el sprint, estas filas se reemplazan con el corte real de cada día (Sección~\ref{sec:extra}).
+\end{cajainfo}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Registro diario del SC Sprint 5: días del sprint y story points pendientes.}
+\label{tab:registro5}
+\begin{tabularx}{\textwidth}{C{0.6cm} C{1.2cm} C{1.1cm} C{1.3cm} C{1.4cm} C{0.9cm} C{1.6cm} Y}
+\toprule
+\textbf{Día} & \textbf{Fecha} & \textbf{SP hechos} & \textbf{Cambio alcance} & \textbf{Restantes (real)} & \textbf{Ideal} & \textbf{Desviación} & \textbf{Evento del Daily} \\
+\midrule
+0 & 16-nov & -- & -- & 30 & 30 & \phantom{+}0 & Sprint Planning: 7 historias, 30 SP. \\
+1 & 16-nov & 0 & 0 & 30 & 27 & +3 & Arranque; ninguna historia cerrada. \\
+2 & 17-nov & 3 & 0 & 27 & 24 & +3 & \texttt{SC-33} terminada. \\
+3 & 18-nov & 4 & 0 & 23 & 21 & +2 & \texttt{SC-41} terminada. \\
+\rowcolor{critFill} 4 & 19-nov & 0 & +3 & 26 & 18 & +8 & \texttt{SC-35} re-estimada de 5 a 8 SP (firma digital). \\
+\rowcolor{critFill} 5 & 20-nov & 0 & 0 & 26 & 15 & +11 & Bloqueo: \texttt{SC-32} espera el lector de DNI (OTI MDSJ). \\
+\rowcolor{critFill} 6 & 23-nov & 3 & 0 & 23 & 12 & +11 & \textit{Swarming} en revisión; \texttt{SC-34} terminada. \\
+\rowcolor{critFill} 7 & 24-nov & 5 & 0 & 18 & 9 & +9 & \texttt{SC-31} terminada. \\
+8 & 25-nov & 8 & 0 & 10 & 6 & +4 & \texttt{SC-35} terminada. \\
+9 & 26-nov & 5 & 0 & 5 & 3 & +2 & \texttt{SC-32} terminada tras recibir el lector. \\
+10 & 27-nov & 0 & 0 & 5 & 0 & +5 & Cierre: \texttt{SC-13} no terminada. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.99\textwidth]{fig4_burndown_sprint5.png}
+    \caption{Burndown Chart del SC Sprint 5: línea ideal vs. línea real con los eventos registrados en el Daily.}
+    \label{fig:sprint5}
+\end{figure}
+
+\subsubsection{Construcción en Excel}
+El libro \texttt{Burndown\_SIGC\_CUSCO\_Sprint5.xlsx} reproduce el gráfico con fórmulas, de modo que el equipo solo registra hechos y el resto se recalcula:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Hoja \textit{Backlog Sprint 5}:} SP planificados, SP finales y el \emph{día en que cada historia pasó a Listo} (dato de entrada).
+    \item \textbf{Hoja \textit{Burndown}:} para cada día calcula el alcance acumulado (\texttt{=\$B\$5+SUM(\$C\$11:C11)}), los SP terminados (\texttt{=SUMIFS(SP\_finales; Día\_terminado; "<="\&A11)}), los restantes, la línea ideal (\texttt{=\$B\$5*(1-A11/\$B\$4)}), la desviación y un semáforo (\textit{En ritmo}, \textit{Atrasado}, \textit{Crítico}) con formato condicional. Incluye el gráfico de líneas ideal vs. real y el de desviación diaria.
+    \item \textbf{Hoja \textit{Sprint 4 (Jira real)}:} los 23 issues exportados de Jira con los indicadores de alcance, duplicados y velocidad.
+\end{itemize}

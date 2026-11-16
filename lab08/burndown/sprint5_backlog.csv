@@ -1,0 +1,8 @@
+clave,historia,resumen,responsable,sp_planificados,sp_finales,dia_terminado,estado_final
+SC-31,HU-03.1,Generar QR dinámico por sesión,Aldo Yaranga Achahui,5,5,7,Listo
+SC-32,HU-03.2,Registrar ingreso y salida con lector de DNI,Aldo Yaranga Achahui,5,5,9,Listo
+SC-33,HU-03.3,Evitar marcaciones duplicadas y ver la lista de la sesión,Aldo Yaranga Achahui,3,3,2,Listo
+SC-34,HU-05.1,Validar aptitud al certificado con umbral de asistencia,Noe Franklin Choquenaira Quispe,3,3,6,Listo
+SC-35,HU-05.2,"Emitir certificado virtual con firma digital, QR y registro en el SGD",Noe Franklin Choquenaira Quispe,5,8,8,Listo
+SC-41,HU-14,Registrar el PDP anual y programar sus capacitaciones,Carolay Ccama Enriquez,4,4,3,Listo
+SC-13,HU-10,Gestionar usuarios y roles,Carolay Ccama Enriquez,5,5,,No terminado (vuelve al backlog)

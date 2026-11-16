@@ -1,0 +1,40 @@
+\section{Actividades}
+
+\subsection{Parte 1: Introducción al Burndown}
+
+\subsubsection{Qué mide}
+El Burndown Chart mide \textbf{cuánto trabajo comprometido falta por terminar} en cada día del sprint y si el ritmo actual permite cumplir el objetivo del sprint en la fecha fijada. En el SIGC-CUSCO la unidad de medida son los \textit{story points} estimados con Planning Poker en el Laboratorio 05 (escala de Fibonacci 1, 2, 3, 5, 8, 13). Se eligieron SP y no horas porque el backlog del proyecto ya está estimado en esa unidad en Jira y porque así la velocidad se compara directamente con las estimaciones.
+
+\subsubsection{Cómo se interpreta}
+La lectura se hace siempre comparando la línea real con la ideal. La Figura~\ref{fig:patrones} resume los cuatro patrones que el equipo debe reconocer en el Daily, y la Tabla~\ref{tab:interpretacion} indica la acción que corresponde a cada uno.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\textwidth]{fig1_patrones_burndown.png}
+    \caption{Patrones típicos de un Burndown Chart (ejemplos didácticos con un compromiso de 30 SP en 10 días).}
+    \label{fig:patrones}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Guía de interpretación del Burndown adoptada por el equipo.}
+\label{tab:interpretacion}
+\begin{tabularx}{\textwidth}{P{3.6cm} Y Y}
+\toprule
+\textbf{Lo que se observa} & \textbf{Qué significa} & \textbf{Qué hace el equipo} \\
+\midrule
+Real sobre la ideal o muy cerca & Ritmo sostenible; el compromiso es realista. & Mantener el WIP y seguir cerrando historias. \\
+\addlinespace[0.1cm]
+Real \textbf{por encima} de la ideal & Atraso: con el ritmo actual quedará trabajo sin terminar. & Revisar bloqueos en el Daily; si la brecha supera el umbral, aplicar \textit{swarming} o renegociar alcance con el PO. \\
+\addlinespace[0.1cm]
+Real \textbf{por debajo} de la ideal & Adelanto: historias sobreestimadas o tareas más simples de lo previsto. & Tomar la siguiente historia priorizada y recalibrar estimaciones en la Retrospective. \\
+\addlinespace[0.1cm]
+Tramo \textbf{plano} & Ninguna historia se cerró: bloqueo, trabajo a medio hacer o Jira sin actualizar. & Identificar el impedimento ese mismo día; el Scrum Master lo escala (p.~ej., a la OTI de la MDSJ). \\
+\addlinespace[0.1cm]
+\textbf{Salto hacia arriba} & Se agregó trabajo o se re-estimó una historia durante el sprint. & Registrar la causa; evitar cambios de alcance no negociados. \\
+\addlinespace[0.1cm]
+Caída brusca al final & Historias cerradas en bloque al último momento (``efecto acantilado''). & Dividir historias grandes y cerrarlas apenas cumplan la DoD. \\
+\bottomrule
+\end{tabularx}
+\end{table}

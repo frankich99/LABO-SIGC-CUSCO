@@ -1,0 +1,64 @@
+\section{Objetivo}
+
+Monitorear el avance del sprint del proyecto \textbf{SIGC-CUSCO} mediante métricas ágiles, en particular el \textbf{Burndown Chart}. Para ello se construye el gráfico a partir de los \textit{story points} registrados en \textbf{Jira Software}, se compara la línea ideal con la real, se detectan las desviaciones con sus causas y se calcula la \textbf{velocidad del equipo} para planificar el siguiente sprint.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}[leftmargin=*]
+    \item Explicar qué mide el Burndown Chart y cómo se interpretan sus patrones típicos.
+    \item Construir el gráfico con los datos de ejemplo de la guía, con los datos reales del \textit{SC Sprint 4} en Jira y con el seguimiento diario del \textit{SC Sprint 5}.
+    \item Comparar la línea ideal con la real y detectar las desviaciones, el día en que ocurren y la acción correctiva que corresponde a cada una.
+    \item Dejar un mecanismo de actualización diaria (Excel con fórmulas y un script conectado a Jira) para el trabajo extra.
+\end{enumerate}
+
+\section{Fundamento teórico}
+
+\subsection{Métricas ágiles}
+Las métricas ágiles son indicadores que le permiten al equipo Scrum \emph{inspeccionar y adaptar} su forma de trabajar a partir de datos y no de impresiones. No miden la productividad individual. Hacen visible el estado del trabajo comprometido para tomar decisiones a tiempo en el \textit{Daily Scrum}, la \textit{Sprint Review} y la \textit{Retrospective}. Las más usadas en Scrum son el Burndown Chart, el Burnup Chart, la velocidad y la tasa de cumplimiento del compromiso.
+
+\subsection{Burndown Chart}
+El Burndown Chart (gráfico de trabajo restante) representa en el eje horizontal los \textbf{días del sprint} y en el eje vertical el \textbf{trabajo pendiente}, expresado aquí en \textit{story points} (SP). Contiene dos líneas:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Línea ideal:} recta que va del compromiso inicial $C$ hasta cero en el último día $N$. Representa un ritmo constante:
+    \begin{equation}
+        I(d) = C\left(1 - \frac{d}{N}\right), \qquad d = 0, 1, \dots, N
+    \end{equation}
+    \item \textbf{Línea real:} SP que faltan al cierre de cada día. Baja solo cuando una historia llega a \textit{Listo} (cumple la \textit{Definition of Done}) y sube si se agrega o re-estima trabajo:
+    \begin{equation}
+        R(d) = C + \Delta A(d) - T(d)
+    \end{equation}
+    donde $\Delta A(d)$ es el cambio de alcance acumulado y $T(d)$ los SP terminados hasta el día $d$.
+\end{itemize}
+
+\noindent La \textbf{desviación} de cada día es la diferencia entre ambas líneas. Si es positiva, el equipo va atrasado; si es negativa, va adelantado:
+\begin{equation}
+    D(d) = R(d) - I(d)
+\end{equation}
+
+\subsection{Velocidad del equipo}
+La velocidad ($V$) es la cantidad de SP que el equipo lleva a \textit{Listo} en un sprint. Las historias a medio hacer no suman. Sirve para dimensionar el compromiso del siguiente sprint con datos históricos:
+\begin{equation}
+    V = \sum_{h \,\in\, \text{Listo}} SP_h \qquad\qquad \text{Cumplimiento} = \frac{V}{C}
+\end{equation}
+
+\subsection{Seguimiento del progreso}
+El seguimiento consiste en actualizar el Burndown \textbf{todos los días} (idealmente al terminar el Daily) y reaccionar cuando la línea real se separa de la ideal. Un gráfico que no se actualiza a diario, o en el que las historias no se cierran en Jira, deja de mostrar el estado real del sprint. Este problema se observó en el Sprint 4 del proyecto (Sección~\ref{sec:sprint4}).
+
+\section{Herramientas}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Herramientas utilizadas en el laboratorio.}
+\label{tab:herramientas}
+\begin{tabularx}{\textwidth}{P{3.4cm} Y}
+\toprule
+\textbf{Herramienta} & \textbf{Uso en el laboratorio} \\
+\midrule
+\textbf{Jira Software Cloud} & Fuente de los datos: proyecto \texttt{SC} (SIGC-CUSCO), tablero 136, sprints 283 (\textit{SC Sprint 4}) y Sprint 5. Estados, \textit{story points} (campo \textit{Story point estimate}) e historial de transiciones. \\
+\textbf{Microsoft Excel} & Libro \texttt{Burndown\_SIGC\_CUSCO\_Sprint5.xlsx}: backlog del sprint, registro diario, fórmulas de línea ideal, desviación y semáforo, y gráficos nativos. \\
+\textbf{Python (matplotlib)} & Generación reproducible de las figuras del informe y script de actualización diaria desde la API REST de Jira. \\
+\textbf{\LaTeX} & Redacción del informe con el formato institucional de los laboratorios anteriores. \\
+\bottomrule
+\end{tabularx}
+\end{table}

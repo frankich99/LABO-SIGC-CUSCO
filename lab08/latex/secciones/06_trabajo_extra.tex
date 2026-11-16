@@ -1,0 +1,39 @@
+\section{Trabajo extra: actualizar el gráfico diariamente}
+\label{sec:extra}
+
+El Burndown solo sirve si refleja el estado del día. El problema principal del Sprint 4 fue justamente que las historias no se cerraron en Jira a medida que avanzaba el trabajo. Por eso el equipo adoptó un protocolo diario, apoyado en dos herramientas: el libro de Excel y un script que lee el sprint directamente desde Jira.
+
+\subsection{Protocolo diario del equipo}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Antes del Daily (cada integrante):} mover en Jira sus historias al estado real. Una historia pasa a \textit{Listo} solo si cumple la \textit{Definition of Done} (código revisado, pruebas aprobadas, criterios de aceptación verificados).
+    \item \textbf{Durante el Daily (10 min):} el Scrum Master proyecta el Burndown y el equipo lee la desviación del día con la guía de la Tabla~\ref{tab:interpretacion}.
+    \item \textbf{Al cerrar el Daily:} se ejecuta el script de actualización, que guarda el corte del día y redibuja el gráfico. En el Excel se anota el día de cierre de cada historia y el evento del Daily.
+    \item \textbf{Regla de alerta:} si la desviación supera 6~SP (20\,\% del compromiso) dos días seguidos, el equipo aplica \textit{swarming} o renegocia alcance con el Product Owner ese mismo día.
+\end{enumerate}
+
+\subsection{Script de actualización desde Jira}
+El script \path{scripts/actualizar_burndown.py} consulta el endpoint \path{/rest/agile/1.0/sprint/{id}/issue} de la API REST de Jira Software. Usa las mismas variables de entorno que \texttt{lab06/jira\_tool.py}. El token nunca se escribe en el código. Para cada corte:
+
+\begin{itemize}[leftmargin=*]
+    \item suma los SP de las historias del sprint y \textbf{excluye las historias padre con la etiqueta \texttt{dividida}}, para evitar el doble conteo detectado en el Sprint 4;
+    \item considera terminadas las historias cuya categoría de estado es \textit{done} (\textit{Listo});
+    \item guarda la fila del día en \texttt{burndown/registro\_diario\_jira.csv} (si se ejecuta dos veces el mismo día, reemplaza la fila) y redibuja \texttt{burndown/burndown\_actual.png} con la línea ideal calculada a partir de las fechas del sprint.
+\end{itemize}
+
+\begin{cajainfo}{Ejecución diaria}
+\small
+\texttt{export JIRA\_EMAIL="usuario@unsaac.edu.pe"}\\
+\texttt{export JIRA\_API\_TOKEN="<token personal de Atlassian>"}\\
+\texttt{python scripts/actualizar\_burndown.py --sprint <id del Sprint 5>}\\[0.15cm]
+Salida de prueba con los datos del Sprint 4: \texttt{alcance 86 SP | terminados 8 SP | restantes 78 SP}. Padres divididos excluidos: \texttt{SC-14, SC-20, SC-22}.
+\end{cajainfo}
+
+\subsection{Evolución del gráfico día a día}
+La Figura~\ref{fig:actualizacion} muestra cómo se ve el Burndown del Sprint 5 en cuatro cortes del Daily. En el corte del Día 5 la alerta ya era visible: en ese momento todavía quedaba la mitad del sprint para reaccionar, y fue cuando el equipo decidió aplicar \textit{swarming}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.99\textwidth]{fig7_actualizacion_diaria.png}
+    \caption{Cortes diarios del Burndown del SC Sprint 5 (días 2, 5, 8 y 10).}
+    \label{fig:actualizacion}
+\end{figure}

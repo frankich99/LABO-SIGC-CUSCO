@@ -1,0 +1,49 @@
+% ==============================================================================
+% DOCUMENTO PRINCIPAL - LATEX
+% Laboratorio 08: Burndown Chart
+% Asignatura: Ingeniería de Software I - UNSAAC
+% Proyecto: Sistema Integral de Gestión de Capacitaciones (SIGC-CUSCO)
+% Autores: Choquenaira Quispe, Yaranga Achahui, Ccama Enriquez
+% ==============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\input{config/packages.tex}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% Portada Oficial UNSAAC
+\input{secciones/00_portada.tex}
+
+% Índice
+\newpage
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+{
+    \hypersetup{linkcolor=black}
+    \begin{spacing}{0.95}
+    \tableofcontents
+    \end{spacing}
+}
+\newpage
+\pagenumbering{arabic}
+
+% 1-3. Objetivo, fundamento teórico y herramientas
+\input{secciones/01_objetivo_fundamento.tex}
+
+% 4. Actividades
+\input{secciones/02_parte1_introduccion.tex}
+\input{secciones/03_parte2_construccion.tex}
+\input{secciones/04_parte3_analisis.tex}
+
+% 5. Entregables
+\input{secciones/05_entregables.tex}
+
+% 6. Trabajo extra
+\input{secciones/06_trabajo_extra.tex}
+
+% 7. Conclusiones y referencias
+\input{secciones/07_conclusiones.tex}
+
+\end{document}

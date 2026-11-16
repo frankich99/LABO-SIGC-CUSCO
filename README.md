@@ -7,6 +7,7 @@
 [![Documentación Lab 04](https://img.shields.io/badge/LaTeX-Lab_04_PDF-purple.svg)](lab04/Lab_04_Informe_SIGC_CUSCO.pdf)
 [![Documentación Lab 05](https://img.shields.io/badge/LaTeX-Lab_05_PDF-blue.svg)](lab05/Lab_05_Informe_SIGC_CUSCO.pdf)
 [![Documentación Lab 06](https://img.shields.io/badge/LaTeX-Lab_06_PDF-red.svg)](lab06/INFORME_LABORATORIO_06.pdf)
+[![Documentación Lab 08](https://img.shields.io/badge/LaTeX-Lab_08_PDF-teal.svg)](lab08/INFORME_LABORATORIO_08.pdf)
 
 ---
 
@@ -108,6 +109,13 @@ El sistema sustituye el uso desarticulado de hojas de cálculo de Excel, listas 
 LABO-SIGC-CUSCO/
 ├── README.md                          # Presentación oficial del repositorio y los laboratorios
 │
+├── lab08/                             # Laboratorio 08: Burndown Chart
+│   ├── INFORME_LABORATORIO_08.pdf     # Informe técnico oficial compilado (PDF)
+│   ├── Lab 8 ING. DE SOFTWARE.pdf     # Guía oficial del laboratorio
+│   ├── burndown/                      # Datos (Jira real + Sprint 5) y libro de Excel
+│   ├── scripts/                       # Gráficos, Excel y actualización diaria desde Jira
+│   └── latex/                         # Código fuente modular del informe
+│
 ├── lab05/                             # Laboratorio 05: Estimación con Planning Poker
 │   ├── Lab_05_Informe_SIGC_CUSCO.pdf  # Informe técnico oficial compilado (PDF)
 │   ├── Lab 5 ING. DE SOFTWARE.pdf     # Guía oficial del laboratorio
@@ -202,6 +210,44 @@ pdflatex -interaction=nonstopmode main.tex
 6. **Informe Técnico Final en LaTeX:**
    * Código fuente modular en [lab06/latex/](lab06/latex/).
    * Documento compilado con formato oficial de la UNSAAC: [lab06/INFORME_LABORATORIO_06.pdf](lab06/INFORME_LABORATORIO_06.pdf).
+
+---
+
+## 📉 Contenido del Laboratorio 08 (Burndown Chart y Métricas Ágiles)
+
+1. **Fundamento y Parte 1 — Introducción al Burndown:**
+   * Qué mide (story points pendientes por día del sprint) y cómo se interpreta: línea ideal `I(d) = C·(1 − d/N)`, línea real `R(d) = C + ΔA(d) − T(d)` y desviación `D(d) = R(d) − I(d)`.
+   * Guía visual de los cuatro patrones típicos (en ritmo, atrasado, adelantado, bloqueo/aumento de alcance) con la acción que corresponde a cada uno.
+2. **Parte 2 — Construcción del gráfico:**
+   * Ejemplo de la guía (30 → 25 → 20 SP): ritmo de 5 SP/día, terminaría el Día 7.
+   * **Datos reales de Jira (SC Sprint 4, sprint 283):** 23 issues; Jira suma 125 SP, pero **39 SP están duplicados** por historias padre ya divididas (`SC-14`, `SC-20`, `SC-22`). Alcance real: 86 SP, con solo 8 SP en *Listo*, así que el burndown sale plano en 78 SP.
+   * **SC Sprint 5 replanificado (16-nov al 27-nov):** 7 historias y 30 SP, sin padres duplicados y priorizando lo que ya estaba *En curso*. El Día 0 es dato real de Jira; los Días 1–10 son un **escenario simulado** para el laboratorio.
+   * Libro de Excel con fórmulas (`SUMIFS`, línea ideal, desviación, semáforo) y gráficos nativos: [`lab08/burndown/Burndown_SIGC_CUSCO_Sprint5.xlsx`](lab08/burndown/Burndown_SIGC_CUSCO_Sprint5.xlsx).
+3. **Parte 3 — Análisis:**
+   * Comparación ideal vs. real por fases (arranque, desviación crítica D4–D7 y recuperación).
+   * Desviaciones con causa raíz: re-estimación de `SC-35` (+3 SP, firma digital) y bloqueo de `SC-32` (lector de DNI de la OTI MDSJ). Desviación máxima de +11 SP; se corrigió con *swarming*.
+   * Velocidad: Sprint 4 = 8 SP (9.3 %); Sprint 5 = 28 SP (93.3 % del compromiso). Recomendación para el Sprint 6: comprometer como máximo 28 SP.
+4. **Trabajo Extra — Actualización diaria del gráfico:**
+   * Protocolo diario (Jira al día antes del Daily, lectura del Burndown y regla de alerta del 20 %).
+   * Script [`lab08/scripts/actualizar_burndown.py`](lab08/scripts/actualizar_burndown.py): lee el sprint desde la API de Jira, excluye los padres `dividida`, guarda el corte del día en CSV y redibuja el gráfico.
+5. **Informe Técnico Final en LaTeX:**
+   * Código fuente modular en [`lab08/latex/`](lab08/latex/).
+   * Documento compilado con formato oficial de la UNSAAC: [`lab08/INFORME_LABORATORIO_08.pdf`](lab08/INFORME_LABORATORIO_08.pdf).
+
+```bash
+# Regenerar figuras y Excel desde los CSV
+cd lab08
+python scripts/generar_graficos.py
+python scripts/crear_excel.py
+
+# Actualización diaria desde Jira (Trabajo extra)
+export JIRA_EMAIL="usuario@unsaac.edu.pe"
+export JIRA_API_TOKEN="<token personal>"
+python scripts/actualizar_burndown.py --sprint <id_sprint>
+
+# Compilar el informe
+cd latex && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+```
 
 ---
 

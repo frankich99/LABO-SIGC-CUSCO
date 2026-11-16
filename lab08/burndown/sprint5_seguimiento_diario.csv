@@ -1,0 +1,12 @@
+dia,fecha,sp_terminados_dia,cambio_alcance,sp_restantes,linea_ideal,fuente,evento
+0,2026-11-16,0,0,30,30,Jira (real),Sprint Planning: compromiso de 7 historias y 30 SP
+1,2026-11-16,0,0,30,27,Simulado,Arranque: SC-31/32/33/35/41 en curso; ninguna historia cerrada
+2,2026-11-17,3,0,27,24,Simulado,SC-33 terminada (antiduplicados)
+3,2026-11-18,4,0,23,21,Simulado,SC-41 terminada (registro anual del PDP)
+4,2026-11-19,0,3,26,18,Simulado,SC-35 re-estimada de 5 a 8 SP por la firma digital (aumento de alcance)
+5,2026-11-20,0,0,26,15,Simulado,Bloqueo: SC-32 espera el lector de DNI del auditorio (OTI MDSJ)
+6,2026-11-23,3,0,23,12,Simulado,Swarming en revisión; SC-34 terminada
+7,2026-11-24,5,0,18,9,Simulado,SC-31 terminada (QR dinámico)
+8,2026-11-25,8,0,10,6,Simulado,SC-35 terminada (certificado con firma y QR)
+9,2026-11-26,5,0,5,3,Simulado,SC-32 terminada tras recibir el lector de DNI
+10,2026-11-27,0,0,5,0,Simulado,Cierre: SC-13 no terminada; vuelve al Product Backlog

@@ -1,0 +1,91 @@
+\subsection{Parte 3: Análisis}
+
+\subsubsection{Comparación de la línea ideal con la real}
+En la Figura~\ref{fig:sprint5} la línea real del Sprint 5 queda \textbf{por encima de la ideal durante todo el sprint}. El recorrido tiene tres fases:
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Fases del SC Sprint 5 según la comparación ideal vs. real.}
+\label{tab:fases}
+\begin{tabularx}{\textwidth}{P{2.4cm} C{1.9cm} C{2.0cm} Y}
+\toprule
+\textbf{Fase} & \textbf{Días} & \textbf{Desviación} & \textbf{Lectura} \\
+\midrule
+Arranque & D0--D3 & +2 a +3 SP & Atraso normal: el primer día no se cierra nada porque las historias se cierran completas. La pendiente real (7~SP en D1--D3) es parecida a la ideal (9~SP). \\
+\addlinespace[0.1cm]
+Desviación crítica & D4--D7 & +8 a +11 SP & La línea sube (+3~SP de alcance) y luego queda plana (bloqueo). Durante cuatro días la brecha supera el umbral de 6~SP (20\,\% del compromiso). \\
+\addlinespace[0.1cm]
+Recuperación & D8--D10 & +2 a +5 SP & Tras el \textit{swarming} se cierran \texttt{SC-35} y \texttt{SC-32} (13~SP en dos días); la pendiente real es más pronunciada que la ideal, pero no alcanza para cerrar \texttt{SC-13}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Detección de desviaciones}
+La Figura~\ref{fig:desviacion} grafica $D(d) = R(d) - I(d)$ para cada día. El equipo fijó como \textbf{umbral de alerta} el 20\,\% del compromiso (6~SP). Si se supera dos días seguidos, se activa una acción correctiva.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\textwidth]{fig5_desviacion_diaria.png}
+    \caption{Desviación diaria del SC Sprint 5 respecto a la línea ideal.}
+    \label{fig:desviacion}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Desviaciones detectadas, causa raíz y acción correctiva.}
+\label{tab:desviaciones}
+\begin{tabularx}{\textwidth}{P{1.2cm} C{1.4cm} Y Y}
+\toprule
+\textbf{Día} & \textbf{Desv.} & \textbf{Causa raíz} & \textbf{Acción tomada} \\
+\midrule
+D4 & +8 SP & \textbf{Aumento de alcance:} \texttt{SC-35} pasó de 5 a 8~SP al incorporar la firma digital y el registro en el SGD que pidió la OTI de la MDSJ. & Se aceptó porque es un requisito validado (necesidad N6); se registró como cambio de alcance y se informó al PO. \\
+\addlinespace[0.1cm]
+D5 & +11 SP & \textbf{Bloqueo externo:} \texttt{SC-32} depende del lector de DNI del auditorio, que entrega la OTI. & El Scrum Master escaló el impedimento a la OTI; Aldo pasó a apoyar a \texttt{SC-31} mientras tanto. \\
+\addlinespace[0.1cm]
+D6--D7 & +11 / +9 SP & Trabajo acumulado en revisión: varias historias terminadas en código, pero sin pasar QA. & \textit{Swarming}: los tres integrantes revisaron código antes de iniciar algo nuevo; se cerraron \texttt{SC-34} y \texttt{SC-31}. \\
+\addlinespace[0.1cm]
+D10 & +5 SP & \texttt{SC-13} (Gestionar usuarios y roles) no llegó a la DoD. & Vuelve al Product Backlog con prioridad máxima para el Sprint 6; no se cierra a medias. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Alerta temprana.} En el Día 5 quedaban 26~SP en 5 días, es decir, hacía falta un ritmo de $26/5 = 5.2$~SP/día, mientras que el ritmo acumulado hasta entonces era de $7/5 = 1.4$~SP/día. El Burndown mostró el riesgo con cinco días de anticipación. Después de las acciones correctivas el ritmo subió a $21/5 = 4.2$~SP/día, insuficiente por $5 \times (5.2 - 4.2) = 5$~SP. Esos 5~SP son exactamente los de \texttt{SC-13}.
+
+\subsubsection{Velocidad del equipo}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.66\textwidth]{fig6_velocidad_equipo.png}
+    \caption{Comprometido vs. terminado por sprint (velocidad).}
+    \label{fig:velocidad}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Indicadores de velocidad y cumplimiento.}
+\label{tab:velocidad}
+\begin{tabularx}{\textwidth}{P{4.2cm} C{2.8cm} C{2.8cm} Y}
+\toprule
+\textbf{Indicador} & \textbf{Sprint 4 (Jira)} & \textbf{Sprint 5} & \textbf{Comentario} \\
+\midrule
+Compromiso inicial ($C$) & 86 SP & 30 SP & Sprint 4 sin duplicados. \\
+Cambio de alcance & -- & +3 SP & Re-estimación de \texttt{SC-35}. \\
+Velocidad ($V$) & 8 SP & 28 SP & Solo historias en \textit{Listo}. \\
+Cumplimiento $V/C$ & 9.3\,\% & 93.3\,\% & 84.8\,\% sobre el alcance final de 33~SP. \\
+Días en estado crítico & 8 de 10 & 4 de 10 & Desviación $>$ 20\,\% del compromiso. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Recomendación para el Sprint 6:} comprometer como máximo \textbf{28~SP}, la velocidad demostrada en el Sprint 5, empezando por \texttt{SC-13}, y reservar un margen para la integración con RENIEC (\textit{Spike} \texttt{SC-44}), que también depende de la MDSJ.
+
+\subsubsection{Lecciones del SC Sprint 4}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Sobrecompromiso:} 86~SP en un sprint de dos semanas para tres personas, casi tres veces lo que el equipo cerró después en el Sprint 5.
+    \item \textbf{Doble conteo:} las historias padre divididas siguen en el sprint e inflan el alcance a 125~SP. Deben sacarse del sprint o cerrarse como contenedores.
+    \item \textbf{Historias sin cerrar en Jira:} ninguna historia pasó a \textit{Listo} entre el 26-oct y el 16-nov. Aunque hubiera trabajo en curso, el Burndown no puede mostrar avance si las historias no se cierran en Jira.
+    \item \textbf{Sprint no cerrado a tiempo:} el sprint sigue activo después de su fecha de fin, lo que impide medir la velocidad. Los sprints 2 y 3 se cerraron el mismo día en que se abrieron, por lo que tampoco dan datos de velocidad.
+\end{enumerate}

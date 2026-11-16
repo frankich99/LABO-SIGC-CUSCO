@@ -1,0 +1,40 @@
+\section{Entregables}
+
+\subsection{Burndown Chart}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Burndown del SC Sprint 5} con línea ideal vs. real y eventos del Daily (Figura~\ref{fig:sprint5}), además del gráfico nativo en la hoja \textit{Burndown} del libro de Excel.
+    \item \textbf{Burndown real del SC Sprint 4} reconstruido desde Jira (Figura~\ref{fig:sprint4}).
+    \item \textbf{Burndown del ejemplo de la guía} (Figura~\ref{fig:ejemplo}).
+\end{itemize}
+
+\subsection{Análisis del avance}
+\begin{itemize}[leftmargin=*]
+    \item Comparación ideal vs. real por fases (Tabla~\ref{tab:fases}).
+    \item Desviaciones con causa raíz y acción correctiva (Figura~\ref{fig:desviacion} y Tabla~\ref{tab:desviaciones}).
+    \item Velocidad, cumplimiento y recomendación de compromiso para el Sprint 6 (Tabla~\ref{tab:velocidad}).
+\end{itemize}
+
+\subsection{Archivos del repositorio}
+Todo el material se encuentra en la carpeta \texttt{lab08/} del repositorio \texttt{LABO-SIGC-CUSCO}:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Archivos entregados en \texttt{lab08/}.}
+\label{tab:archivos}
+\begin{tabularx}{\textwidth}{P{7.3cm} Y}
+\toprule
+\textbf{Archivo} & \textbf{Contenido} \\
+\midrule
+\texttt{INFORME\_LABORATORIO\_08.pdf} & Este informe. \\
+\texttt{burndown/Burndown\_SIGC\_CUSCO\_Sprint5.xlsx} & Libro de Excel con fórmulas, semáforo y gráficos nativos. \\
+\texttt{burndown/sprint4\_jira\_real.csv} & 23 issues del SC Sprint 4 exportados de Jira. \\
+\texttt{burndown/sprint5\_backlog.csv} & Sprint Backlog del SC Sprint 5. \\
+\texttt{burndown/sprint5\_seguimiento\_diario.csv} & Registro diario (días, SP pendientes, eventos). \\
+\texttt{scripts/generar\_graficos.py} & Regenera todas las figuras del informe y valida la consistencia de los datos. \\
+\texttt{scripts/crear\_excel.py} & Regenera el libro de Excel desde los CSV. \\
+\texttt{scripts/actualizar\_burndown.py} & Actualización diaria desde la API de Jira (trabajo extra). \\
+\texttt{latex/} & Código fuente del informe. \\
+\bottomrule
+\end{tabularx}
+\end{table}
