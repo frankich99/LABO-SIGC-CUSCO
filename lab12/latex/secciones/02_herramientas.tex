@@ -1,0 +1,72 @@
+\section{Herramientas de análisis estático y calidad}\label{sec:herramientas}
+
+Para evaluar cuantitativamente la calidad interna de \textbf{\texttt{SIGC-CUSCO}}, articulamos las dos herramientas
+centrales exigidas por la guía del laboratorio (\textbf{SonarQube} y \textbf{ESLint}) con los verificadores nativos de
+tipos, estilo y pruebas de nuestra arquitectura \emph{full-stack} (\textbf{PHP~8.3 / Laravel~13} e
+\textbf{Inertia.js~v3 / Vue~3 / TypeScript} sobre \textbf{Vite-Plus}), según sintetiza la \cref{tab:mapeo_herramientas}.
+
+\begin{table}[H]
+\centering
+\caption{Ecosistema de herramientas de análisis estático y verificación ejecutado en \texttt{SIGC-CUSCO}.}
+\label{tab:mapeo_herramientas}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.0cm}C{2.1cm}Y@{}}
+\toprule
+\textbf{Herramienta / Motor} & \textbf{Versión} & \textbf{Alcance técnico, estándar aplicado y métricas verificadas} \\
+\midrule
+SonarQube (Motor CPD + SQALE) & Proyecto \texttt{1.0.0} & Inspección unificada sobre \path{app/} y \path{resources/js/}: densidad de duplicación ($D_{\%}$), complejidad ciclomática y cognitiva, \emph{code smells}, ratio de deuda SQALE y \emph{Quality Gate}. \\
+ESLint (\emph{Flat Config} TS + Vue~3) & \texttt{v9.39.5} & Auditoría de \emph{Clean Code} con \texttt{typescript-\allowbreak eslint} y \texttt{eslint-\allowbreak plugin-\allowbreak vue}: extensión máxima (900/300/80 líneas), complejidad ($\le 16$), anidamiento ($\le 3$), bloqueo léxico, cero \texttt{any} y reglas ARIA. \\
+Vite+ Check y \texttt{vue-tsc -{}-noEmit} & Vite+ / TS~5.x & \texttt{vp check} (\texttt{oxlint}, \texttt{tsgolint}, \texttt{oxfmt}: 126 archivos formateados y 115 auditados en 12,00\,s, 0 errores) y verificación estricta de contratos \texttt{props}/\texttt{emits} en SFC \texttt{.vue} (26,63\,s, 0 errores). \\
+Laravel Pint + PHPStan (Larastan) & \texttt{v1.32.1} / \texttt{v2.3.0} & Normalización determinista bajo el estándar \textbf{PSR-12} (4,54\,s) e inferencia estática de tipos \textbf{Nivel~7} sobre los 82 archivos PHP de \path{app/} (\texttt{[OK] No errors} en 4,45\,s). \\
+Pest PHP + Vitest (No regresión) & \texttt{v4.7.8} / \texttt{v4.1.11} & Red de seguridad pre y post-refactorización: 7 suites, 40 pruebas y 125 aserciones en \emph{backend} (5,34\,s); 3 suites y 6 pruebas unitarias en \emph{frontend} (656\,ms), generando reportes JUnit, Clover y LCOV. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Descriptor de SonarQube (\texttt{sonar-project.properties})}
+El archivo \path{herramientas/sonar-project.properties} (\cref{lst:sonar_properties}) acota el escaneo a \path{app} y
+\path{resources/js} bajo la clave \texttt{unsaac-\allowbreak mdsj-\allowbreak sigc-\allowbreak cusco}, integra reportes
+Clover/LCOV y excluye código autogenerado por Laravel Wayfinder (\path{resources/js/actions/**},
+\path{resources/js/routes/**}, \path{resources/js/wayfinder/**}) y componentes UI base
+(\path{resources/js/components/ui/**}) para no sesgar el detector de clones CPD.
+
+\begin{lstlisting}[morecomment={[l]{\#}}, caption={Configuración principal en \texttt{herramientas/sonar-project.properties}.}, label={lst:sonar_properties}]
+sonar.projectKey=unsaac-mdsj-sigc-cusco
+sonar.projectName=SIGC-CUSCO - Sistema Integrado de Gestion de Capacitaciones
+sonar.projectVersion=1.0.0
+sonar.sources=app,resources/js
+sonar.tests=tests,resources/js
+sonar.exclusions=vendor/**,node_modules/**,public/**,storage/**,\
+  resources/js/actions/**,resources/js/routes/**,resources/js/wayfinder/**,\
+  resources/js/components/ui/**,resources/js/**/*.d.ts
+sonar.cpd.exclusions=database/**,config/**,resources/js/components/ui/**,\
+  resources/js/routes/**,resources/js/actions/**,resources/js/wayfinder/**
+sonar.php.coverage.reportPaths=storage/logs/coverage-clover.xml
+sonar.javascript.lcov.reportPaths=coverage/lcov.info
+\end{lstlisting}
+
+\subsection{Política de Código Limpio en ESLint (\texttt{eslint.config.mjs})}
+En \path{herramientas/eslint.config.mjs} (\cref{lst:eslint_config}) imponemos límites verificables: máximo de
+\textbf{300 líneas} efectivas en páginas Inertia (\path{resources/js/pages/**/*.vue}), \textbf{180 líneas} en módulos
+\texttt{.ts} y \textbf{80 líneas} por función; complejidad ciclomática $\le 16$ y profundidad $\le 3$; bloqueo de
+abreviaturas ambiguas (\texttt{str}, \texttt{tmp}, \texttt{val}, \texttt{arr}, \texttt{obj}); prohibición de
+\texttt{any} y reglas AST (\texttt{no-\allowbreak restricted-\allowbreak syntax}) sobre encabezados ARIA
+(\texttt{<DialogTitle>}) y expresiones lógicas dentro de \texttt{emit()}.
+
+\begin{lstlisting}[language=JavaScript, caption={Reglas de Código Limpio en \texttt{herramientas/eslint.config.mjs} (ESLint v9.39.5).}, label={lst:eslint_config}]
+export default tseslint.config(js.configs.recommended,
+  ...tseslint.configs.recommended, ...pluginVue.configs['flat/recommended'],
+  { files: ['**/*.{ts,mts,tsx,vue}'], rules: {
+      'max-lines': ['error', { max: 900, skipBlankLines: true }],
+      'max-lines-per-function': ['warn', { max: 80, skipBlankLines: true }],
+      complexity: ['warn', { max: 16 }], 'max-depth': ['error', { max: 3 }],
+      'id-length': ['warn', { min: 2, properties: 'never' }],
+      'id-denylist': ['warn', 'str', 'tmp', 'val', 'arr', 'obj'],
+      'no-var': 'error', eqeqeq: ['error', 'always', { null: 'ignore' }],
+      '@typescript-eslint/no-explicit-any': 'error',
+      'vue/no-unused-properties': ['warn', { groups: ['props', 'setup'] }],
+  } },
+  { files: ['**/pages/**/*.vue'], rules: {
+      'max-lines': ['error', { max: 300, skipBlankLines: true }] } },
+);
+\end{lstlisting}

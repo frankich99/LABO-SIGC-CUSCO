@@ -8,6 +8,7 @@
 [![Documentación Lab 05](https://img.shields.io/badge/LaTeX-Lab_05_PDF-blue.svg)](lab05/Lab_05_Informe_SIGC_CUSCO.pdf)
 [![Documentación Lab 06](https://img.shields.io/badge/LaTeX-Lab_06_PDF-red.svg)](lab06/INFORME_LABORATORIO_06.pdf)
 [![Documentación Lab 08](https://img.shields.io/badge/LaTeX-Lab_08_PDF-teal.svg)](lab08/INFORME_LABORATORIO_08.pdf)
+[![Documentación Lab 12](https://img.shields.io/badge/LaTeX-Lab_12_PDF-darkgreen.svg)](lab12/INFORME_LABORATORIO_12.pdf)
 
 ---
 
@@ -108,6 +109,16 @@ El sistema sustituye el uso desarticulado de hojas de cálculo de Excel, listas 
 ```text
 LABO-SIGC-CUSCO/
 ├── README.md                          # Presentación oficial del repositorio y los laboratorios
+│
+├── lab12/                             # Laboratorio 12: Refactorización y Buenas Prácticas (Clean Code)
+│   ├── INFORME_LABORATORIO_12.pdf     # Informe técnico oficial compilado (17 páginas, 0 warnings)
+│   ├── Lab 12 ING. DE SOFTWARE.pdf    # Guía oficial del laboratorio
+│   ├── codigo/                        # Código real Antes (HEAD c1d7c2ad) vs. Después (PAR-01..PAR-08)
+│   ├── herramientas/                  # ESLint v9 Flat Config y sonar-project.properties
+│   ├── evidencias/                    # Salidas verificadas de ESLint, Pest, Vitest, Pint y PHPStan N7
+│   ├── img/                           # Capturas Antes/Después y panel comparativo SonarQube (400 DPI)
+│   ├── scripts/                       # Auditoría AST/CPD, gráficos, compilación y verificación QA
+│   └── latex/                         # Código fuente modular del informe en LaTeX
 │
 ├── lab08/                             # Laboratorio 08: Burndown Chart
 │   ├── INFORME_LABORATORIO_08.pdf     # Informe técnico oficial compilado (PDF)
@@ -247,6 +258,37 @@ python scripts/actualizar_burndown.py --sprint <id_sprint>
 
 # Compilar el informe
 cd latex && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+```
+
+---
+
+## 🧹 Contenido del Laboratorio 12 (Refactorización y Buenas Prácticas de Codificación)
+
+1. **Herramientas de Inspección Estática y Calidad (`lab12/herramientas/`):**
+   * Configuración formal de **SonarQube** ([`lab12/herramientas/sonar-project.properties`](lab12/herramientas/sonar-project.properties), `unsaac-mdsj-sigc-cusco`) y **ESLint v9.39.5 Flat Config** ([`lab12/herramientas/eslint.config.mjs`](lab12/herramientas/eslint.config.mjs)) articuladas con **Vite+ Check (`oxfmt` / `oxlint` / `tsgolint`)**, **`vue-tsc --noEmit`**, **Laravel Pint v1.32.1 (PSR-12)** y **PHPStan v2.3.0 / Larastan Nivel 7**.
+2. **Parte 1 — Detección de Problemas en la Línea Base (`HEAD c1d7c2ad`):**
+   * **Código duplicado (DRY):** `1 662` líneas clonadas (`34.21 %` de las `4 858` LOC en 21 archivos auditados), destacando `Create.vue` (972 L) y `Edit.vue` (975 L) con `83.0 %` de clonación, generador `SIGC-YYYY-NNN` triplicado y lógica QR/portapapeles repetida.
+   * **Variables ambiguas y literales mágicos:** `37` identificadores crípticos (`$c1..$c6, $e, $s, $q, str`), `18` IDs/literales mágicos acoplados (`Course::find(1..6)`, `'cancelado'`) y `3` casteos débiles (`as any`).
+   * **Funciones y componentes largos:** Vistas monolíticas de `975` LOC, `CertificateService::getCourseModules()` de `149` LOC y `SanitizeAcademicDataCommand::handle()` de `102` LOC (`16` problemas en ESLint, `93` *code smells*, deuda SQALE de `11h 16m`, Rating `C·C·A`, Quality Gate `FAILED`).
+3. **Parte 2 — Refactorización Estructural Aplicada (`PAR-01` a `PAR-08`, `lab12/codigo/`):**
+   * **Métodos pequeños (SRP):** Extracción de `Curso::generarSiguienteCodigo()`, `EstadoCurso::opciones()`, `ServicioDniPeruDevs::consultarEndpoint()` con *fallback* multi-endpoint y reducción de `obtenerModulosCurso()` de `149` a `61` LOC (`-59.06 %`).
+   * **Mejor estructura, DRY y nombres descriptivos:** Unificación en `FormularioCurso.vue` reduciendo `Crear.vue` (`80` L) y `Editar.vue` (`83` L) en **`-91.49 %`** (`-44.94 %` en el subsistema), `readonly class PersonaDni`, *Backed Enums*, `usarModalCredencial.ts`, `clipboard.ts` y caída global de duplicación de **`34.21 %` a `2.36 %` (`-94.28 %`)**.
+   * **Comentarios útiles e invariantes:** Documentación PHPDoc/TSDoc enfocada en Ley N.° 29733, verificación HMAC-SHA-256 en tiempo constante (`hash_equals`) y *array shapes* verificados en Nivel 7, bajando la deuda técnica SQALE en **`-69.08 %`** (`3h 29m`, Rating **`A·A·A`**, Quality Gate **`PASSED`**).
+4. **Parte 3 — Validación mediante Re-ejecución de Pruebas (`lab12/evidencias/`):**
+   * **100 % de aprobación (`46/46` pruebas automatizadas, `0` regresiones):** **Pest PHP v4.7.8** (`7` suites, `40 passed`, `125 assertions` en `5.34 s`) y **Vitest v4.1.11** (`3` suites, `6 passed` en `656 ms`).
+5. **Trabajo Extra — Aplicación Automatizada de Estándares de Codificación:**
+   * Conformidad total (`0` infracciones) verificada en **ESLint v9.39.5** (`16 → 0` problemas), **Vite+ Check** (`126` archivos formateados y `115` auditados), **`vue-tsc --noEmit`** (`0` errores), **Laravel Pint PSR-12** (`82` archivos PHP `passed`) y **PHPStan Nivel 7** (`[OK] No errors`) integrados en `composer ci:check`.
+6. **Informe Técnico Final en LaTeX (17 páginas):**
+   * Código fuente modular en [`lab12/latex/`](lab12/latex/) y documento compilado sin advertencias en [`lab12/INFORME_LABORATORIO_12.pdf`](lab12/INFORME_LABORATORIO_12.pdf).
+
+```bash
+# Reproducir métricas, capturas, compilación LaTeX (0 warnings) y auditoría QA
+cd lab12
+python scripts/analizar_metricas_lab12.py
+python scripts/generar_capturas_lab12.py
+python scripts/generar_graficos_lab12.py
+python scripts/compilar_informe.py
+python scripts/verificar_entregables.py
 ```
 
 ---

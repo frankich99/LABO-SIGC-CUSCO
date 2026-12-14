@@ -1,0 +1,22 @@
+================================================================================
+EVIDENCIA DE VERIFICACION: VITEST / VITE+ FRONTEND TEST SUITE (SIGC-CUSCO)
+Directorio de ejecucion : F:\unsaac\Ing de Software\SIGC-CUSCO
+Comando ejecutado       : npx vp test run --dir resources/js
+Nota de alcance         : Se utiliza '--dir resources/js' porque el filtro posicional 'npx vp test run resources/js' opera por subcadena y escanea copias historicas en 'COMMITS - 2026-12-14/*/archivos/resources/js/'. Con '--dir resources/js' se contabilizan limpiamente solo las pruebas reales del codigo fuente activo.
+Inicio                  : 2026-12-14 14:47:41 -05:00
+Fin                     : 2026-12-14 14:47:49 -05:00
+Tiempo de ejecucion     : 8.105 s (8105 ms)
+Exit Code               : 0
+================================================================================
+
+
+ RUN  v4.1.11 F:/unsaac/Ing de Software/SIGC-CUSCO
+
+ ✓ resources/js/lib/formateadores.test.ts (3 tests) 11ms
+ ✓ resources/js/lib/sin-conexion/estadoSincronizacion.test.ts (2 tests) 11ms
+ ✓ resources/js/lib/http.test.ts (1 test) 8ms
+
+ Test Files  3 passed (3)
+      Tests  6 passed (6)
+   Start at  14:47:48
+   Duration  656ms (transform 246ms, setup 0ms, import 414ms, tests 30ms, environment 2ms)

@@ -1,0 +1,56 @@
+% ==============================================================================
+% SECCIÓN 7: CONCLUSIONES Y REFERENCIAS BIBLIOGRÁFICAS
+% ==============================================================================
+
+\section{Conclusiones}\label{sec:conclusiones}
+
+A partir de la auditoría estática, la refactorización de ocho subsistemas y la validación
+automatizada sobre \textbf{\texttt{SIGC-CUSCO}} (Municipalidad Distrital de San Jerónimo),
+se concluye lo siguiente:
+
+\begin{enumerate}
+    \item \textbf{Consolidación DRY y erradicación de clones ($-94,28\,\%$):} La duplicación
+    descendió de $1\,662$ líneas ($34,21\,\%$) a $95$ ($2,36\,\%$) y el volumen global cayó de
+    $4\,858$ a $4\,026$ LOC ($-17,13\,\%$); en \texttt{PAR-01}, \path{FormularioCurso.vue}
+    redujo los formularios en $-44,94\,\%$ ($1\,947 \rightarrow 1\,072$ LOC) y la página Vue
+    máxima de $975$ a $83$ líneas ($-91,49\,\%$).
+    \item \textbf{Claridad léxica y cohesión funcional bajo SRP:} Se eliminó el $100\,\%$ de
+    variables ambiguas ($37 \rightarrow 0$) y casteos débiles ($3 \rightarrow 0$), reduciendo
+    literales mágicos de $18$ a $1$ ($-94,44\,\%$); el reparto en $109$ rutinas bajó la
+    longitud media ($19,22 \rightarrow 17,47$ LOC), acotó \texttt{getCourse\allowbreak Modules}
+    ($149 \rightarrow 61$ L) y corrigió defectos de firma HMAC-SHA-256 y umbral nulo.
+    \item \textbf{Reducción de deuda SQALE ($-69,08\,\%$) y Quality Gate Triple-\texttt{A}:}
+    En SonarQube (\texttt{unsaac-\allowbreak mdsj-\allowbreak sigc-\allowbreak cusco}), los
+    \emph{code smells} cayeron de $93$ a $15$ ($-83,87\,\%$), los \emph{bugs} de $3$ a $0$ y la
+    deuda SQALE de $676$ a $209\text{ min}$ (ratio $12,76\,\% \rightarrow 4,78\,\%$), pasando
+    de \texttt{C}$\cdot$\texttt{C}$\cdot$\texttt{A} (\texttt{FAILED}) a
+    \textbf{\texttt{A}$\cdot$\texttt{A}$\cdot$\texttt{A} (\texttt{PASSED})}.
+    \item \textbf{Cero regresiones funcionales y estandarización Full-Stack continua:} Las
+    \textbf{$46/46$ pruebas automatizadas ($100\,\%$)} aprobaron sin regresiones ($40$ en Pest
+    v4.7.8 con $125$ aserciones y $6$ en Vitest v4.1.11), mientras \texttt{composer ci:check}
+    certificó \textbf{$0$ violaciones} en ESLint v9.39.5 ($16 \rightarrow 0$), Vite+
+    \texttt{vp check} ($126$/$115$ arch.), \texttt{vue-tsc -{}-noEmit}, Laravel Pint PSR-12
+    ($82$ arch. PHP) y PHPStan Nivel 7.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{martin2008}
+Martin, R. C. (2008). \emph{Clean Code: A Handbook of Agile Software Craftsmanship}. Prentice Hall.
+
+\bibitem{fowler2018}
+Fowler, M. (2018). \emph{Refactoring: Improving the Design of Existing Code} (2nd ed.). Addison-Wesley.
+
+\bibitem{mccabe1976}
+McCabe, T. J. (1976). A Complexity Measure. \emph{IEEE Trans. Softw. Eng.}, SE-2(4), 308--320. \url{https://doi.org/10.1109/TSE.1976.233837}
+
+\bibitem{campbell2018}
+Campbell, G. A. (2018). \emph{Cognitive Complexity: An Overview and Evaluation}. SonarSource S.A. \url{https://www.sonarsource.com/docs/CognitiveComplexity.pdf}
+
+\bibitem{eslint2026}
+OpenJS Foundation. (2026). \emph{ESLint v9 Configuration Files (Flat Config) Documentation}. \url{https://eslint.org/docs/latest/use/configure/configuration-files}
+
+\bibitem{psr12_sigc2026}
+PHP-FIG (2019), \emph{PSR-12: Extended Coding Style Guide} (\url{https://www.php-fig.org/psr/psr-12/}); Choquenaira, N. F., Yaranga, A., \& Ccama, C. (2026), \emph{Repositorio SIGC-CUSCO -- MDSJ}, UNSAAC (\texttt{HEAD c1d7c2ad} vs. \texttt{2026-12-14}).
+
+\end{thebibliography}

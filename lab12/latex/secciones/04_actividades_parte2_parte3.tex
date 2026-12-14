@@ -1,0 +1,154 @@
+\subsection{Parte 2: Refactorización aplicada}\label{sec:parte2}
+
+Siguiendo la disciplina incremental de Fowler —reestructurar el diseño interno preservando intacto el comportamiento observable—, intervenimos los ocho pares arquitectónicos (\texttt{PAR-01} a \texttt{PAR-08}) de \textbf{SIGC-CUSCO}. El volumen global descendió de \textbf{4\,858 a 4\,026 LOC} en \textbf{24 archivos cohesivos} (\textbf{$-832$ líneas}, \textbf{$-17,13\,\%$}), la duplicación cayó de \textbf{1\,662 a 95 líneas} (\textbf{34,21\,\% $\rightarrow$ 2,36\,\%}, $-94,28\,\%$), las variables ambiguas ($37 \rightarrow 0$), tipos débiles ($3 \rightarrow 0$) y problemas ESLint ($16 \rightarrow 0$) quedaron erradicados al 100\,\%, los \textit{code smells} bajaron de 93 a 15 ($-83,87\,\%$) y la deuda SQALE se redujo de \textbf{11h 16m a 3h 29m} ($-69,08\,\%$), alcanzando ratings \textbf{A / A / A} y \textbf{\texttt{Quality Gate: PASSED}} (\cref{fig:sonarqube_panel}).
+
+\subsubsection{Métodos pequeños y responsabilidad única (SRP)}
+
+Mediante \textit{Extract Method}, \textit{Move Method} e \textit{Information Expert} (GRASP), las funciones cohesivas pasaron de 95 a 109, reduciendo el tamaño medio de 19,22 a 17,47 LOC y la rutina máxima de 149 a 124 LOC ($-16,78\,\%$):
+\begin{itemize}
+    \item \textbf{Expertos de dominio en cursos (\texttt{PAR-03}, duplicación $5,35\,\% \rightarrow 0,0\,\%$):} el correlativo triplicado se centralizó en \texttt{Curso::\allowbreak generar\allowbreak Siguiente\allowbreak Codigo()} (16 L, \cref{lst:p2_srp_despues}), la proyección de estados en \texttt{Estado\allowbreak Curso::\allowbreak opciones()} (10 L) y la carga/normalización docente en métodos privados de \texttt{Controlador\allowbreak Curso.php}, reduciendo \texttt{Guardar\allowbreak Curso\allowbreak Request.php} de 88 a 64 LOC ($-27,27\,\%$).
+    \item \textbf{Resiliencia y separación HTTP en consulta de DNI (\texttt{PAR-04}):} \texttt{Servicio\allowbreak Dni\allowbreak PeruDevs} se dividió en \texttt{buscar()} (45 L), que verifica integridad nominal en caché e itera un \textit{fallback} multi-endpoint \texttt{['/dni/complete', '/dni/simple']} ante estados HTTP \texttt{403}/\texttt{404}, y \texttt{consultar\allowbreak Endpoint()} (64 L, \cref{lst:p2_srp_despues}), que aísla el transporte JSON y registra \texttt{\$excepcion->\allowbreak getMessage()}.
+    \item \textbf{Desacoplamiento del servicio certificador (\texttt{PAR-05}):} \texttt{Servicio\allowbreak Certificado::\allowbreak obtener\allowbreak Modulos\allowbreak Curso()} se redujo de \textbf{149 a 61 LOC} (\textbf{$-59,06\,\%$}, CC $11 \rightarrow 4$) delegando los temarios en \texttt{Servicio\allowbreak Configuracion\allowbreak Certificado}, recortando \texttt{Servicio\allowbreak Certificado.php} de 401 a 302 LOC ($-24,69\,\%$).
+\end{itemize}
+
+\begin{lstlisting}[language=PHP, caption={Métodos cohesivos extraídos en \texttt{Curso.php} y \textit{fallback} resiliente en \texttt{ServicioDniPeruDevs.php}.}, label={lst:p2_srp_despues}]
+// 1) app/Models/Curso.php: experto unico para correlativo SIGC-YYYY-NNN
+public static function generarSiguienteCodigo(?string $anio = null): string {
+    $prefijo = 'SIGC-'.($anio ?? date('Y')).'-';
+    $ultimo = static::where('codigo', 'like', "{$prefijo}%")
+        ->orderByDesc('id')->value('codigo');
+    $n = ($ultimo && preg_match('/SIGC-\d{4}-(\d+)/', (string) $ultimo, $m))
+        ? ((int) $m[1]) + 1 : ((int) (static::max('id') ?: 0)) + 1;
+    return $prefijo.str_pad((string) $n, 3, '0', STR_PAD_LEFT);
+}
+// 2) app/Services/Dni/ServicioDniPeruDevs.php: fallback multi-endpoint SRP
+foreach (['/dni/complete', '/dni/simple'] as $i => $ruta) {
+    $res = $this->consultarEndpoint($ruta, $dniLimpio, $tiempoEspera);
+    if ($res['persona'] !== null) { return $res['persona']; }
+    if ($i === 0 && $res['debeReintentar']) { continue; }
+}
+\end{lstlisting}
+
+\subsubsection{Mejor estructura modular, DRY y nombres descriptivos}
+
+La reorganización modular eliminó la clonación estructural en Frontend y saneó la semántica y el tipado en ambas capas (el desglose numérico completo de \texttt{PAR-01} a \texttt{PAR-08} se presenta en la Sección~5):
+\begin{itemize}
+    \item \textbf{Extracción de \texttt{FormularioCurso.vue} sin \texttt{as any} (\texttt{PAR-01}):} las vistas clonadas \texttt{Create/Edit.vue} (\textbf{1\,947 $\rightarrow$ 1\,072 LOC}, \textbf{$-875$ L}, \textbf{$-44,94\,\%$}, duplicación $83,0\,\% \rightarrow 7,74\,\%$) se consolidaron en \path{resources/js/components/cursos/FormularioCurso.vue} (909 LOC) con contrato tipado \texttt{Datos\allowbreak Editables\allowbreak Curso}. Las páginas \path{Crear.vue} (80 L) y \path{Editar.vue} (83 L, \cref{lst:p2_vue_despues}) solo declaran migas de pan y contenedor sin ningún uso de \texttt{any}.
+    \item \textbf{Composable QR y bibliotecas TypeScript (\texttt{PAR-07}, \texttt{PAR-08}):} se extrajeron \path{usarModalCredencial.ts} (100 LOC, código de respaldo \texttt{INS-\{curso\_id\}-\{dni\}}), \path{clipboard.ts} (64 LOC, degradación con \texttt{textarea} + \texttt{execCommand('copy')} para LAN HTTP sin TLS) y etiquetas ARIA en \path{ModalCredencialCurso.vue} (156 LOC). Asimismo, \path{formateadores.ts} (191 LOC) unificó \texttt{formatear\allowbreak Nombre\allowbreak Persona()} y \texttt{solo\allowbreak Digitos()}; \path{http.ts} (142 LOC) integró envío dual \texttt{X-CSRF-TOKEN}/\texttt{X-XSRF-TOKEN} y errores bilingües; y \path{sincronizarMarcas.ts} (\textbf{244 $\rightarrow$ 203 LOC}, $-16,80\,\%$) junto a \path{estadoSincronizacion.ts} (58 LOC) adoptaron genéricos estrictos y constantes simbólicas.
+    \item \textbf{Comando declarativo, DTO \texttt{readonly} y constantes con \texttt{??} (\texttt{PAR-02}, \texttt{PAR-04}, \texttt{PAR-06}):} \path{SanearDatosAcademicosCommand.php} (\textbf{132 $\rightarrow$ 68 LOC}, \textbf{$-48,48\,\%$}, \texttt{handle()} $102 \rightarrow 45$ L) reemplazó variables \texttt{\$c1..\$s} e IDs mágicos por consultas Eloquent declarativas y corrigió el bug de persistencia mediante \texttt{Servicio\allowbreak Certificado::\allowbreak firmar()} (\cref{lst:p2_cmd_despues}). Además, se definió \texttt{readonly class PersonaDni}, se suprimió \texttt{resolve\allowbreak Instructor\allowbreak Name()} en \path{ServicioHorarioCurso.php} ($361 \rightarrow 334$ LOC) reutilizando \texttt{\$curso->\allowbreak nombre\_\allowbreak docente\_\allowbreak mostrar}, y en \path{ServicioEvaluacionAcademica.php} se formalizaron \texttt{NOTA\_\allowbreak APROBATORIA = 11.0}, \texttt{ASISTENCIA\_\allowbreak MINIMA\_\allowbreak DEFECTO = 75} con el operador \texttt{??} —preservando cursos con \textbf{0\,\%} de asistencia mínima— y \texttt{Estado\allowbreak Asistencia::\allowbreak valores\allowbreak Contabilizados()}.
+\end{itemize}
+
+\begin{lstlisting}[language=Vue, caption={Vista refactorizada \texttt{Editar.vue} (83 LOC) delegando en \texttt{FormularioCurso.vue} sin \texttt{as any}.}, label={lst:p2_vue_despues}]
+<script setup lang="ts">
+import { Head } from '@inertiajs/vue3';
+import FormularioCurso from '@/components/cursos/FormularioCurso.vue';
+import PageContainer from '@/components/PageContainer.vue';
+import AppLayout from '@/layouts/AppLayout.vue';
+import type { DatosEditablesCurso } from '@/types/cursos';
+
+const props = defineProps<{ curso: DatosEditablesCurso }>();
+</script>
+<template>
+    <AppLayout><Head :title="`Editar: ${props.curso.codigo}`" />
+        <PageContainer><FormularioCurso mode="edit" :course="props.curso" />
+        </PageContainer></AppLayout>
+</template>
+\end{lstlisting}
+
+\begin{lstlisting}[language=PHP, caption={Consultas semánticas y persistencia HMAC-SHA-256 en \texttt{SanearDatosAcademicosCommand.php} (68 LOC).}, label={lst:p2_cmd_despues}]
+Curso::whereNotNull('acta_cerrada_en')->update(['estado' => 'concluido']);
+foreach (Inscripcion::where('sesiones_asistidas', '>', 0)->get() as $insc) {
+    for ($sesion = 1; $sesion <= $insc->sesiones_asistidas; $sesion++) {
+        RegistroAsistencia::firstOrCreate(['curso_id' => $insc->curso_id,
+            'inscripcion_id' => $insc->id, 'numero_sesion' => $sesion],
+            ['estado' => 'presente', 'metodo' => 'qr_proyeccion']);
+    }
+}
+$aprobadas = Inscripcion::with('curso')->where('estado', 'aprobado')
+    ->whereNotNull('nota_final')->get();
+foreach ($aprobadas as $inscripcion) {
+    if ($inscripcion->codigo_certificado
+        && empty($inscripcion->hash_certificado)) {
+        $inscripcion->update([
+            'hash_certificado' => ServicioCertificado::firmar($inscripcion)]);
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Comentarios útiles y contratos tipados}
+
+Se depuraron \textbf{$-138$ líneas de comentarios redundantes} (\textbf{496 $\rightarrow$ 358 líneas}, $-27,82\,\%$), suprimiendo \textit{docblocks} triviales y divisores procedimentales. La documentación conservada se focalizó en tres invariantes no obvios: (1) cumplimiento de la \textbf{Ley N.$^\circ$~29733} (Protección de Datos Personales) en \texttt{Controlador\allowbreak Curso::\allowbreak mostrar()} al vaciar \texttt{inscripciones} para visitantes sin permiso académico; (2) invariantes criptográficos HMAC-SHA-256 validados en tiempo constante mediante \texttt{hash\_equals()} (\cref{lst:p2_doc_hmac}); y (3) contratos PHPDoc con \textit{array shapes} (\texttt{@return array\{...\}}) y genéricos Eloquent verificados con \textbf{0 errores} por \textbf{Larastan Nivel 7} sobre los 82 archivos de \path{app/}.
+
+\begin{lstlisting}[language=PHP, caption={Invariante criptográfico HMAC-SHA-256 en tiempo constante en \texttt{ServicioCertificado::verificarFirma()}.}, label={lst:p2_doc_hmac}]
+/** Verifica en tiempo constante la firma HMAC-SHA-256 del certificado. */
+public static function verificarFirma(Inscripcion $inscripcion): bool {
+    if (empty($inscripcion->codigo_certificado)
+        || empty($inscripcion->hash_certificado)
+        || $inscripcion->nota_final === null) {
+        return false;
+    }
+    return hash_equals(
+        (string) $inscripcion->hash_certificado, self::firmar($inscripcion));
+}
+\end{lstlisting}
+
+\subsection{Parte 3: Validación mediante re-ejecución de pruebas}\label{sec:parte3}
+
+Tras verificar con \texttt{Exit Code 0} todas las puertas estáticas —\textbf{Laravel Pint} PSR-12 (82 archivos, $4,535\text{ s}$), \textbf{PHPStan/Larastan Nivel 7} (82 archivos, 0 errores, $4,451\text{ s}$), \textbf{ESLint v9.39.5} (10 archivos, 0 problemas), \textbf{Vite+ Check} (126 formateados, 115 auditados, $12,004\text{ s}$) y \textbf{Vue-TSC} (\texttt{vue-tsc -{}-noEmit}, 0 errores, $26,632\text{ s}$)—, la re-ejecución dinámica alcanzó \textbf{46/46 pruebas automatizadas aprobadas (100\,\%, 0 regresiones)}:
+\begin{itemize}
+    \item \textbf{Backend — Pest PHP v4.7.8} (\texttt{php artisan test -{}-colors=never}): \textbf{7 suites} (5 \texttt{Unit} y 2 \texttt{Feature}), \textbf{\texttt{40 passed}} y \textbf{\texttt{125 assertions}} en \textbf{$5,34\text{ s}$} (\cref{fig:pest_validacion}).
+    \item \textbf{Frontend — Vitest v4.1.11} (\texttt{npx vp test run -{}-dir resources/js}): \textbf{3 suites} unitarias TypeScript y \textbf{\texttt{6 passed}} en \textbf{$656\text{ ms}$} (\cref{fig:vitest_validacion}).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{fig5_pest_validacion.png}
+    \caption{Validación backend en Pest PHP v4.7.8 (\texttt{php artisan test -{}-colors=never}): 7 suites, \texttt{40 passed} y \texttt{125 assertions} en \texttt{5,34 s} (\texttt{Exit Code 0}).}
+    \label{fig:pest_validacion}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{fig6_vitest_validacion.png}
+    \caption{Validación frontend en Vitest v4.1.11 (\texttt{npx vp test run -{}-dir resources/js}): 3 suites y \texttt{6 passed} en \texttt{656 ms} (\texttt{Exit Code 0}).}
+    \label{fig:vitest_validacion}
+\end{figure}
+
+La \cref{tab:p3_suites_validacion} traza las \textbf{10 suites ejecutadas} frente a los pares refactorizados \texttt{PAR-01} a \texttt{PAR-08}.
+
+\begin{table}[H]
+\centering
+\caption{Trazabilidad de las 10 suites automatizadas post-refactorización ($46/46$ aprobadas, $0$ regresiones).}
+\label{tab:p3_suites_validacion}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{P{1.75cm} P{3.95cm} C{1.3cm} R{1.2cm} C{2.15cm} Y}
+\toprule
+\textbf{Motor} & \textbf{Suite ejecutada} & \textbf{Pruebas} & \textbf{Tiempo} & \textbf{Pares} & \textbf{Comportamiento preservado} \\
+\midrule
+Pest Unit & \texttt{PersonaDniTest} & $2 / 2$ & $0,03\text{ s}$ & \texttt{PAR-04} &
+    Normalización nominal y DNI de respaldo en DTO \texttt{readonly}. \\
+Pest Unit & \texttt{Formateador\allowbreak Academico\allowbreak EspanolTest} & $13 / 13$ & $0,06\text{ s}$ & \texttt{PAR-05} &
+    Fechas formales, cruces anuales y escala literal vigesimal. \\
+Pest Unit & \texttt{Generador\allowbreak QrSvgTest} & $5 / 5$ & $0,14\text{ s}$ & \texttt{PAR-05} &
+    SVG limpio, DNI enmascarado y mensaje canónico HMAC. \\
+Pest Unit & \texttt{Servicio\allowbreak Evaluacion\allowbreak AcademicaTest} & $12 / 12$ & $0,04\text{ s}$ & \texttt{PAR-06} &
+    Rango $[0,100]\,\%$, borde $0\,\%$ (\texttt{??}), umbral $75\,\%$ y nota $11,0$. \\
+Pest Unit & \texttt{Servicio\allowbreak Horario\allowbreak CursoTest} & $4 / 4$ & $0,02\text{ s}$ & \texttt{PAR-06} &
+    Sesiones por modalidad y detección de cruce horario docente. \\
+Pest Feat. & \texttt{Flujo\allowbreak Academico\allowbreak CertificacionTest} & $2 / 2$ & $3,79\text{ s}$ & \texttt{PAR-01..06} &
+    Inscripción, aforo, RBAC de acta y firma HMAC-SHA-256. \\
+Pest Feat. & \texttt{Kiosco\allowbreak Permanencia\allowbreak SincronizacionTest} & $2 / 2$ & $0,42\text{ s}$ & \texttt{PAR-04,07,08} &
+    Permanencia por DNI en kiosco y lote offline idempotente. \\
+Vitest TS & \texttt{formateadores.\allowbreak test.ts} & $3 / 3$ & $11\text{ ms}$ & \texttt{PAR-07,08} &
+    \texttt{formatear\allowbreak Nombre\allowbreak Persona()}, \texttt{solo\allowbreak Digitos()} y formatos UI. \\
+Vitest TS & \texttt{estado\allowbreak Sincronizacion.\allowbreak test.ts} & $2 / 2$ & $11\text{ ms}$ & \texttt{PAR-08} &
+    Máquina de estados reactiva de la cola sin conexión. \\
+Vitest TS & \texttt{http.test.ts} & $1 / 1$ & $8\text{ ms}$ & \texttt{PAR-08} &
+    Cabeceras duales CSRF/XSRF y errores JSON bilingües. \\
+\midrule
+\textbf{Total (10)} & \textbf{7 Pest PHP + 3 Vitest TS} & $\mathbf{46 / 46}$ & $\mathbf{6,00\text{ s}}$ & \texttt{PAR-01..08} &
+    \textbf{100\,\% éxito (\texttt{Exit Code 0}), 125+ aserciones.} \\
+\bottomrule
+\end{tabularx}
+\end{table}

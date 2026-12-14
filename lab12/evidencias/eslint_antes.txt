@@ -1,0 +1,39 @@
+================================================================================
+EVIDENCIA DE ANALISIS ESTATICO (ANTES): ESLINT v9.39.5 FLAT CONFIG (LAB 12)
+Directorio de ejecucion : F:\unsaac\Ing de Software\labo 12
+Binario ESLint v9       : herramientas\node_modules\.bin\eslint.cmd
+Configuracion aplicada  : herramientas\eslint.config.mjs
+Objetivo analizado      : codigo/antes/resources/js (7 archivos: Vue 3 SFC + TS)
+Referencia Git          : HEAD c1d7c2ad (Estado ANTES de refactorizacion)
+Tiempo de ejecucion     : 6.15 s (6150 ms)
+Exit Code               : 1
+================================================================================
+
+F:\unsaac\Ing de Software\labo 12\codigo\antes\resources\js\components\courses\CourseCredentialModal.vue
+   34:17  warning  Use accessible <DialogTitle> inside <DialogContent> instead of raw <h3> heading (ARIA/WCAG)                            vue/no-restricted-syntax
+  110:33  warning  Extract inline logical fallback expressions inside template emit() into a cohesive helper function (Clean Code / DRY)  vue/no-restricted-syntax
+
+F:\unsaac\Ing de Software\labo 12\codigo\antes\resources\js\lib\formatters.ts
+   60:11  warning  Identifier 'str' is restricted   id-denylist
+   61:10  warning  Identifier 'str' is restricted   id-denylist
+   64:19  warning  Identifier 'str' is restricted   id-denylist
+  147:9   error    Expected { after 'if' condition  curly
+
+F:\unsaac\Ing de Software\labo 12\codigo\antes\resources\js\lib\offline\syncMarks.ts
+  107:35  warning  Avoid manual union type assertions (as T | null); parameterize generic return types directly (e.g., postJson<T>())  no-restricted-syntax
+  244:1   warning  File has too many lines (181). Maximum allowed is 180                                                               max-lines
+
+F:\unsaac\Ing de Software\labo 12\codigo\antes\resources\js\pages\courses\Create.vue
+   53:5   warning  'instructors' of property found, but never used                                                                     vue/no-unused-properties
+   54:5   warning  'statuses' of property found, but never used                                                                        vue/no-unused-properties
+   77:28  warning  Avoid manual union type assertions (as T | null); parameterize generic return types directly (e.g., postJson<T>())  no-restricted-syntax
+  314:1   error    File has too many lines (936). Maximum allowed is 300                                                               max-lines
+
+F:\unsaac\Ing de Software\labo 12\codigo\antes\resources\js\pages\courses\Edit.vue
+   49:5   warning  'instructors' of property found, but never used        vue/no-unused-properties
+   50:5   warning  'statuses' of property found, but never used           vue/no-unused-properties
+   76:26  error    Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  313:1   error    File has too many lines (940). Maximum allowed is 300  max-lines
+
+✖ 16 problems (4 errors, 12 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.

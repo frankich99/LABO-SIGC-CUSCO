@@ -1,0 +1,29 @@
+================================================================================
+EVIDENCIA DE VERIFICACION: VITE+ CHECK (OXLINT/OXFMT) + VUE-TSC (SIGC-CUSCO)
+Directorio de ejecucion : F:\unsaac\Ing de Software\SIGC-CUSCO
+================================================================================
+
+--------------------------------------------------------------------------------
+[1/2] Comando           : npm run check (vp check)
+Inicio                  : 2026-12-14 14:46:15 -05:00
+Fin                     : 2026-12-14 14:46:27 -05:00
+Tiempo de ejecucion     : 12.004 s (12003 ms)
+Exit Code               : 0
+--------------------------------------------------------------------------------
+
+> check
+> vp check
+
+pass: All 126 files are correctly formatted (6500ms, 12 threads)
+pass: Found no warnings or lint errors in 115 files (2.4s, 12 threads)
+
+--------------------------------------------------------------------------------
+[2/2] Comando           : npm run types:check (vue-tsc --noEmit)
+Inicio                  : 2026-12-14 14:46:27 -05:00
+Fin                     : 2026-12-14 14:46:53 -05:00
+Tiempo de ejecucion     : 26.632 s (26632 ms)
+Exit Code               : 0
+--------------------------------------------------------------------------------
+
+> types:check
+> vue-tsc --noEmit

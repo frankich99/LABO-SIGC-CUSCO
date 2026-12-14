@@ -1,0 +1,111 @@
+\section{Actividades de desarrollo sobre SIGC-CUSCO}\label{sec:actividades}
+
+\subsection{Parte 1: Detección de problemas (\texttt{HEAD c1d7c2ad})}\label{sec:parte1}
+
+Sobre la línea base de solo lectura \texttt{HEAD c1d7c2ad} (\textbf{21 archivos}: 14 PHP 8.3 y 7 Vue 3/TS; \textbf{4\,858 LOC}, 3\,925 SLOC, 496 líneas de comentarios y 95 funciones con complejidad ciclomática acumulada de 411 y cognitiva de 305), las herramientas de la \cref{sec:herramientas} reportaron \textbf{1\,662 líneas clonadas} (\textbf{34,21\,\%} del volumen; 42,34\,\% sobre SLOC), \textbf{16 problemas en ESLint v9.39.5} (4 errores y 12 advertencias, \texttt{Exit Code 1}, \cref{fig:eslint_antes}), \textbf{93 \textit{code smells}}, 3 defectos de fiabilidad, deuda técnica SQALE de \textbf{11h 16m} (ratio 12,76\,\%), calificaciones \textbf{C / C / A} y \textbf{\texttt{Quality Gate: FAILED}} (\cref{fig:sonarqube_panel}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\textwidth]{fig1_eslint_antes.png}
+    \caption{Diagnóstico estático inicial (\texttt{HEAD c1d7c2ad}): ejecución de ESLint v9.39.5 (\texttt{16 problems: 4 errors, 12 warnings}, \texttt{Exit Code 1}) y rastreo de bloques clonados CPD.}
+    \label{fig:eslint_antes}
+\end{figure}
+
+\subsubsection{Código duplicado}
+
+El detector CPD localizó \textbf{1\,662 líneas clonadas} en 7 bloques principales que vulneran el principio \textbf{DRY}:
+\begin{itemize}
+    \item \textbf{Clonación masiva en páginas Vue (\texttt{DUP-01}, \texttt{PAR-01}):} \path{resources/js/pages/courses/Create.vue} (972 LOC) y \path{Edit.vue} (975 LOC) suman 1\,947 líneas con \textbf{1\,616 líneas duplicadas} (\textbf{83,0\,\%}: bloques de 783 y 25 líneas por archivo), replicando opciones de estado, validaciones reactivas PDP y tarjetas Tailwind CSS.
+    \item \textbf{Correlativo \texttt{SIGC-YYYY-NNN} y estados triplicados (\texttt{DUP-02}, \texttt{PAR-03}):} el generador anual por regex (\cref{lst:dup_codigo_curso}) se copia tres veces entre \texttt{Course\allowbreak Controller::\allowbreak create()}, \texttt{store()} y \texttt{Store\allowbreak Course\allowbreak Request} (46 LOC CPD), al igual que el mapeo \texttt{array\_map(..., CourseStatus::cases())} en \texttt{index()}, \texttt{create()} y \texttt{edit()}.
+    \item \textbf{Resolución nominal y flujo QR/portapapeles (\texttt{DUP-03}, \texttt{PAR-06..08}):} \texttt{Course\allowbreak Schedule\allowbreak Service::\allowbreak resolve\allowbreak Instructor\allowbreak Name()} (18 LOC) reimplementa el accesor \texttt{instructor\_\allowbreak display\_\allowbreak name} de \texttt{Course.php}, mientras \path{CourseCredentialModal.vue} evalúa tres veces en línea \texttt{qrCode || enrollment?.credential\_code} (\texttt{L70, L102, L110}) y acopla \texttt{fetch()} y \texttt{navigator.\allowbreak clipboard} sin respaldo para redes municipales HTTP sin TLS.
+\end{itemize}
+
+\begin{lstlisting}[language=PHP, caption={Algoritmo \texttt{SIGC-YYYY-NNN} triplicado en \texttt{CourseController.php} y \texttt{StoreCourseRequest.php}.}, label={lst:dup_codigo_curso}]
+$year = date('Y');
+$prefix = "SIGC-{$year}-";
+$latest = Course::where('code', 'like', "{$prefix}%")
+    ->orderByDesc('id')->value('code');
+if ($latest && preg_match('/SIGC-\d{4}-(\d+)/', $latest, $matches)) {
+    $nextNumber = ((int) $matches[1]) + 1;
+} else {
+    $nextNumber = (Course::max('id') ?: 0) + 1;
+}
+$suggestedCode = $prefix.str_pad((string) $nextNumber, 3, '0', STR_PAD_LEFT);
+\end{lstlisting}
+
+\subsubsection{Variables ambiguas y literales mágicos}
+
+La auditoría léxica y de tipos identificó \textbf{37 variables ambiguas}, \textbf{18 literales mágicos} y \textbf{3 escapes de tipado}:
+\begin{itemize}
+    \item \textbf{Identificadores opacos (\texttt{AMB-01}, 37 usos):} \path{SanitizeAcademicDataCommand.php} acumula 24 variables crípticas (\texttt{\$c4, \$c5, \$c6, \$c1, \$e, \$s}), \path{CourseController.php} emplea 9 clausuras \texttt{\$q} y \path{resources/js/lib/formatters.ts} dispara 3 advertencias \texttt{id-denylist} por \texttt{str} (\texttt{L60--64}) más 1 error \texttt{curly} (\texttt{L147:9}), junto con mezcla léxica inglés/español (\textit{Spanglish}) en DTOs y servicios.
+    \item \textbf{IDs y cadenas mágicas (\texttt{AMB-02}, 18 casos):} \path{SanitizeAcademicDataCommand.php} acopla 15 llaves primarias fijas (\texttt{Course::\allowbreak find(4|5|6|1)}, mapa \texttt{[3=>4, 4=>4, 5=>3, 6=>3]}, \texttt{'recorded\_by'=>1}) e invoca en \texttt{L124} \texttt{Certificate\allowbreak Service::\allowbreak getCertificate\allowbreak Payload(\$e)} sin persistir el hash SHA-256 en BD (\cref{lst:amb_sanitize}); \path{CourseController.php} compara cadenas crudas \texttt{'cancelado'} (\texttt{L53, L69}) frente a Enums tipados.
+    \item \textbf{Tipado débil en TypeScript (\texttt{AMB-03}, 3 puntos):} ESLint marcó error \texttt{@typescript-eslint/\allowbreak no-explicit-any} en \texttt{(props.course as any).\allowbreak instructor\_\allowbreak display\_\allowbreak name} (\texttt{Edit.vue:76}), uniones forzadas en \texttt{Create.vue:77} y \texttt{syncMarks.ts:107}, y propiedades declaradas sin uso (\texttt{instructors}, \texttt{statuses}).
+\end{itemize}
+
+\begin{lstlisting}[language=PHP, caption={Variables ambiguas, IDs mágicos y llamada sin persistencia en \texttt{SanitizeAcademicDataCommand.php}.}, label={lst:amb_sanitize}]
+$c1 = Course::find(1);
+if ($c1 && $c1->isActaClosed()) { $c1->update(['status' => 'concluido']); }
+foreach ([3 => 4, 4 => 4, 5 => 3, 6 => 3] as $enrollmentId => $sessions) {
+    if ($e = Enrollment::find($enrollmentId)) {
+        $e->update(['attended_sessions' => $sessions]);
+        for ($s = 1; $s <= $sessions; $s++) {
+            AttendanceRecord::firstOrCreate(['enrollment_id' => $e->id,
+                'course_id' => $e->course_id, 'session_number' => $s],
+                ['status' => 'presente', 'recorded_by' => 1]);
+        }
+    }
+} // En L124: CertificateService::getCertificatePayload($e) no guarda hash
+\end{lstlisting}
+
+\subsubsection{Funciones y componentes largos}
+
+Se detectaron \textbf{7 funciones con más de 50 LOC} (4 sobre 80 LOC; máxima complejidad ciclomática \textbf{CC = 22} en \texttt{getCertificate\allowbreak Payload()} de 93 LOC y máxima cognitiva \textbf{CogC = 23} en \texttt{Course\allowbreak Controller::\allowbreak show()} de 115 LOC) y 3 archivos Frontend que infringen \texttt{max-lines}. La \cref{tab:diagnostico_maestro} consolida los hallazgos críticos de las tres categorías.
+
+\begin{table}[H]
+\centering
+\caption{Matriz diagnóstica consolidada de problemas detectados en la línea base (\texttt{HEAD c1d7c2ad}).}
+\label{tab:diagnostico_maestro}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{C{1.2cm} P{4.3cm} C{2.3cm} Y}
+\toprule
+\textbf{ID} & \textbf{Archivo y ubicación exacta} & \textbf{Métrica base} & \textbf{Regla vulnerada e impacto estructural} \\
+\midrule
+\texttt{DUP-01} & \texttt{Create.vue} (\texttt{L9--963}) y \texttt{Edit.vue} (\texttt{L9--966}) &
+    1\,616 LOC (83,0\,\%) & \textbf{DRY / CPD} (\texttt{PAR-01}): formulario PDP, opciones y maquetación Tailwind clonados en dos páginas. \\
+\addlinespace[2pt]
+\texttt{DUP-02} & \texttt{Course\allowbreak Controller.php} (\texttt{L106, L136}), \texttt{Store\allowbreak Course\allowbreak Request.php} (\texttt{L31}) &
+    3 copias (46 LOC) & \textbf{DRY / GRASP} (\texttt{PAR-03}): correlativo \texttt{SIGC-YYYY-NNN} y \texttt{Course\allowbreak Status::\allowbreak cases()} fuera del dominio. \\
+\addlinespace[2pt]
+\texttt{DUP-03} & \texttt{Course\allowbreak Schedule\allowbreak Service.php} (\texttt{L343}), \texttt{Course\allowbreak Credential\allowbreak Modal.vue} (\texttt{L110}) &
+    18 LOC + 3 expr.\ QR & \textbf{DRY / \texttt{no-restricted-\allowbreak syntax}} (\texttt{PAR-06..08}): duplica accesor docente y resolución QR/portapapeles. \\
+\midrule
+\texttt{AMB-01} & \texttt{Sanitize\allowbreak Academic\allowbreak Data\allowbreak Command.php} (\texttt{L32--125}) &
+    24 vars + 15 IDs & \textbf{Clean Code / Bug BD} (\texttt{PAR-02}): variables \texttt{\$c1..\$s}, \texttt{Course::\allowbreak find(1..6)} y hash no persistido. \\
+\addlinespace[2pt]
+\texttt{AMB-02} & \texttt{Course\allowbreak Controller.php} (\texttt{L53, L69}), \texttt{formatters.ts} (\texttt{L60--64, L147}) &
+    9 \texttt{\$q}, 3 \texttt{str}, 1 \texttt{curly} & \textbf{\texttt{id-denylist} / \texttt{curly}} (\texttt{PAR-03, 08}): literal mágico \texttt{'cancelado'}, identificador \texttt{str} e \texttt{if} sin llaves. \\
+\addlinespace[2pt]
+\texttt{AMB-03} & \texttt{Edit.vue} (\texttt{L76}), \texttt{Create.vue} (\texttt{L77}), \texttt{syncMarks.ts} (\texttt{L107}) &
+    3 casts + 4 props & \textbf{\texttt{no-explicit-\allowbreak any}} (\texttt{PAR-01, 08}): evasión \texttt{as any}, uniones manuales y props sin utilizar. \\
+\midrule
+\texttt{LEN-01} & \texttt{Edit.vue} (\texttt{L1--975}) y \texttt{Create.vue} (\texttt{L1--972}) &
+    975 y 972 LOC (CC 36/27) & \textbf{\texttt{max-lines} ($>300$ L)} (\texttt{PAR-01}): páginas Inertia monolíticas ($>3\times$ del umbral permitido). \\
+\addlinespace[2pt]
+\texttt{LEN-02} & \texttt{Certificate\allowbreak Service::\allowbreak getCourse\allowbreak Modules()} (\texttt{L51--199}); \texttt{handle()} (\texttt{L30--131}) &
+    149 LOC (CC 11) y 102 LOC (CC 10) & \textbf{SRP} (\texttt{PAR-05, 02}): 5 ramas estáticas \texttt{stripos()} en servicio HMAC y guion procedural con anidamiento 3. \\
+\addlinespace[2pt]
+\texttt{LEN-03} & \texttt{PeruDevs\allowbreak DniService::\allowbreak search()} (\texttt{L25--83}); \texttt{syncMarks.ts} (\texttt{L1--244}) &
+    59 LOC (CC 9) y 244 LOC (181 SLOC) & \textbf{SRP / \texttt{max-lines} ($>180$ SLOC)} (\texttt{PAR-04, 08}): caché sin validar, sin \textit{fallback}, \texttt{catch} mudo y tipos redundantes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig2_sonarqube_antes_despues.png}
+    \caption{Panel comparativo tipo SonarQube (\texttt{unsaac-mdsj-sigc-cusco}): línea base reprobada (\texttt{FAILED}, ratings \texttt{C$\cdot$C$\cdot$A}, 34,21\,\% duplicación, 93 \textit{smells}, deuda \texttt{11h 16m}) frente al estado refactorizado (\texttt{PASSED}, \texttt{A$\cdot$A$\cdot$A}).}
+    \label{fig:sonarqube_panel}
+\end{figure}
+
+La correlación entre la \cref{fig:eslint_antes} y la \cref{fig:sonarqube_panel} demuestra que las patologías eran interdependientes: la clonación del 83,0\,\% en \texttt{PAR-01} provocaba el exceso de 975 LOC y encubría el escape \texttt{as any}; los IDs mágicos en \texttt{PAR-02} ocultaban la omisión de persistencia criptográfica; y las rutinas monolíticas en \texttt{PAR-04} y \texttt{PAR-05} degradaban la resiliencia ante caídas del proveedor de DNI y la cohesión del módulo certificador.

@@ -1,0 +1,68 @@
+================================================================================
+EVIDENCIA DE VERIFICACION: PEST PHP TEST SUITE (SIGC-CUSCO)
+Directorio de ejecucion : F:\unsaac\Ing de Software\SIGC-CUSCO
+Comando ejecutado       : php artisan test --colors=never (PAO_DISABLE=true)
+Nota de alcance         : phpunit.xml ejecuta exclusivamente tests/Unit y tests/Feature (no escanea 'COMMITS - 2026-12-14'). Las pruebas frontend de resources/js se ejecutan limpiamente en vitest_validacion.txt con 'npx vp test run --dir resources/js'.
+Inicio                  : 2026-12-14 14:48:51 -05:00
+Fin                     : 2026-12-14 14:48:58 -05:00
+Tiempo de ejecucion     : 7.171 s (7171 ms)
+Exit Code               : 0
+================================================================================
+
+
+   PASS  Tests\Unit\DTOs\PersonaDniTest
+  ✓ it normaliza espacios y campos de respuesta de PeruDevs al construir PersonaDni                                                                                                                       0.03s  
+  ✓ it usa el DNI de respaldo cuando la carga externa no incluye identificador
+
+   PASS  Tests\Unit\Services\FormateadorAcademicoEspanolTest
+  ✓ it formatea fechas individuales en prosa formal en español with dataset "mes de octubre con día de un dígito"                                                                                         0.06s  
+  ✓ it formatea fechas individuales en prosa formal en español with dataset "mes de setiembre institucional en Perú"
+  ✓ it formatea fechas individuales en prosa formal en español with dataset "inicio de año en enero"
+  ✓ it formatea rangos de fechas dentro del mismo mes, entre meses y entre años with dataset "mismo mes y mismo año"
+  ✓ it formatea rangos de fechas dentro del mismo mes, entre meses y entre años with dataset "distinto mes del mismo año"
+  ✓ it formatea rangos de fechas dentro del mismo mes, entre meses y entre años with dataset "cruce de año académico"
+  ✓ it formatea rangos de fechas dentro del mismo mes, entre meses y entre años with dataset "solo fecha de inicio"
+  ✓ it convierte calificaciones vigesimales a su expresión literal oficial with dataset "sin calificación numérica"
+  ✓ it convierte calificaciones vigesimales a su expresión literal oficial with dataset "nota máxima veinte"
+  ✓ it convierte calificaciones vigesimales a su expresión literal oficial with dataset "nota distinguida dieciocho"
+  ✓ it convierte calificaciones vigesimales a su expresión literal oficial with dataset "nota mínima aprobatoria once"
+  ✓ it convierte calificaciones vigesimales a su expresión literal oficial with dataset "nota desaprobatoria diez"
+  ✓ it convierte calificaciones vigesimales a su expresión literal oficial with dataset "nota menor a diez con decimales"
+
+   PASS  Tests\Unit\Services\GeneradorQrSvgTest
+  ✓ it genera un código QR vectorial SVG válido sin cabecera XML y con el tamaño solicitado                                                                                                               0.09s  
+  ✓ it enmascara parcialmente el DNI dejando visibles solo los últimos cuatro dígitos with dataset "DNI estándar de ocho dígitos"
+  ✓ it enmascara parcialmente el DNI dejando visibles solo los últimos cuatro dígitos with dataset "cadena corta de cuatro caracteres"
+  ✓ it enmascara parcialmente el DNI dejando visibles solo los últimos cuatro dígitos with dataset "cadena vacía"
+  ✓ it construye el mensaje canónico determinista para la firma criptográfica del certificado                                                                                                             0.05s  
+
+   PASS  Tests\Unit\Services\ServicioEvaluacionAcademicaTest
+  ✓ it calcula el porcentaje de asistencia acotado entre cero y cien por ciento with dataset "tres de cuatro sesiones (75%)"                                                                              0.01s  
+  ✓ it calcula el porcentaje de asistencia acotado entre cero y cien por ciento with dataset "dos de tres sesiones redondeado a un decimal"
+  ✓ it calcula el porcentaje de asistencia acotado entre cero y cien por ciento with dataset "exceso sobre el máximo acotado a 100%"
+  ✓ it calcula el porcentaje de asistencia acotado entre cero y cien por ciento with dataset "valor negativo acotado a 0%"
+  ✓ it calcula el porcentaje de asistencia acotado entre cero y cien por ciento with dataset "total de sesiones cero usa respaldo de cuatro sesiones"
+  ✓ it respeta una asistencia mínima configurada en cero por ciento sin reemplazarla por el valor por defecto
+  ✓ it evalúa la matriz institucional de aprobación combinando asistencia mínima y nota vigesimal with dataset "aprueba en el umbral exacto (75% y nota 11.00)"                                           0.01s  
+  ✓ it evalúa la matriz institucional de aprobación combinando asistencia mínima y nota vigesimal with dataset "aprueba con asistencia completa y nota sobresaliente"
+  ✓ it evalúa la matriz institucional de aprobación combinando asistencia mínima y nota vigesimal with dataset "reprueba por baja asistencia (50%) aunque tenga nota 20"
+  ✓ it evalúa la matriz institucional de aprobación combinando asistencia mínima y nota vigesimal with dataset "reprueba por nota insuficiente (10.50) aunque tenga 100% de asistencia"
+  ✓ it evalúa la matriz institucional de aprobación combinando asistencia mínima y nota vigesimal with dataset "reprueba cuando no tiene calificación registrada"                                         0.01s  
+  ✓ it contabiliza únicamente presente y tardanza excluyendo falta, parcial y sin salida                                                                                                                  0.01s  
+
+   PASS  Tests\Unit\Services\ServicioHorarioCursoTest
+  ✓ it distribuye las sesiones y asigna el bloque horario según la modalidad del curso                                                                                                                    0.02s  
+  ✓ it lanza excepción cuando la fecha de fin es anterior a la fecha de inicio
+  ✓ it detecta cruce de horario entre dos cursos activos del mismo docente en la misma franja
+  ✓ it no reporta conflicto cuando el mismo docente dicta en modalidades con franjas horarias distintas o en cursos concluidos
+
+   PASS  Tests\Feature\FlujoAcademicoCertificacionTest
+  ✓ it ejecuta el flujo integral desde la inscripción pública hasta la emisión y verificación HMAC-SHA-256 del certificado                                                                                3.65s  
+  ✓ it impide inscripciones sobre el límite de vacantes y prohíbe a participantes cerrar actas                                                                                                            0.14s  
+
+   PASS  Tests\Feature\KioscoPermanenciaSincronizacionTest
+  ✓ it consolida permanencia por lector de DNI en kiosco y actualiza el padrón en vivo de la sesión                                                                                                       0.22s  
+  ✓ it sincroniza de forma idempotente un lote de marcaciones capturadas sin conexión en el kiosco                                                                                                        0.20s  
+
+  Tests:    40 passed (125 assertions)
+  Duration: 5.34s

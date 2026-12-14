@@ -1,0 +1,24 @@
+================================================================================
+EVIDENCIA DE VERIFICACION: LARAVEL PINT + PHPSTAN/LARASTAN (SIGC-CUSCO)
+Directorio de ejecucion : F:\unsaac\Ing de Software\SIGC-CUSCO
+================================================================================
+
+--------------------------------------------------------------------------------
+[1/2] Comando           : vendor\bin\pint --test -v --no-ansi
+Inicio                  : 2026-12-14 14:49:37 -05:00
+Fin                     : 2026-12-14 14:49:42 -05:00
+Tiempo de ejecucion     : 4.535 s (4535 ms)
+Exit Code               : 0
+--------------------------------------------------------------------------------
+{"tool":"pint","result":"passed"}
+
+--------------------------------------------------------------------------------
+[2/2] Comando           : vendor\bin\phpstan analyse --no-progress --memory-limit=1G --no-ansi
+Inicio                  : 2026-12-14 14:49:42 -05:00
+Fin                     : 2026-12-14 14:49:46 -05:00
+Tiempo de ejecucion     : 4.451 s (4451 ms)
+Exit Code               : 0
+--------------------------------------------------------------------------------
+Note: Using configuration file F:\unsaac\Ing de Software\SIGC-CUSCO\phpstan.neon.
+
+ [OK] No errors

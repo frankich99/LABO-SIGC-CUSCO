@@ -1,0 +1,795 @@
+{
+  "metadata": {
+    "proyecto": "SIGC-CUSCO (Sistema Integrado de Gestión de Capacitaciones - MDSJ / UNSAAC)",
+    "repositorio_origen": "F:/unsaac/Ing de Software/SIGC-CUSCO",
+    "modo_extraccion": "100% solo lectura (git archive/show sobre HEAD c1d7c2ad vs Working Tree 2026-12-14)",
+    "estado_antes": {
+      "referencia": "git HEAD c1d7c2ad",
+      "total_archivos_analizados": 333,
+      "archivos_app_php": 77,
+      "archivos_resources_js": 256
+    },
+    "estado_despues": {
+      "referencia": "Working Tree 2026-12-14",
+      "total_archivos_analizados": 426,
+      "archivos_app_php": 82,
+      "archivos_resources_js_total": 344,
+      "archivos_resources_js_fuente_sin_autogenerados": 253
+    },
+    "resumen_muestra_extraida": {
+      "total_pares": 8,
+      "archivos_antes_guardados": 21,
+      "archivos_despues_guardados": 24,
+      "lineas_totales_antes": 4858,
+      "lineas_totales_despues": 4026,
+      "reduccion_neta_lineas": -832,
+      "reduccion_porcentual": -17.13
+    },
+    "cobertura_rubrica_lab12": {
+      "parte_1_problemas_detectados": [
+        "Código duplicado (vistas clonadas Create/Edit, algoritmo SIGC-YYYY-NNN triplicado, mapeo de enums triplicado, concatenación nominal y fetch/portapapeles repetidos)",
+        "Variables ambiguas y números mágicos ($c4, $c5, $c6, $c1, $e, $s, $q, u, str; IDs mágicos 1, 3, 4, 5, 6; literales crudos 'cancelado', 75, 4, 240)",
+        "Funciones largas y métodos monolíticos (Create.vue 972 L / Edit.vue 975 L, CertificateService::getCourseModules 149 L, SanitizeAcademicDataCommand::handle 102 L, PeruDevsDniService::search 59 L)"
+      ],
+      "parte_2_mejoras_aplicadas": [
+        "Métodos pequeños y cohesivos (consultarEndpoint, generarSiguienteCodigo, opciones, opcionesDocentes, normalizarDatosDocente, resolvedCode, formatearNombrePersona, soloDigitos)",
+        "Mejor estructura arquitectónica (extracción de FormularioCurso.vue, composable usarModalCredencial.ts, utilidad clipboard.ts, contrato DIP ServicioConsultaDni, DTO inmutable readonly class PersonaDni, Enums tipados)",
+        "Comentarios útiles y estándares de codificación (PHPDoc/TSDoc con shapes genéricos, invariantes criptográficos HMAC-SHA-256, nota legal Ley N.° 29733 y eliminación de comentarios redundantes)"
+      ]
+    }
+  },
+  "pares": [
+    {
+      "id": "PAR-01",
+      "titulo": "Eliminación masiva de duplicación entre vistas de creación y edición de capacitaciones",
+      "capa": "Frontend (Vue 3 + Inertia.js + TypeScript)",
+      "categorias_lab12": [
+        "Código duplicado -> DRY / Extracción de componente",
+        "Funciones/vistas largas -> Mejor estructura modular",
+        "Tipado débil (as any) -> Interfaces de dominio descriptivas en español"
+      ],
+      "antes": {
+        "referencia": "c1d7c2ad",
+        "archivos": [
+          {
+            "ruta_original": "resources/js/pages/courses/Create.vue",
+            "ruta_extraida": "codigo/antes/resources/js/pages/courses/Create.vue",
+            "lineas": 972,
+            "bytes": 53302
+          },
+          {
+            "ruta_original": "resources/js/pages/courses/Edit.vue",
+            "ruta_extraida": "codigo/antes/resources/js/pages/courses/Edit.vue",
+            "lineas": 975,
+            "bytes": 53812
+          }
+        ],
+        "lineas_totales": 1947,
+        "bytes_totales": 107114
+      },
+      "despues": {
+        "referencia": "2026-12-14",
+        "archivos": [
+          {
+            "ruta_nueva": "resources/js/pages/cursos/Crear.vue",
+            "ruta_extraida": "codigo/despues/resources/js/pages/cursos/Crear.vue",
+            "lineas": 80,
+            "bytes": 3660
+          },
+          {
+            "ruta_nueva": "resources/js/pages/cursos/Editar.vue",
+            "ruta_extraida": "codigo/despues/resources/js/pages/cursos/Editar.vue",
+            "lineas": 83,
+            "bytes": 3825
+          },
+          {
+            "ruta_nueva": "resources/js/components/cursos/FormularioCurso.vue",
+            "ruta_extraida": "codigo/despues/resources/js/components/cursos/FormularioCurso.vue",
+            "lineas": 909,
+            "bytes": 45757
+          }
+        ],
+        "lineas_totales": 1072,
+        "bytes_totales": 53242
+      },
+      "metricas_cambio": {
+        "delta_lineas": -875,
+        "variacion_porcentual": -44.94,
+        "reduccion_vista_crear": "972 -> 80 líneas (-91.77%)",
+        "reduccion_vista_editar": "975 -> 83 líneas (-91.49%)"
+      },
+      "code_smells_antes": [
+        {
+          "tipo": "Código duplicado masivo (~95% de clonación estructural)",
+          "ubicacion": "Create.vue:64-972 y Edit.vue:60-975",
+          "snippet": "const form = useForm({ code: ..., pdp_code: ..., pdp_year: 2026, ... min_attendance_percentage: 75, capacity: 30, status: 'abierto' }); const statusOptions = [ { value: 'abierto', label: 'Abierto', ... }, ... ]; /* +820 líneas de tarjetas, inputs y validaciones idénticas */",
+          "impacto": "Cualquier ajuste en campos PDP, reglas de fechas o diseño institucional obligaba a editar manualmente casi 1,000 líneas en dos archivos distintos."
+        },
+        {
+          "tipo": "Interfaz local duplicada y casteo inseguro 'as any'",
+          "ubicacion": "Create.vue:43-50 y Edit.vue:74-77",
+          "snippet": "interface Instructor { id: number; name: string; ... } // Create.vue:43 | instructor_name: props.course.instructor_name || (props.course as any).instructor_display_name || '' // Edit.vue:74-77",
+          "impacto": "Rompía la verificación estática de TypeScript y desalineaba el contrato de datos entre creación y edición."
+        }
+      ],
+      "tecnicas_refactorizacion_despues": [
+        {
+          "tecnica": "Extracción de Componente Compartido Parametrizado (DRY / SRP)",
+          "ubicacion": "FormularioCurso.vue:41-76, 130-147; Crear.vue:77; Editar.vue:80",
+          "snippet": "const props = defineProps<{ mode: 'create' | 'edit'; course?: DatosEditablesCurso; suggestedCode?: string; }>(); /* ... */ <FormularioCurso mode=\"create\" :suggested-code=\"codigo_sugerido\" />",
+          "beneficio": "Las páginas Crear.vue (80 L) y Editar.vue (83 L) quedan reducidas exclusivamente a cabecera y breadcrumbs, concentrando el formulario único en FormularioCurso.vue y eliminando 875 líneas duplicadas."
+        },
+        {
+          "tecnica": "Tipado estricto de dominio en español sin 'any'",
+          "ubicacion": "FormularioCurso.vue:39, 64-67",
+          "snippet": "import type { DatosEditablesCurso, ValorEstadoCurso } from '@/types/cursos'; nombre_docente: props.course?.nombre_docente || props.course?.nombre_docente_mostrar || ''",
+          "beneficio": "Acceso fuertemente tipado a nombre_docente_mostrar y estados válidos del curso."
+        }
+      ]
+    },
+    {
+      "id": "PAR-02",
+      "titulo": "Refactorización de comando Artisan con variables ambiguas, IDs mágicos y bloques repetidos",
+      "capa": "Backend (Laravel Console Command - PHP 8.3)",
+      "categorias_lab12": [
+        "Variables ambiguas -> Nombres descriptivos de dominio",
+        "Números/IDs mágicos y bloques duplicados -> Consultas dinámicas declarativas",
+        "Función larga -> Método handle() compacto y corrección de persistencia"
+      ],
+      "antes": {
+        "referencia": "c1d7c2ad",
+        "archivos": [
+          {
+            "ruta_original": "app/Console/Commands/SanitizeAcademicDataCommand.php",
+            "ruta_extraida": "codigo/antes/app/Console/Commands/SanitizeAcademicDataCommand.php",
+            "lineas": 132,
+            "bytes": 5119
+          }
+        ],
+        "lineas_totales": 132,
+        "bytes_totales": 5119
+      },
+      "despues": {
+        "referencia": "2026-12-14",
+        "archivos": [
+          {
+            "ruta_nueva": "app/Console/Commands/SanearDatosAcademicosCommand.php",
+            "ruta_extraida": "codigo/despues/app/Console/Commands/SanearDatosAcademicosCommand.php",
+            "lineas": 68,
+            "bytes": 2227
+          }
+        ],
+        "lineas_totales": 68,
+        "bytes_totales": 2227
+      },
+      "metricas_cambio": {
+        "delta_lineas": -64,
+        "variacion_porcentual": -48.48,
+        "reduccion_metodo_handle": "102 -> 45 líneas (-55.88%)"
+      },
+      "code_smells_antes": [
+        {
+          "tipo": "Variables ambiguas de 1 a 2 caracteres",
+          "ubicacion": "SanitizeAcademicDataCommand.php:35, 51, 67, 84, 99, 102, 123",
+          "snippet": "$c4 = Course::find(4); ... $c5 = Course::find(5); ... $c6 = Course::find(6); ... $c1 = Course::find(1); ... $e = Enrollment::find($enrollmentId); for ($s = 1; $s <= $sessions; $s++)",
+          "impacto": "Identificadores crípticos ($c4, $e, $s) que obligan a leer todo el bloque para deducir qué entidad representan."
+        },
+        {
+          "tipo": "IDs mágicos acoplados a registros específicos y bloques update() clonados",
+          "ubicacion": "SanitizeAcademicDataCommand.php:35-81, 91-96, 113",
+          "snippet": "$course1Enrollments = [3 => 4, 4 => 4, 5 => 3, 6 => 3]; ... 'min_attendance_percentage' => 75, ... 'recorded_by' => 1",
+          "impacto": "Frágil ante cualquier entorno de base de datos distinto al local; triplicaba llamadas update() con literales mágicos."
+        },
+        {
+          "tipo": "Llamada de solo lectura sin efecto colateral en bucle final",
+          "ubicacion": "SanitizeAcademicDataCommand.php:122-125",
+          "snippet": "foreach ($approved as $e) { CertificateService::getCertificatePayload($e); }",
+          "impacto": "getCertificatePayload() calcula datos en memoria sin guardar en BD, por lo que no persistía hash_certificado."
+        }
+      ],
+      "tecnicas_refactorizacion_despues": [
+        {
+          "tecnica": "Renombrado semántico y consultas Eloquent basadas en invariantes de negocio",
+          "ubicacion": "SanearDatosAcademicosCommand.php:27-48",
+          "snippet": "$cursosCerrados = Curso::whereNotNull('acta_cerrada_en')->get(); ... $inscripcionesConSesiones = Inscripcion::where('sesiones_asistidas', '>', 0)->get(); foreach ($inscripcionesConSesiones as $inscripcion) { for ($sesion = 1; ... ) }",
+          "beneficio": "Elimina todos los IDs mágicos y bloques repetidos, operando sobre cualquier curso con acta cerrada o inscripción con sesiones."
+        },
+        {
+          "tecnica": "Persistencia explícita de firma criptográfica HMAC-SHA-256",
+          "ubicacion": "SanearDatosAcademicosCommand.php:50-62",
+          "snippet": "if (! empty($inscripcion->codigo_certificado) && empty($inscripcion->hash_certificado)) { $inscripcion->update(['hash_certificado' => ServicioCertificado::firmar($inscripcion), ...]); }",
+          "beneficio": "Corrige el defecto funcional asegurando que los certificados aprobados queden firmados en base de datos."
+        }
+      ]
+    },
+    {
+      "id": "PAR-03",
+      "titulo": "Consolidación de lógica triplicada en ControladorCurso, GuardarCursoRequest, Curso y EstadoCurso",
+      "capa": "Backend (Controller + FormRequest + Model + Enum + Trait - PHP 8.3)",
+      "categorias_lab12": [
+        "Código duplicado/triplicado -> Métodos pequeños y Experto en Información",
+        "Primitivas crudas y variables cortas ($q, 'cancelado') -> Enums tipados y nombres descriptivos",
+        "Comentarios útiles -> PHPDoc tipado y trazabilidad normativa (Ley N.° 29733)"
+      ],
+      "antes": {
+        "referencia": "c1d7c2ad",
+        "archivos": [
+          {
+            "ruta_original": "app/Http/Controllers/CourseController.php",
+            "ruta_extraida": "codigo/antes/app/Http/Controllers/CourseController.php",
+            "lineas": 360,
+            "bytes": 14014
+          },
+          {
+            "ruta_original": "app/Http/Requests/StoreCourseRequest.php",
+            "ruta_extraida": "codigo/antes/app/Http/Requests/StoreCourseRequest.php",
+            "lineas": 88,
+            "bytes": 2416
+          },
+          {
+            "ruta_original": "app/Models/Course.php",
+            "ruta_extraida": "codigo/antes/app/Models/Course.php",
+            "lineas": 252,
+            "bytes": 7079
+          },
+          {
+            "ruta_original": "app/Enums/CourseStatus.php",
+            "ruta_extraida": "codigo/antes/app/Enums/CourseStatus.php",
+            "lineas": 37,
+            "bytes": 1209
+          },
+          {
+            "ruta_original": "app/Concerns/CourseValidationRules.php",
+            "ruta_extraida": "codigo/antes/app/Concerns/CourseValidationRules.php",
+            "lineas": 123,
+            "bytes": 5829
+          }
+        ],
+        "lineas_totales": 860,
+        "bytes_totales": 30547
+      },
+      "despues": {
+        "referencia": "2026-12-14",
+        "archivos": [
+          {
+            "ruta_nueva": "app/Http/Controllers/ControladorCurso.php",
+            "ruta_extraida": "codigo/despues/app/Http/Controllers/ControladorCurso.php",
+            "lineas": 340,
+            "bytes": 13952
+          },
+          {
+            "ruta_nueva": "app/Http/Requests/GuardarCursoRequest.php",
+            "ruta_extraida": "codigo/despues/app/Http/Requests/GuardarCursoRequest.php",
+            "lineas": 64,
+            "bytes": 1689
+          },
+          {
+            "ruta_nueva": "app/Models/Curso.php",
+            "ruta_extraida": "codigo/despues/app/Models/Curso.php",
+            "lineas": 289,
+            "bytes": 8662
+          },
+          {
+            "ruta_nueva": "app/Enums/EstadoCurso.php",
+            "ruta_extraida": "codigo/despues/app/Enums/EstadoCurso.php",
+            "lineas": 53,
+            "bytes": 1669
+          },
+          {
+            "ruta_nueva": "app/Concerns/ReglasValidacionCurso.php",
+            "ruta_extraida": "codigo/despues/app/Concerns/ReglasValidacionCurso.php",
+            "lineas": 113,
+            "bytes": 5460
+          }
+        ],
+        "lineas_totales": 859,
+        "bytes_totales": 31432
+      },
+      "metricas_cambio": {
+        "delta_lineas": -1,
+        "reduccion_form_request": "88 -> 64 líneas (-27.27%)",
+        "reduccion_controlador": "360 -> 340 líneas (-5.56%, añadiendo notificaciones de cambios y carga de avisos)",
+        "bloques_clonados_eliminados": 4
+      },
+      "code_smells_antes": [
+        {
+          "tipo": "Algoritmo generador de código correlativo 'SIGC-YYYY-NNN' triplicado",
+          "ubicacion": "CourseController.php:106-118, CourseController.php:135-149 y StoreCourseRequest.php:30-46",
+          "snippet": "$year = date('Y'); $prefix = \"SIGC-{$year}-\"; $latest = Course::where('code', 'like', \"{$prefix}%\")->orderByDesc('id')->value('code'); if ($latest && preg_match('/SIGC-\\d{4}-(\\d+)/', $latest, $matches)) { $nextNumber = ((int) $matches[1]) + 1; } else { $nextNumber = (Course::max('id') ?: 0) + 1; }",
+          "impacto": "Tres copias exactas de 15 líneas para calcular el siguiente código institucional del curso."
+        },
+        {
+          "tipo": "Transformación de opciones de Enum triplicada y consulta de docentes duplicada",
+          "ubicacion": "CourseController.php:59-62, 96-104, 291-299",
+          "snippet": "$statuses = array_map(fn (CourseStatus $status) => ['value' => $status->value, 'label' => $status->label()], CourseStatus::cases());",
+          "impacto": "Violación DRY en index(), create() y edit()."
+        },
+        {
+          "tipo": "Concatenación manual del nombre del docente cuadruplicada y literales mágicos",
+          "ubicacion": "CourseController.php:53, 69, 151-158, 316-323; CourseValidationRules.php:89; Course.php:152-154",
+          "snippet": "->where('status', '!=', 'cancelado') // L53 | $validated['instructor_name'] = trim(\"{$user->name} {$user->paterno} {$user->materno}\") ?: $user->name; // L156, L321",
+          "impacto": "Uso inconsistente de cadenas mágicas frente a Enums, variables cortas $q y lógica nominal dispersa."
+        }
+      ],
+      "tecnicas_refactorizacion_despues": [
+        {
+          "tecnica": "Extracción al Modelo y Enum (Information Expert + DRY)",
+          "ubicacion": "Curso.php:170-185 y EstadoCurso.php:43-52",
+          "snippet": "public static function generarSiguienteCodigo(?string $anio = null): string { ... } // Curso.php | public static function opciones(): array { ... } // EstadoCurso.php",
+          "beneficio": "Reemplaza las 3 copias del algoritmo correlativo por Curso::generarSiguienteCodigo() y las 3 copias del mapeo por EstadoCurso::opciones()."
+        },
+        {
+          "tecnica": "Extracción de métodos privados cohesivos y reutilización de accesor nombre_completo",
+          "ubicacion": "ControladorCurso.php:311-339 y ReglasValidacionCurso.php:76-86",
+          "snippet": "private function opcionesDocentes(): Collection { ... } private function normalizarDatosDocente(array $datosValidados): array { ... $datosValidados['nombre_docente'] = $usuario->nombre_completo; }",
+          "beneficio": "Métodos pequeños de responsabilidad única, uso uniforme de EstadoInscripcion::Cancelado->value y variables explícitas ($consulta, $solicitud, $esPersonalAutorizado)."
+        }
+      ]
+    },
+    {
+      "id": "PAR-04",
+      "titulo": "Descomposición de consulta externa de DNI, Inversión de Dependencias (DIP) y DTO inmutable",
+      "capa": "Backend (Service + Contract + Readonly DTO - PHP 8.3)",
+      "categorias_lab12": [
+        "Función larga -> Métodos pequeños con responsabilidad única (SRP)",
+        "Mejor estructura -> Contrato DIP (ServicioConsultaDni) + DTO readonly (PersonaDni)",
+        "Comentarios útiles y manejo explícito de errores/caché"
+      ],
+      "antes": {
+        "referencia": "c1d7c2ad",
+        "archivos": [
+          {
+            "ruta_original": "app/Services/Dni/PeruDevsDniService.php",
+            "ruta_extraida": "codigo/antes/app/Services/Dni/PeruDevsDniService.php",
+            "lineas": 84,
+            "bytes": 2398
+          },
+          {
+            "ruta_original": "app/DTOs/DniPerson.php",
+            "ruta_extraida": "codigo/antes/app/DTOs/DniPerson.php",
+            "lineas": 46,
+            "bytes": 1257
+          },
+          {
+            "ruta_original": "app/Contracts/DniLookupService.php",
+            "ruta_extraida": "codigo/antes/app/Contracts/DniLookupService.php",
+            "lineas": 13,
+            "bytes": 211
+          }
+        ],
+        "lineas_totales": 143,
+        "bytes_totales": 3866
+      },
+      "despues": {
+        "referencia": "2026-12-14",
+        "archivos": [
+          {
+            "ruta_nueva": "app/Services/Dni/ServicioDniPeruDevs.php",
+            "ruta_extraida": "codigo/despues/app/Services/Dni/ServicioDniPeruDevs.php",
+            "lineas": 141,
+            "bytes": 4637
+          },
+          {
+            "ruta_nueva": "app/DTOs/PersonaDni.php",
+            "ruta_extraida": "codigo/despues/app/DTOs/PersonaDni.php",
+            "lineas": 46,
+            "bytes": 1439
+          },
+          {
+            "ruta_nueva": "app/Contracts/ServicioConsultaDni.php",
+            "ruta_extraida": "codigo/despues/app/Contracts/ServicioConsultaDni.php",
+            "lineas": 13,
+            "bytes": 257
+          }
+        ],
+        "lineas_totales": 200,
+        "bytes_totales": 6333
+      },
+      "metricas_cambio": {
+        "delta_lineas": 57,
+        "metodos_cohesivos_extraidos": "1 método monolítico search() -> buscar() + consultarEndpoint() + sanitización en constructor",
+        "resiliencia_endpoints": "1 endpoint rígido -> cadena de fallback ['/dni/complete', '/dni/simple']"
+      },
+      "code_smells_antes": [
+        {
+          "tipo": "Método search() monolítico con captura silenciosa de excepciones y caché no verificado",
+          "ubicacion": "PeruDevsDniService.php:25-83",
+          "snippet": "if ($cachedData !== null) { return DniPerson::fromPeruDevs($cachedData); } ... catch (Throwable) { Log::error('PeruDevs DNI service exception.'); return null; }",
+          "impacto": "Mezclaba validación, caché, transporte HTTP, parseo y logging; devolvía DTOs vacíos si el caché carecía de nombres y descartaba el mensaje de la excepción."
+        },
+        {
+          "tipo": "Mapeo frágil de clave DNI e inconsistencia Spanglish en DTO",
+          "ubicacion": "DniPerson.php:20-28, 34-36",
+          "snippet": "public static function fromPeruDevs(array $data): self { return new self(dni: (string) ($data['id'] ?? ''), nombres: ...); }",
+          "impacto": "Si el proveedor respondía con 'dni' o 'numero' en vez de 'id', el DTO quedaba con dni vacío; mezclaba métodos en inglés con propiedades en español."
+        }
+      ],
+      "tecnicas_refactorizacion_despues": [
+        {
+          "tecnica": "Extracción de método protegido consultarEndpoint() con contrato PHPDoc estructurado",
+          "ubicacion": "ServicioDniPeruDevs.php:53-72, 74-140",
+          "snippet": "/** @return array{persona: ?PersonaDni, crudo: ?array<string, mixed>, debeReintentar: bool} */ protected function consultarEndpoint(string $rutaEndpoint, string $dniLimpio, int $tiempoEspera): array",
+          "beneficio": "Separa la política de orquestación/caché/reintento (buscar) de la petición HTTP individual y registra contexto diagnóstico completo (endpoint, estado_http, error)."
+        },
+        {
+          "tecnica": "DTO inmutable readonly class PersonaDni con resolución multi-clave y respaldo",
+          "ubicacion": "PersonaDni.php:5-29, 34-45",
+          "snippet": "public static function desdePeruDevs(array $datos, ?string $dniRespaldo = null): self { return new self(dni: trim((string) ($datos['id'] ?? $datos['dni'] ?? $datos['numero'] ?? $dniRespaldo ?? '')), ...); }",
+          "beneficio": "Garantiza integridad del DNI entre endpoints completo/simple y unifica 100% la nomenclatura del dominio en español."
+        }
+      ]
+    },
+    {
+      "id": "PAR-05",
+      "titulo": "Simplificación de función larga de 149 líneas y depuración de comentarios en ServicioCertificado",
+      "capa": "Backend (Domain Services - PHP 8.3)",
+      "categorias_lab12": [
+        "Funciones largas -> Métodos pequeños y eliminación de ramas hardcodeadas",
+        "Comentarios redundantes -> Comentarios útiles orientados a invariantes criptográficos",
+        "Mejor estructura -> Delegación SRP en FormateadorAcademicoEspanol"
+      ],
+      "antes": {
+        "referencia": "c1d7c2ad",
+        "archivos": [
+          {
+            "ruta_original": "app/Services/CertificateService.php",
+            "ruta_extraida": "codigo/antes/app/Services/CertificateService.php",
+            "lineas": 401,
+            "bytes": 18293
+          },
+          {
+            "ruta_original": "app/Services/SpanishAcademicFormatter.php",
+            "ruta_extraida": "codigo/antes/app/Services/SpanishAcademicFormatter.php",
+            "lineas": 126,
+            "bytes": 4366
+          }
+        ],
+        "lineas_totales": 527,
+        "bytes_totales": 22659
+      },
+      "despues": {
+        "referencia": "2026-12-14",
+        "archivos": [
+          {
+            "ruta_nueva": "app/Services/ServicioCertificado.php",
+            "ruta_extraida": "codigo/despues/app/Services/ServicioCertificado.php",
+            "lineas": 302,
+            "bytes": 12798
+          },
+          {
+            "ruta_nueva": "app/Services/FormateadorAcademicoEspanol.php",
+            "ruta_extraida": "codigo/despues/app/Services/FormateadorAcademicoEspanol.php",
+            "lineas": 128,
+            "bytes": 4390
+          }
+        ],
+        "lineas_totales": 430,
+        "bytes_totales": 17188
+      },
+      "metricas_cambio": {
+        "delta_lineas": -97,
+        "variacion_porcentual": -18.41,
+        "reduccion_servicio_certificado": "401 -> 302 líneas (-24.69%)",
+        "reduccion_metodo_modulos": "149 -> 61 líneas (-59.06%)"
+      },
+      "code_smells_antes": [
+        {
+          "tipo": "Función larga getCourseModules() de 149 líneas con 5 matrices literales repetitivas",
+          "ubicacion": "CertificateService.php:51-199",
+          "snippet": "if (stripos($title, 'Laravel') !== false ...) { return [...]; } if (stripos($title, 'Ciberseguridad') !== false ...) { return [...]; } if (stripos($title, 'Scrum') !== false ...) { return [...]; } if (stripos($title, 'Python') !== false ...) { return [...]; }",
+          "impacto": "Acoplaba catálogos temáticos estáticos dentro del servicio de firma criptográfica y repetía 20 estructuras de módulos casi idénticas."
+        },
+        {
+          "tipo": "Comentarios triviales redundantes en delegados de una línea",
+          "ubicacion": "CertificateService.php:11-44",
+          "snippet": "/** Genera el SVG del código QR permanente para verificación. */ public static function generateQrSvg(string $url, int $size = 200): string { return (new QrSvgGenerator)->generate($url, $size); }",
+          "impacto": "Ruido visual en métodos autoexplicativos frente a las secciones criptográficas críticas."
+        }
+      ],
+      "tecnicas_refactorizacion_despues": [
+        {
+          "tecnica": "Acotación de método largo y delegación de temarios personalizados a ConfiguracionCertificado",
+          "ubicacion": "ServicioCertificado.php:40-100, 247-249",
+          "snippet": "$modulos = is_array($configuracion['modulos'] ?? null) ? $configuracion['modulos'] : self::obtenerModulosCurso($curso);",
+          "beneficio": "Reduce obtenerModulosCurso() en 59% manteniendo plantillas por defecto concisas mientras cada curso persiste sus módulos propios en configuración."
+        },
+        {
+          "tecnica": "Comentarios útiles focalizados en seguridad HMAC-SHA-256 y comparación en tiempo constante",
+          "ubicacion": "ServicioCertificado.php:112-202 y FormateadorAcademicoEspanol.php:14-27, 29-127",
+          "snippet": "/** Valida en tiempo constante el token criptográfico del QR permanente. */ public static function verificarFirmaQr(Inscripcion $inscripcion, ?string $firma): bool { ... return hash_equals($esperada, strtolower(trim($firma))); }",
+          "beneficio": "Elimina docblocks redundantes en wrappers simples y documenta con precisión invariantes de firma canónica, hash_equals y constantes simbólicas MESES_ESPANOL."
+        }
+      ]
+    },
+    {
+      "id": "PAR-06",
+      "titulo": "Eliminación de método duplicado y uso de constantes simbólicas y Enums en Horarios y Evaluación Académica",
+      "capa": "Backend (Domain Services + Enum - PHP 8.3)",
+      "categorias_lab12": [
+        "Código duplicado -> Reutilización de accesor del modelo ($curso->nombre_docente_mostrar)",
+        "Números mágicos (11.0, 75, 240) -> Constantes simbólicas y Enums con métodos de negocio",
+        "Comentarios útiles -> Documentación de casos borde (asistencia mínima 0%)"
+      ],
+      "antes": {
+        "referencia": "c1d7c2ad",
+        "archivos": [
+          {
+            "ruta_original": "app/Services/CourseScheduleService.php",
+            "ruta_extraida": "codigo/antes/app/Services/CourseScheduleService.php",
+            "lineas": 361,
+            "bytes": 12415
+          },
+          {
+            "ruta_original": "app/Services/AcademicEvaluationService.php",
+            "ruta_extraida": "codigo/antes/app/Services/AcademicEvaluationService.php",
+            "lineas": 89,
+            "bytes": 3136
+          },
+          {
+            "ruta_original": "app/Enums/AttendanceStatus.php",
+            "ruta_extraida": "codigo/antes/app/Enums/AttendanceStatus.php",
+            "lineas": 60,
+            "bytes": 1404
+          }
+        ],
+        "lineas_totales": 510,
+        "bytes_totales": 16955
+      },
+      "despues": {
+        "referencia": "2026-12-14",
+        "archivos": [
+          {
+            "ruta_nueva": "app/Services/ServicioHorarioCurso.php",
+            "ruta_extraida": "codigo/despues/app/Services/ServicioHorarioCurso.php",
+            "lineas": 334,
+            "bytes": 11547
+          },
+          {
+            "ruta_nueva": "app/Services/ServicioEvaluacionAcademica.php",
+            "ruta_extraida": "codigo/despues/app/Services/ServicioEvaluacionAcademica.php",
+            "lineas": 89,
+            "bytes": 3195
+          },
+          {
+            "ruta_nueva": "app/Enums/EstadoAsistencia.php",
+            "ruta_extraida": "codigo/despues/app/Enums/EstadoAsistencia.php",
+            "lineas": 60,
+            "bytes": 1407
+          }
+        ],
+        "lineas_totales": 483,
+        "bytes_totales": 16149
+      },
+      "metricas_cambio": {
+        "delta_lineas": -27,
+        "variacion_porcentual": -5.29,
+        "reduccion_servicio_horario": "361 -> 334 líneas (-7.48%)"
+      },
+      "code_smells_antes": [
+        {
+          "tipo": "Método privado resolveInstructorName() duplicando lógica del modelo Course",
+          "ubicacion": "CourseScheduleService.php:98, 343-360",
+          "snippet": "private function resolveInstructorName(Course $course): string { ... $parts = array_filter([$course->instructor->name, $course->instructor->paterno, $course->instructor->materno]); return implode(' ', $parts) ?: $course->instructor->name; }",
+          "impacto": "18 líneas duplicadas que reimplementaban exactamente Course::getInstructorDisplayNameAttribute()."
+        },
+        {
+          "tipo": "Mezcla léxica inglés/español en constantes y reglas académicas",
+          "ubicacion": "AcademicEvaluationService.php:12-14, 49-56, 86; AttendanceStatus.php:16-45",
+          "snippet": "public const PASSING_GRADE = 11.0; public const DEFAULT_MIN_ATTENDANCE = 75; ... AttendanceStatus::countedValues() ... EnrollmentStatus::Aprobado",
+          "impacto": "Fricción cognitiva entre reglas de negocio en español ('Aprobado', 'Presente', 'Tardanza') y métodos/constantes en inglés."
+        }
+      ],
+      "tecnicas_refactorizacion_despues": [
+        {
+          "tecnica": "Eliminación de método duplicado delegando al accesor del modelo Curso",
+          "ubicacion": "ServicioHorarioCurso.php:93",
+          "snippet": "'docente' => $curso->nombre_docente_mostrar,",
+          "beneficio": "Suprime las 18 líneas de resolveInstructorName() respetando DRY y encapsulamiento."
+        },
+        {
+          "tecnica": "Constantes simbólicas expresivas, operador null-coalescing (??) y Enums cohesivos",
+          "ubicacion": "ServicioEvaluacionAcademica.php:12-14, 27-30, 48-56, 62-88; EstadoAsistencia.php:16-32",
+          "snippet": "public const NOTA_APROBATORIA = 11.0; public const ASISTENCIA_MINIMA_DEFECTO = 75; ... return $curso->porcentaje_asistencia_minima ?? self::ASISTENCIA_MINIMA_DEFECTO;",
+          "beneficio": "Expresa las reglas institucionales sin números mágicos, preserva cursos con 0% de asistencia mínima usando ?? en lugar de ?: y centraliza estados válidos en EstadoAsistencia::valoresContabilizados()."
+        }
+      ]
+    },
+    {
+      "id": "PAR-07",
+      "titulo": "Extracción de Composable usarModalCredencial, utilidad clipboard y modal accesible ModalCredencialCurso",
+      "capa": "Frontend (Vue 3 Composable + Utility + Component - TypeScript)",
+      "categorias_lab12": [
+        "Código duplicado entre páginas -> Extracción de Composable y módulo de portapapeles",
+        "Expresiones repetidas en template -> Métodos pequeños (resolvedCode, handleCopy)",
+        "Mejor estructura y accesibilidad ARIA (DialogTitle / DialogDescription)"
+      ],
+      "antes": {
+        "referencia": "c1d7c2ad",
+        "archivos": [
+          {
+            "ruta_original": "resources/js/components/courses/CourseCredentialModal.vue",
+            "ruta_extraida": "codigo/antes/resources/js/components/courses/CourseCredentialModal.vue",
+            "lineas": 131,
+            "bytes": 4831
+          }
+        ],
+        "lineas_totales": 131,
+        "bytes_totales": 4831
+      },
+      "despues": {
+        "referencia": "2026-12-14",
+        "archivos": [
+          {
+            "ruta_nueva": "resources/js/components/cursos/ModalCredencialCurso.vue",
+            "ruta_extraida": "codigo/despues/resources/js/components/cursos/ModalCredencialCurso.vue",
+            "lineas": 156,
+            "bytes": 5628
+          },
+          {
+            "ruta_nueva": "resources/js/composables/usarModalCredencial.ts",
+            "ruta_extraida": "codigo/despues/resources/js/composables/usarModalCredencial.ts",
+            "lineas": 100,
+            "bytes": 3209
+          },
+          {
+            "ruta_nueva": "resources/js/lib/clipboard.ts",
+            "ruta_extraida": "codigo/despues/resources/js/lib/clipboard.ts",
+            "lineas": 64,
+            "bytes": 1717
+          }
+        ],
+        "lineas_totales": 320,
+        "bytes_totales": 10554
+      },
+      "metricas_cambio": {
+        "delta_lineas": 189,
+        "consumidores_desduplicados": "Reutilizado en Panel.vue, Mostrar.vue y VistaPublicaCurso.vue (eliminando fetch/.then() y diálogos inline repetidos en Dashboard.vue:115-166 y CoursePublicView.vue:178-198)"
+      },
+      "code_smells_antes": [
+        {
+          "tipo": "Expresión de resolución de código repetida 3 veces y concatenación manual de apellidos en template",
+          "ubicacion": "CourseCredentialModal.vue:70, 80-82, 102, 110",
+          "snippet": "{{ qrCode || enrollment?.credential_code }} ... {{ enrollment?.nombres }} {{ enrollment?.paterno }} {{ enrollment?.materno || '' }} ... @click=\"emit('copyCode', qrCode || enrollment?.credential_code || '')\"",
+          "impacto": "Duplicación en plantilla, ausencia de código de respaldo INS-{curso}-{dni} y acoplamiento con el padre para copiar al portapapeles."
+        },
+        {
+          "tipo": "Estado reactivo de credencial QR y copia al portapapeles duplicados en múltiples vistas sin fallback HTTP",
+          "ubicacion": "Contexto en Dashboard.vue:115-166 y CoursePublicView.vue:191-198",
+          "snippet": "fetch(credentialQr.url(enrollment.id)).then(...).catch(...).finally(...) // Dashboard.vue | await navigator.clipboard.writeText(code); // falla en contextos HTTP de red local",
+          "impacto": "Cada página gestionaba sus propios refs de carga/SVG y fallaba al copiar en kioscos/redes locales sin HTTPS."
+        }
+      ],
+      "tecnicas_refactorizacion_despues": [
+        {
+          "tecnica": "Extracción de Composable usarModalCredencial() y utilidad copyToClipboard() con fallback textarea",
+          "ubicacion": "usarModalCredencial.ts:17-99 y clipboard.ts:13-64",
+          "snippet": "export function usarModalCredencial() { ... async function abrirModalCredencial(inscripcion: DestinoInscripcionCredencial): Promise<void> { ... } } // + copyToClipboard con fallback document.execCommand('copy')",
+          "beneficio": "Desacopla la obtención asíncrona del SVG QR, notificaciones de error y copia segura en contextos HTTP/HTTPS."
+        },
+        {
+          "tecnica": "Métodos pequeños resolvedCode() / handleCopy(), formatearNombrePersona() y etiquetas ARIA",
+          "ubicacion": "ModalCredencialCurso.vue:28-44, 59-72, 112",
+          "snippet": "function resolvedCode(): string { ... } ... <DialogTitle ...>Credencial Oficial de Alumno</DialogTitle> ... {{ formatearNombrePersona(enrollment, 'Participante') }}",
+          "beneficio": "Plantilla limpia, accesible y consistente con el resto del sistema."
+        }
+      ]
+    },
+    {
+      "id": "PAR-08",
+      "titulo": "Centralización de Formateadores, Cliente HTTP con CSRF/XSRF y Sincronización Offline Tipada",
+      "capa": "Frontend Core Libraries (TypeScript)",
+      "categorias_lab12": [
+        "Código duplicado en componentes -> Funciones puras reutilizables (formateadores.ts y http.ts)",
+        "Variables ambiguas y tipos acoplados -> Nombres descriptivos en español y genéricos limpios",
+        "Constantes simbólicas en sincronización por lotes y backoff exponencial"
+      ],
+      "antes": {
+        "referencia": "c1d7c2ad",
+        "archivos": [
+          {
+            "ruta_original": "resources/js/lib/formatters.ts",
+            "ruta_extraida": "codigo/antes/resources/js/lib/formatters.ts",
+            "lineas": 174,
+            "bytes": 4656
+          },
+          {
+            "ruta_original": "resources/js/lib/http.ts",
+            "ruta_extraida": "codigo/antes/resources/js/lib/http.ts",
+            "lineas": 125,
+            "bytes": 3348
+          },
+          {
+            "ruta_original": "resources/js/lib/offline/syncMarks.ts",
+            "ruta_extraida": "codigo/antes/resources/js/lib/offline/syncMarks.ts",
+            "lineas": 244,
+            "bytes": 7066
+          },
+          {
+            "ruta_original": "resources/js/lib/offline/syncStatus.ts",
+            "ruta_extraida": "codigo/antes/resources/js/lib/offline/syncStatus.ts",
+            "lineas": 65,
+            "bytes": 1689
+          }
+        ],
+        "lineas_totales": 608,
+        "bytes_totales": 16759
+      },
+      "despues": {
+        "referencia": "2026-12-14",
+        "archivos": [
+          {
+            "ruta_nueva": "resources/js/lib/formateadores.ts",
+            "ruta_extraida": "codigo/despues/resources/js/lib/formateadores.ts",
+            "lineas": 191,
+            "bytes": 5161
+          },
+          {
+            "ruta_nueva": "resources/js/lib/http.ts",
+            "ruta_extraida": "codigo/despues/resources/js/lib/http.ts",
+            "lineas": 142,
+            "bytes": 3746
+          },
+          {
+            "ruta_nueva": "resources/js/lib/sin-conexion/sincronizarMarcas.ts",
+            "ruta_extraida": "codigo/despues/resources/js/lib/sin-conexion/sincronizarMarcas.ts",
+            "lineas": 203,
+            "bytes": 5912
+          },
+          {
+            "ruta_nueva": "resources/js/lib/sin-conexion/estadoSincronizacion.ts",
+            "ruta_extraida": "codigo/despues/resources/js/lib/sin-conexion/estadoSincronizacion.ts",
+            "lineas": 58,
+            "bytes": 1500
+          }
+        ],
+        "lineas_totales": 594,
+        "bytes_totales": 16319
+      },
+      "metricas_cambio": {
+        "delta_lineas": -14,
+        "reduccion_sincronizar_marcas": "244 -> 203 líneas (-16.80%)",
+        "nuevas_funciones_reutilizables": 4
+      },
+      "code_smells_antes": [
+        {
+          "tipo": "Ausencia de formateadores nominales/numéricos centralizados y re-exportación acoplada",
+          "ubicacion": "formatters.ts:60, 166-174 (duplicación resultante en courses/Index.vue:115-119 y EnrollmentModal.vue:125-154)",
+          "snippet": "const str = String(dateInput).trim(); ... export { PERU_CONFIG, PERU_DEPARTMENTS, ... } from '@/lib/peru';",
+          "impacto": "Obligaba a cada modal o listado a reescribir concatenaciones de apellidos, regex .replace(/\\D/g, '') y filtros de teclado numérico."
+        },
+        {
+          "tipo": "Cliente HTTP sin soporte de meta csrf-token ni clave de error en español",
+          "ubicacion": "http.ts:47-52, 113-121 (forzando fetch manual en courses/Show.vue:284-305)",
+          "snippet": "headers: { Accept: 'application/json', ... 'X-XSRF-TOKEN': xsrfToken() } ... return firstError || payload.message || fallback;",
+          "impacto": "Endpoints que dependían de X-CSRF-TOKEN o devolvían { mensaje: '...' } no podían reutilizar postJson()."
+        },
+        {
+          "tipo": "Wrapper de tipo PostJson redundante y vocabulario híbrido inglés/español en cola offline",
+          "ubicacion": "syncMarks.ts:53-64, 146-172 y syncStatus.ts:7-32",
+          "snippet": "type PostJson = (url: string, body: unknown, options?: RequestOptions) => Promise<{ ok: boolean; status: number; data: unknown }>; ... export type SyncStep = 'done' | 'more' | 'retry' | 'stop';",
+          "impacto": "Perdía inferencia genérica directa de postJson<T> y mezclaba estados en inglés ('offline', 'kick') con mensajes en español."
+        }
+      ],
+      "tecnicas_refactorizacion_despues": [
+        {
+          "tecnica": "Centralización DRY de formatearNombrePersona(), soloDigitos() y permitirTeclasNumericas()",
+          "ubicacion": "formateadores.ts:142-191",
+          "snippet": "export function formatearNombrePersona(persona?: PersonaConNombre | null, respaldo = 'Por asignar'): string { ... } export function soloDigitos(valor: string, longitudMaxima?: number): string { ... } export function permitirTeclasNumericas(evento: KeyboardEvent): void { ... }",
+          "beneficio": "Unifica el tratamiento de nombres y entradas numéricas (DNI/celular) en un solo módulo puro cubierto por pruebas unitarias (formateadores.test.ts)."
+        },
+        {
+          "tecnica": "Soporte dual X-CSRF-TOKEN + X-XSRF-TOKEN y extracción bilingüe de errores en http.ts",
+          "ubicacion": "http.ts:38-46, 60-63, 127-141",
+          "snippet": "const metaCsrf = csrfToken(); if (metaCsrf) { headers['X-CSRF-TOKEN'] = metaCsrf; } ... return firstError || payload.mensaje || payload.message || fallback;",
+          "beneficio": "Permite reemplazar bloques fetch manuales de 25 líneas (ej. Mostrar.vue:295-302) por llamadas tipadas postJson()."
+        },
+        {
+          "tecnica": "Simplificación genérica, constantes simbólicas y tipos de estado expresivos en español",
+          "ubicacion": "sincronizarMarcas.ts:21-22, 34, 57-71, 118-203 y estadoSincronizacion.ts:1-58",
+          "snippet": "export const TAMANO_LOTE_SINCRONIZACION = 50; export const ESPERAS_REINTENTO_MS = [5000, 10000, 20000, 40000, 80000, 120000]; ... const respuesta = await postJson<{ resultados?: ResultadoMarcaSincronizada[] }>(...);",
+          "beneficio": "Reduce sincronizarMarcas.ts en 41 líneas (-16.8%), elimina casteos manuales sobre response.data y homogeniza los estados del indicador offline."
+        }
+      ]
+    }
+  ]
+}

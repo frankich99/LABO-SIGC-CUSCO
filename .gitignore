@@ -30,3 +30,9 @@ Desktop.ini
 # Archivos temporales
 *.tmp
 *.bak
+compilacion_*.txt
+
+# Dependencias y cachés locales de herramientas
+node_modules/
+__pycache__/
+*.pyc

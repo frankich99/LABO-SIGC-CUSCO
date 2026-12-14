@@ -1,0 +1,109 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}
+\AtBeginDocument{\DeclareRobustCommand{\%}{\ifmmode\mathchar37\relax\else\char37\relax\fi}}
+\usepackage{csquotes}
+\usepackage[margin=2.2cm,headheight=18pt]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{graphicx}
+\graphicspath{{../img/}}
+\usepackage{float}
+\usepackage{booktabs,tabularx,longtable,array,pdflscape}
+\usepackage[font=small,labelfont=bf,justification=centering]{caption}
+\usepackage{enumitem}
+\setlist[itemize,enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\setlist[description]{style=nextline,leftmargin=1.2em,itemsep=4pt,topsep=4pt}
+\usepackage{xcolor}
+\definecolor{codekw}{RGB}{0,51,153}
+\definecolor{codecomment}{RGB}{46,117,58}
+\definecolor{codestring}{RGB}{163,21,21}
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Listado}
+\lstdefinelanguage{TypeScript}{
+    keywords={
+        abstract,any,as,async,await,boolean,break,case,catch,class,computed,
+        const,continue,debugger,declare,default,delete,do,else,enum,export,
+        extends,false,finally,for,from,function,get,if,implements,import,in,
+        infer,instanceof,interface,is,keyof,let,module,namespace,never,new,
+        null,number,object,of,onMounted,package,private,protected,public,
+        reactive,readonly,ref,return,satisfies,set,static,string,super,switch,
+        symbol,template,this,throw,true,try,type,typeof,undefined,unknown,var,
+        void,watch,while,with,yield
+    },
+    sensitive=true,
+    comment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]',
+    morestring=[b]",
+    morestring=[b]`
+}
+\lstdefinelanguage{JavaScript}[]{TypeScript}{}
+\lstdefinelanguage{Vue}[]{TypeScript}{
+    morekeywords={script,setup,style,scoped,defineProps,defineEmits,defineExpose}
+}
+\lstdefinelanguage{JSON}{
+    keywords={true,false,null},
+    sensitive=true,
+    morestring=[b]"
+}
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    breaklines=true,
+    breakatwhitespace=false,
+    frame=single,
+    rulecolor=\color{black!20},
+    backgroundcolor=\color{black!3},
+    keepspaces=true,
+    showstringspaces=false,
+    columns=fullflexible,
+    extendedchars=true,
+    literate=
+        {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+        {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+        {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+        {°}{{$^\circ$}}1 {¿}{{?`}}1 {¡}{{!`}}1
+        {—}{{---}}1 {–}{{--}}1 {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {→}{{$\rightarrow$}}1
+}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize UNSAAC -- Ingeniería de Software I}
+\fancyhead[R]{\footnotesize SIGC-CUSCO -- Laboratorio 12}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[spanish,noabbrev]{cleveref}
+\crefname{figure}{figura}{figuras}
+\Crefname{figure}{Figura}{Figuras}
+\crefname{table}{tabla}{tablas}
+\Crefname{table}{Tabla}{Tablas}
+\crefname{section}{sección}{secciones}
+\Crefname{section}{Sección}{Secciones}
+\crefname{equation}{ecuación}{ecuaciones}
+\Crefname{equation}{Ecuación}{Ecuaciones}
+\crefname{lstlisting}{listado}{listados}
+\Crefname{lstlisting}{Listado}{Listados}
+\hypersetup{
+    pdftitle={Laboratorio 12: Refactorización y Buenas Prácticas de Codificación - SIGC-CUSCO},
+    pdfauthor={Choquenaira Quispe, Noe Franklin; Yaranga Achahui, Aldo; Ccama Enriquez, Carolay}
+}
+\usepackage{microtype}
+\emergencystretch=2em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\setcounter{tocdepth}{2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}

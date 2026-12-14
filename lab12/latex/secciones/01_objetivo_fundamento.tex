@@ -1,0 +1,78 @@
+\section{Objetivos}\label{sec:objetivo}
+
+\subsection{Objetivo general}
+Aplicar principios de código limpio (\emph{Clean Code}) y técnicas disciplinadas de refactorización para mejorar
+la mantenibilidad y calidad interna del \textbf{Sistema Integrado de Gestión de Capacitaciones (\texttt{SIGC-CUSCO})}
+de la Municipalidad Distrital de San Jerónimo (MDSJ), reduciendo la deuda técnica en sus capas \emph{backend}
+(PHP~8.3 / Laravel~13) y \emph{frontend} (Inertia.js~v3 / Vue~3 / TypeScript) sin alterar su comportamiento observable.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+    \item Auditar estáticamente la línea base (\texttt{HEAD c1d7c2ad}) con \textbf{SonarQube} y \textbf{ESLint~v9.39.5}
+    para cuantificar bloques duplicados, variables ambiguas, literales mágicos y complejidad ciclomática/cognitiva.
+    \item Refactorizar controladores, servicios y vistas aplicando \textbf{DRY}, \textbf{SRP}, extracción de métodos y
+    componentes cohesivos, objetos inmutables (\texttt{readonly class}) y nomenclatura del lenguaje ubicuo institucional.
+    \item Verificar la preservación del comportamiento externo tras cada transformación ejecutando las suites
+    automatizadas en \textbf{Pest~v4.7.8} (40 pruebas, 125 aserciones) y \textbf{Vitest~v4.1.11} (6 pruebas unitarias).
+    \item Imponer estándares automatizados de estilo y tipado estático —\textbf{PSR-12} (Laravel Pint~v1.32.1),
+    \textbf{PHPStan~v2.3.0 Nivel~7}, \textbf{Vite+ Check} y \texttt{vue-tsc -{}-noEmit}— aprobando el \emph{Quality Gate}.
+\end{enumerate}
+
+\section{Fundamento teórico}\label{sec:fundamento}
+
+\subsection{Clean Code (Código Limpio)}\label{subsec:clean_code}
+Bajo el enfoque de Martin (2008), la legibilidad es un atributo estructural que minimiza el costo de diagnóstico y el
+riesgo de inyectar defectos al evolucionar el software. En \texttt{SIGC-CUSCO} se operacionaliza mediante el
+\textbf{Principio de Responsabilidad Única (SRP)} —cada clase, servicio o componente Vue tiene una sola razón de
+cambio—, funciones pequeñas con un único nivel de abstracción y la regla del \emph{Boy Scout}. Para auditar la
+dificultad de prueba y lectura combinamos la \textbf{complejidad ciclomática} de McCabe (1976) sobre el grafo de flujo
+$G=(V,E)$ —con $E$ aristas, $N$ nodos y $P=1$ componente conexa ($1+d$ decisiones binarias; umbral $M \le 10\text{--}16$)—
+y la \textbf{complejidad cognitiva} de SonarSource (Campbell, 2018), que penaliza el anidamiento profundo sin castigar
+cláusulas de guarda (\emph{early returns}, umbral $\le 15$):
+\begin{equation}\label{eq:mccabe}
+    M = E - N + 2P = 1 + d
+\end{equation}
+
+\subsection{Refactorización}\label{subsec:refactorizacion}
+Fowler (2018) define la \textbf{refactorización} como una secuencia de transformaciones internas pequeñas que mejoran el
+diseño, cohesión y claridad del código \textbf{preservando intacto su comportamiento externo observable}, respaldada por
+pruebas automatizadas rápidas (\textbf{Pest} y \textbf{Vitest}). La \cref{tab:catalogo_refactorizacion} resume las cinco
+técnicas aplicadas en \texttt{SIGC-CUSCO}.
+
+\begin{table}[H]
+    \centering
+    \caption{Técnicas formales de refactorización aplicadas en \texttt{SIGC-CUSCO}.}
+    \label{tab:catalogo_refactorizacion}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{@{}P{3.3cm}P{3.8cm}Y@{}}
+        \toprule
+        \textbf{Técnica formal} & \textbf{Olor de código resuelto} & \textbf{Aplicación en \texttt{SIGC-CUSCO}} \\
+        \midrule
+        \emph{Extract Component / Composable} & Vistas monolíticas (\emph{Large Component}) & Extracción de \texttt{Formulario\allowbreak Curso.vue} y \texttt{usarModal\allowbreak Credencial.ts} con contratos \texttt{props}/\texttt{emits} tipados. \\
+        \emph{Extract Method} & Rutinas extensas (\emph{Long Method}) & División de acciones largas en controladores y servicios PHP en métodos privados cohesivos con cláusulas de guarda. \\
+        \emph{Introduce Readonly DTO} & Arreglos opacos (\emph{Primitive Obsession}) & Sustitución de arreglos sin esquema por \texttt{readonly class} en PHP~8.3 e interfaces estrictas en TypeScript. \\
+        \emph{Replace Magic Literal with Constant/Enum} & Literales mágicos dispersos & Encapsulamiento de umbrales académicos, estados y roles en constantes simbólicas y \texttt{BackedEnum}. \\
+        \emph{Move Method / DIP} & Controlador obeso / acoplamiento HTTP & Delegación de reglas académicas, horarios y consulta DNI a servicios de dominio desacoplados por interfaces. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Duplicación de código (DRY)}\label{subsec:duplicacion_dry}
+El principio \textbf{DRY} (\emph{Don't Repeat Yourself}, Hunt \& Thomas, 1999) exige una representación única y
+autoritativa para cada regla de negocio. Roy y Cordy (2007) distinguen \textbf{clones Tipo~1} (exactos salvo blancos o
+comentarios), \textbf{Tipo~2} (sintaxis idéntica con identificadores renombrados) y \textbf{Tipo~3} (cuasi-clones con
+ediciones puntuales, frecuentes entre vistas CRUD de creación y edición). Conservarlos desencadena \emph{Shotgun
+Surgery} (Fowler, 2018), obligando a editar múltiples archivos ante un solo cambio normativo. SonarQube mide la
+\textbf{densidad de duplicación} ($D_{\%}$) entre líneas clonadas ($L_{\text{dup}}$) y totales ($L_{\text{total}}$),
+exigiendo $D_{\%} \le 3,0\,\%$ en el perfil \emph{SonarWay}:
+\begin{equation}\label{eq:densidad_duplicacion}
+    D_{\%} = \frac{L_{\text{dup}}}{L_{\text{total}}} \times 100
+\end{equation}
+
+\subsection{Nombres descriptivos}\label{subsec:nombres_descriptivos}
+Los identificadores deben expresar su intención semántica, unidad y rol sin comentarios compensatorios (Martin, 2008).
+En \texttt{SIGC-CUSCO} eliminamos: (i) variables crípticas de una o dos letras (\texttt{\$c4}, \texttt{\$e},
+\texttt{\$q}, \texttt{\$s}) y comodines (\texttt{str}, \texttt{tmp}); (ii) literales mágicos en condicionales,
+reemplazados por constantes simbólicas y \texttt{BackedEnum}; y (iii) mezcla bilingüe inconsistente, consolidando un
+\textbf{lenguaje ubicuo} en español (Evans, 2003) compartido con la OTI-MDSJ (\emph{curso}, \emph{inscripción},
+\emph{sesión de asistencia}, \emph{evaluación} y \emph{certificado verificable}).
