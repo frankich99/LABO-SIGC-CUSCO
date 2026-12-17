@@ -1,0 +1,59 @@
+======================================================================
+GUIA DE SUBIDA DESDE CERO (18 COMMITS) — CCAMA ENRIQUEZ, CAROLAY
+Usuario GitHub : carol12-12
+Correo GitHub  : 210921@unsaac.edu.pe (o el correo de tu cuenta GitHub)
+Rama Asignada  : ramaCAROL  -->  y luego integracion en main
+Rol Scrum      : Developer Frontend y QA Lead
+Fecha          : 14/12/2026
+======================================================================
+
+CARACTERISTICAS DE ESTE PAQUETE:
+- Construye el proyecto DESDE CERO con 54 commits atomicos en total:
+  18 commits de Franki + 18 commits de Aldo + 18 commits de Carolay.
+- NO importa quien suba 1ro, 2do o 3ro (funciona tanto en un repositorio
+  nuevo vacio como sobre https://github.com/frankich99/SIGC-CUSCO).
+- NO subas la carpeta "COMMITS - 2026-12-14" (esta bloqueada en .gitignore).
+
+----------------------------------------------------------------------
+COMANDOS A EJECUTAR EN POWERSHELL
+----------------------------------------------------------------------
+1. Configura tu nombre y el correo vinculado a tu cuenta GitHub (carol12-12):
+
+   git config --global user.name "Ccama Enriquez, Carolay"
+   git config --global user.email "210921@unsaac.edu.pe"
+
+2. Ejecuta tu script automatico (si ya estas dentro de SIGC-CUSCO o en
+   una carpeta nueva; si cambian la URL del repo, agrega -UrlRepositorio "URL"):
+
+   powershell -ExecutionPolicy Bypass -File ".\COMMITS - 2026-12-14\3_CAROLAY_ramaCAROL\subir_carolay.ps1"
+
+3. Una vez que los 3 integrantes hayan ejecutado su script, sincroniza
+   tu copia local con el proyecto completo unificado:
+
+   git checkout main
+   git pull origin main
+   git checkout ramaCAROL
+   git merge main --no-edit
+   git push origin ramaCAROL
+
+----------------------------------------------------------------------
+TUS 18 COMMITS ATOMICOS EN 'ramaCAROL'
+----------------------------------------------------------------------
+  01. chore(frontend): configurar Vite, TypeScript, Tailwind CSS 4 y dependencias de interfaz (7 archivos)
+  02. feat(estilos-activos): definir hoja de estilos institucional, plantilla Blade raiz e identidad grafica MDSJ (56 archivos)
+  03. feat(ui-contenedores): incorporar primitivas visuales de tarjetas, insignias, botones, separadores y esqueletos (26 archivos)
+  04. feat(ui-formularios): agregar componentes accesibles de entradas, selectores, casillas, etiquetas y alertas (27 archivos)
+  05. feat(ui-dialogos): integrar modales, paneles laterales, menus desplegables y avisos flotantes (43 archivos)
+  06. feat(ui-navegacion): incorporar barra lateral colapsable, migas de pan y controles responsivos (43 archivos)
+  07. feat(tipos-ts): declarar contratos TypeScript en espanol para cursos, inscripciones, autenticacion e interfaz (7 archivos)
+  08. feat(utilidades-ui): implementar formateadores en espanol, cliente HTTP CSRF, sanitizador XSS y tema (10 archivos)
+  09. feat(composables): desarrollar composables de identidad multimarca, modo claro/oscuro, sesion y credenciales (9 archivos)
+  10. feat(layouts): construir estructuras maestras de aplicacion, cabecera institucional y navegacion responsiva (31 archivos)
+  11. feat(autenticacion-ui): implementar vistas y modales de acceso, registro DNI, 2FA TOTP y Passkeys WebAuthn (20 archivos)
+  12. feat(inscripcion-modal): desarrollar modal de inscripcion con autocompletado por DNI y vista publica de curso (1 archivos)
+  13. feat(portada-publica): construir pagina de bienvenida institucional con buscador y filtros de convocatoria (1 archivos)
+  14. feat(panel-estadistico): implementar panel de control con metricas PDP-SERVIR, tasas de aprobacion y asistencia (1 archivos)
+  15. feat(catalogo-formularios): desarrollar listado paginado, creacion, edicion y formulario validado de cursos (3 archivos)
+  16. feat(pestanas-academicas): construir modulos de configuracion de certificados, materiales, avisos y reportes CSV (2 archivos)
+  17. feat(usuarios-rbac-ui): implementar directorio administrativo de usuarios, asignacion de roles y matriz RBAC (1 archivos)
+  18. test(qa-frontend): incorporar pruebas unitarias Vitest de formateadores/HTTP y matriz de casos de prueba QA (7 archivos)
