@@ -1,0 +1,47 @@
+% ==============================================================================
+% UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO
+% FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA
+% ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS
+% INGENIERÍA DE SOFTWARE I - SEMESTRE 2026-II
+%
+% LABORATORIO 09: GESTIÓN DE RIESGOS EN PROYECTOS DE SOFTWARE
+% PROYECTO: SIGC-CUSCO (MUNICIPALIDAD DISTRITAL DE SAN JERÓNIMO)
+% ==============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\input{config/packages.tex}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% Portada Oficial
+\input{secciones/00_portada.tex}
+
+\newpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+
+% Índice General
+\renewcommand{\contentsname}{Índice de Contenidos}
+\tableofcontents
+\newpage
+
+\pagenumbering{arabic}
+
+% Secciones del Informe Técnico
+\input{secciones/01_objetivos_fundamento.tex}
+
+\input{secciones/02_identificacion_riesgos.tex}
+
+\input{secciones/03_matriz_graficos.tex}
+
+\input{secciones/04_analisis_impacto.tex}
+
+\input{secciones/06_trabajo_extra.tex}
+
+\input{secciones/07_conclusiones.tex}
+
+\input{secciones/08_capturas.tex}
+
+\end{document}

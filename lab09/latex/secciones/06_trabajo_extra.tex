@@ -1,0 +1,29 @@
+\clearpage
+\section{Refinamiento y riesgos éticos y legales}
+
+\subsection{Refinamiento del plan}
+Se separaron riesgos con causas y respuestas diferentes. Por ejemplo, una falla del lector requiere una alternativa de registro; una marca offline rechazada exige conciliación; y una firma institucional pendiente requiere validar el flujo documental.
+
+Cada riesgo tiene responsable, alerta, frecuencia de revisión, contingencia y evidencia de control en el Excel. La probabilidad e impacto objetivo representan el riesgo residual esperado después de aplicar las medidas. No se consideran resultados ya comprobados.
+
+El seguimiento se realiza en tres momentos:
+\begin{enumerate}
+    \item \textbf{Planificación:} revisar dependencias y disponibilidad; no sumar historias padre e hijas como trabajo distinto.
+    \item \textbf{Durante el evento:} supervisar lecturas, pendientes offline y reclamos de asistencia.
+    \item \textbf{Antes del cierre:} conciliar registros y comprobar requisitos de certificación, privacidad y respaldo.
+\end{enumerate}
+
+\subsection{LEG-01: tratamiento de datos personales}
+El sistema trata DNI, nombres, asistencias y resultados. Deben definirse finalidad, base jurídica, accesos, conservación y atención de derechos de los titulares. Se considera la Ley N.\textsuperscript{o} 29733 y su Reglamento, D.S. 016-2024-JUS \cite{datos}. El consentimiento se solicita cuando corresponda; no reemplaza las demás obligaciones.
+
+La medida principal es reducir los datos visibles en consultas públicas y validar el tratamiento con el área competente antes de usar información real.
+
+\subsection{LEG-02: firma y validez del certificado}
+El sello HMAC del prototipo comprueba integridad con una clave del sistema, pero no acredita por sí solo una firma digital oficial dentro de la IOFE \cite{firma}. Se debe verificar el firmante, el certificado institucional y la recepción en el SGD cuando sean requisitos de MDSJ.
+
+Hasta verificar ese flujo, no corresponde presentar el sellado técnico como evidencia de firma oficial.
+
+\subsection{ETI-01: inclusión y revisión de decisiones}
+Las convocatorias deben publicar criterios de participación y ofrecer apoyo a quienes tengan dificultades digitales. Un error de marcación debe poder revisarse antes de denegar un certificado.
+
+RR.HH. debe validar las reglas de elegibilidad y evaluación conforme al PDP y al marco de capacitación aplicable \cite{servir}. La permanencia por sesión, la asistencia global y la nota son criterios distintos y deben quedar claros para el participante.

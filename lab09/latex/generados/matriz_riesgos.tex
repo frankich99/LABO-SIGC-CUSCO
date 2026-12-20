@@ -1,0 +1,37 @@
+\clearpage\newgeometry{margin=1.6cm}\begin{landscape}
+\subsection{Matriz de riesgos}
+\noindent P: probabilidad; I: impacto; S: puntaje. Las medidas indicadas constituyen el plan de mitigación.
+\begingroup\setstretch{1.0}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\fontsize{11}{13.2}\selectfont
+\begin{longtable}{P{1.4cm} P{8.1cm} C{0.45cm} C{0.45cm} C{0.55cm} P{1.35cm} P{12.2cm}}
+\caption{Matriz de riesgos del SIGC-CUSCO para MDSJ.}\label{tab:matriz}\\
+\toprule ID & Riesgo & P & I & S & Nivel & Mitigación \\ \midrule\endfirsthead
+\multicolumn{7}{l}{\textbf{Matriz de riesgos (continuación)}}\\
+\toprule ID & Riesgo & P & I & S & Nivel & Mitigación \\ \midrule\endhead
+\midrule\multicolumn{7}{r}{Continúa en la siguiente página.}\\\endfoot
+\bottomrule\endlastfoot
+TEC-01 & Una falla del lector o una lectura incorrecta del DNI puede omitir marcas y retrasar el ingreso. & 3 & 4 & 12 & Alto & Probar el lector y el modo teclado antes del evento; disponer de equipo alterno y registro asistido autorizado. \\ \addlinespace[3pt]
+TEC-02 & Un QR ilegible o vencido impide que participantes presentes registren su asistencia. & 3 & 3 & 9 & Medio & Mostrar la vigencia del QR, regenerarlo antes de vencer y probar contraste y tamaño en el aula. \\ \addlinespace[3pt]
+TEC-03 & El borrado del navegador, el envío tardío o el cierre del acta pueden perder o rechazar marcas offline. & 4 & 4 & 16 & Crítico & Revisar pendientes y rechazados antes de cerrar sesión y acta; conservar el dispositivo y conciliar el lote. \\ \addlinespace[3pt]
+TEC-04 & La caída o limitación del proveedor de identidad retrasa inscripciones y deja datos sin verificar. & 3 & 3 & 9 & Medio & Confirmar el proveedor autorizado, sus límites y el uso lícito del caché; definir verificación asistida. \\ \addlinespace[3pt]
+USU-01 & Mantener planillas y registros digitales sin conciliación duplica tareas y produce listas contradictorias. & 3 & 3 & 9 & Medio & Realizar una inducción corta, asignar soporte y acordar una fuente oficial y un procedimiento de conciliación. \\ \addlinespace[3pt]
+USU-02 & La falta de conexión, equipo o práctica digital dificulta la inscripción y el acceso a constancias. & 3 & 3 & 9 & Medio & Ofrecer inscripción asistida, acceso desde equipo municipal y recuperación segura de cuenta; probar teclado y legibilidad. \\ \addlinespace[3pt]
+USU-03 & Aplicar umbrales de aprobación sin validación de RR.HH. puede otorgar o denegar certificados indebidamente. & 3 & 4 & 12 & Alto & Validar por curso duración, permanencia, asistencia y nota; distinguir cada regla y aprobarla con RR.HH. \\ \addlinespace[3pt]
+EQP-01 & Concentrar la revisión de código en una persona retrasa el cierre de historias. & 3 & 3 & 9 & Medio & Limitar trabajo en revisión, repartir revisiones cruzadas y terminar lo pendiente antes de iniciar otra historia. \\ \addlinespace[3pt]
+EQP-02 & La ausencia del único conocedor de un módulo puede bloquear pruebas, soporte o mantenimiento. & 3 & 3 & 9 & Medio & Documentar operación y recuperación; practicar revisión y soporte cruzado entre dos integrantes por módulo. \\ \addlinespace[3pt]
+EQP-03 & Las diferencias entre requisitos, documentos y código pueden producir un entregable distinto del acordado. & 4 & 4 & 16 & Crítico & Establecer una versión base de requisitos; revisar identidad institucional, arquitectura y reglas contra el código. \\ \addlinespace[3pt]
+TMP-01 & No disponer a tiempo de equipos, accesos o criterios institucionales posterga las pruebas integradas. & 3 & 4 & 12 & Alto & Listar dependencias, acordar fechas y responsables de contacto; usar dobles de prueba claramente identificados. \\ \addlinespace[3pt]
+\pagebreak
+TMP-02 & Sumar historias padre e hijas o no actualizar estados distorsiona el alcance y sobrecarga el sprint. & 4 & 4 & 16 & Crítico & Excluir padres divididos del cómputo; planificar con disponibilidad y cierres reales, y actualizar estados diariamente. \\ \addlinespace[3pt]
+TMP-03 & Una disponibilidad menor por actividades académicas retrasa pruebas y entregas. & 3 & 3 & 9 & Medio & Declarar disponibilidad antes del sprint, reservar tiempo de pruebas y acordar reemplazos. \\ \addlinespace[3pt]
+SEG-01 & Una consulta pública con datos excesivos puede afectar la privacidad de los participantes. & 3 & 5 & 15 & Crítico & Revisar campos públicos, minimizar respuesta y probar permisos y límites de consulta; no usar datos reales en evidencias. \\ \addlinespace[3pt]
+SEG-02 & Prestar el DNI o compartir un QR permite intentar registrar asistencia sin presencia real. & 3 & 4 & 12 & Alto & Supervisar el acceso y conciliar ingreso/salida; mantener autenticación y controles de duplicidad sin añadir biometría. \\ \addlinespace[3pt]
+SEG-03 & La exposición o rotación no planificada de la clave HMAC compromete la verificación de certificados. & 2 & 5 & 10 & Alto & Restringir acceso al secreto, excluirlo de evidencias y repositorios, y diseñar rotación y respaldo con custodia. \\ \addlinespace[3pt]
+INF-01 & Un corte eléctrico o de red interrumpe el registro y puede dejar marcas sin sincronizar. & 3 & 4 & 12 & Alto & Verificar batería o respaldo y conectividad alternativa; cargar el kiosco con red antes del evento. \\ \addlinespace[3pt]
+INF-02 & Una carga superior a la capacidad del servidor demora inscripciones, reportes y certificados. & 3 & 3 & 9 & Medio & Acordar carga esperada y probarla; paginar consultas y fraccionar la emisión según los resultados. \\ \addlinespace[3pt]
+INF-03 & Una falla de almacenamiento sin respaldo recuperable puede perder actas y asistencias. & 3 & 5 & 15 & Crítico & Acordar respaldos cifrados, custodia y retención; ensayar restauración en un entorno aislado. \\ \addlinespace[3pt]
+LEG-01 & Tratar datos sin finalidad y base jurídica documentadas afecta derechos y expone a responsabilidad institucional. & 3 & 5 & 15 & Crítico & Validar con asesoría legal base aplicable, aviso de privacidad, conservación y derechos ARCO; obtener consentimiento cuando corresponda. \\ \addlinespace[3pt]
+LEG-02 & Presentar un sello HMAC como firma digital oficial puede comprometer la aceptación del certificado. & 3 & 5 & 15 & Crítico & Distinguir sello técnico de firma IOFE; validar firmante, certificado y flujo SGD con OTI y asesoría legal. \\ \addlinespace[3pt]
+ETI-01 & Filtros de acceso o errores de asistencia sin revisión pueden excluir injustamente a participantes. & 3 & 4 & 12 & Alto & Publicar criterios de elegibilidad validados por RR.HH.; ofrecer apoyo y revisión motivada de incidencias. \\ \addlinespace[3pt]
+\end{longtable}\endgroup
+\end{landscape}\restoregeometry

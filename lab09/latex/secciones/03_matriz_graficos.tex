@@ -1,0 +1,57 @@
+\section{Identificación y evaluación de riesgos}
+
+\subsection{Áreas consideradas}
+Se identificaron 19 riesgos en las seis áreas de la guía: tecnología (4), usuarios (3), equipo (3), tiempo (3), seguridad (3) e infraestructura (3). Como trabajo adicional se incorporaron tres riesgos éticos y legales, para un total de \textbf{22}.
+
+\subsection{Criterios de valoración}
+El horizonte de revisión es el siguiente mes de construcción y prueba piloto. Las puntuaciones son una valoración del proyecto, no frecuencias estadísticas.
+
+\begin{table}[H]
+\centering\small
+\caption{Escalas de probabilidad e impacto.}
+\begin{tabularx}{\textwidth}{C{0.9cm} Y Y}
+\toprule Valor & Probabilidad & Impacto\\\midrule
+1 & Improbable: condición excepcional. & Menor: corrección localizada, sin interrupción.\\
+2 & Poco probable: requiere condiciones poco frecuentes. & Limitado: retrabajo recuperable en la jornada.\\
+3 & Posible: dependencia plausible sin control completo verificado. & Moderado: afecta una sesión o exige replanificar tareas.\\
+4 & Probable: condición activa o antecedente documentado. & Mayor: compromete un entregable o la certificación de un curso.\\
+5 & Muy probable: exposición reiterada sin control suficiente. & Severo: exposición de datos, pérdida no recuperable o afectación jurídica.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Puntaje:} $S=P\times I$, con valores enteros de 1 a 5 para P e I.
+
+\begin{table}[H]
+\centering\small
+\caption{Niveles de riesgo y respuesta.}
+\begin{tabularx}{\textwidth}{P{2cm} P{2cm} Y}
+\toprule Puntaje & Nivel & Respuesta\\\midrule
+1--4 & Bajo & Vigilar y revisar en el siguiente ciclo.\\
+5--9 & Medio & Programar medidas y asignar responsable.\\
+10--14 & Alto & Priorizar medidas antes del piloto.\\
+15--25 & Crítico & Escalar y no liberar el proceso afectado sin un control aceptado.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En un empate se prioriza mayor impacto y cercanía de la dependencia. Todo impacto 5 requiere revisión institucional.
+
+\input{generados/matriz_riesgos.tex}
+
+\clearpage\newgeometry{margin=1.6cm}\begin{landscape}
+\subsection{Mapa de probabilidad e impacto}
+\noindent\input{generados/resumen.tex}
+\begin{figure}[H]
+\centering
+\includegraphics[width=25.8cm,height=14.5cm,keepaspectratio]{matriz_riesgos_heatmap.png}
+\caption{Ubicación de los riesgos. Cada celda indica el puntaje y los riesgos asociados; un tono más oscuro representa mayor prioridad.}
+\end{figure}
+\end{landscape}\restoregeometry
+
+\subsection{Prioridades de atención}
+Los siete riesgos críticos se concentran en la conservación de asistencia offline, coherencia del entregable, planificación, privacidad, respaldo y validez institucional. El Excel contiene el seguimiento de los 22 riesgos; la tabla siguiente resume las acciones que deben atenderse primero.
+
+\begingroup\small
+\input{generados/acciones_prioritarias.tex}
+\endgroup
