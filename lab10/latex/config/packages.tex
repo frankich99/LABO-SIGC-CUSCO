@@ -1,0 +1,63 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\spanishdeactivate{"}
+\usepackage{csquotes}
+\usepackage[margin=2.2cm,headheight=18pt]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{graphicx}
+\graphicspath{{../img/}}
+\usepackage{float}
+\usepackage{booktabs,tabularx,longtable,array,pdflscape}
+\usepackage[font=small,labelfont=bf,justification=centering]{caption}
+\usepackage{enumitem}
+\setlist[itemize,enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\setlist[description]{style=nextline,leftmargin=1.2em,itemsep=4pt,topsep=4pt}
+\usepackage{xcolor}
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Listado}
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{black!20},
+    backgroundcolor=\color{black!3},
+    keepspaces=true,
+    showstringspaces=false,
+    columns=fullflexible
+}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize UNSAAC -- Ingeniería de Software I}
+\fancyhead[R]{\footnotesize SIGC-CUSCO -- Laboratorio 10}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[spanish,noabbrev]{cleveref}
+\crefname{figure}{figura}{figuras}
+\Crefname{figure}{Figura}{Figuras}
+\crefname{table}{tabla}{tablas}
+\Crefname{table}{Tabla}{Tablas}
+\crefname{section}{sección}{secciones}
+\Crefname{section}{Sección}{Secciones}
+\hypersetup{
+    pdftitle={Laboratorio 10: Implementación de pruebas unitarias y TDD - SIGC-CUSCO},
+    pdfauthor={Choquenaira Quispe, Noe Franklin; Yaranga Achahui, Aldo; Ccama Enriquez, Carolay}
+}
+\usepackage{microtype}
+\emergencystretch=2em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\setcounter{tocdepth}{2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}

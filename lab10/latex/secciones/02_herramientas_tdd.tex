@@ -1,0 +1,33 @@
+\section{Herramientas e introducción a TDD}\label{sec:tdd}
+
+\subsection{Herramientas utilizadas}
+La guía propone \textbf{JUnit} y \textbf{Pytest} como referencia para pruebas unitarias. Como \textbf{SIGC-CUSCO} está construido en PHP~8.3 con Laravel~13 y Vue~3, trabajamos directamente con la suite nativa del repositorio (\textbf{Pest~4} sobre \textbf{PHPUnit~11}, perteneciente a la misma familia xUnit que JUnit) junto con \textbf{Vitest} para TypeScript y pruebas manuales/automatizadas en navegador sobre el servidor local (\url{http://localhost:8000}).
+
+\begin{table}[H]
+\centering\small
+\caption{Herramientas aplicadas en el entorno real SIGC-CUSCO.}\label{tab:herramientas}
+\begin{tabularx}{\textwidth}{P{3.4cm} P{4.0cm} Y}
+\toprule Referencia en guía & Herramienta usada & Uso en el laboratorio\\\midrule
+JUnit / Pytest (pruebas unitarias) & Pest~4 sobre PHPUnit~11 & Pruebas unitarias aisladas en \path{tests/Unit} y pruebas de rutas/controladores en \path{tests/Feature}.\\
+Pruebas de lógica cliente & Vitest (\texttt{vp test}) & Validación de módulos TypeScript y cola offline en \path{resources/js}.\\
+Revisión de código & Laravel Pint y PHPStan & Revisión de estilo y tipado tras refactorizar.\\
+Pruebas en navegador & Navegador local (Playwright) & Comprobación de login, 2FA, registro y horarios sobre \url{http://localhost:8000}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Parte 1: Introducción y ciclo TDD en consulta de horarios}\label{subsec:ciclo_tdd}
+El sistema base ya resolvía autenticación y registro, pero no contaba con consulta de horarios ni cronograma por sesión. Implementamos esta funcionalidad siguiendo las cuatro fases del ciclo TDD:
+
+\begin{enumerate}
+    \item \textbf{Crear prueba:} Antes de escribir el servicio ni el controlador, redactamos \path{tests/Unit/Services/CourseScheduleServiceTest.php} (10~casos unitarios con datasets) y \path{tests/Feature/CourseScheduleTest.php} (4~casos HTTP/JSON para \path{/horarios} y \path{/api/schedules}).
+    \item \textbf{Fallar:} Ejecutamos Pest sobre ambos archivos y verificamos el fallo esperado de las 14~pruebas (\texttt{Class App\textbackslash\allowbreak Services\textbackslash\allowbreak CourseScheduleService not found} y \texttt{Route [schedules.index] not defined}), como muestra la \cref{fig:tdd_red}.
+    \item \textbf{Implementar:} Programamos \texttt{CourseScheduleService}, \texttt{CourseScheduleController}, las rutas en \path{routes/web.php} y la vista \path{resources/js/pages/schedules/Index.vue}. Al correr las pruebas unitarias surgió un fallo real por intento de consulta implícita de la relación \texttt{instructor} sin base de datos; se corrigió verificando \texttt{relationLoaded('instructor')} antes de leer la relación.
+    \item \textbf{Refactorizar:} Unificamos la validación de filtros en el método privado \texttt{resolve\-Filtered\-Schedules()} dentro de \texttt{CourseScheduleController} para no duplicar reglas entre la vista web y la API JSON, verificando formato con Pint y tipos con PHPStan (0~errores).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{tdd_red_failed.png}
+\caption{Fase \emph{Fallar} (Red) del ciclo TDD: las 14~pruebas fallan antes de implementar el módulo de horarios.}\label{fig:tdd_red}
+\end{figure}

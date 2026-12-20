@@ -1,0 +1,12 @@
+\section{Objetivo y fundamento teórico}\label{sec:objetivo}
+
+\subsection{Objetivo}
+Aplicar pruebas unitarias y principios de Desarrollo Guiado por Pruebas (TDD) sobre el proyecto \textbf{SIGC-CUSCO} para validar el inicio de sesión, el registro de usuarios y la consulta de horarios, registrando la evidencia de ejecución antes y después de la implementación.
+
+\subsection{Fundamento teórico}
+\begin{description}
+    \item[Testing] Ejecución controlada de piezas de código para comprobar que responden según lo especificado. Las \emph{pruebas unitarias} verifican métodos o reglas de negocio de forma aislada (sin base de datos ni interfaz), mientras que las \emph{pruebas de integración/funcionales} comprueban rutas HTTP, validaciones y controladores completos.
+    \item[TDD (Test Driven Development)] Práctica de desarrollo en la que se escribe primero una prueba que falla para un requisito concreto, luego se codifica lo necesario para hacerla pasar y finalmente se refactoriza el código manteniendo todas las pruebas en verde.
+    \item[Casos de prueba] Conjunto definido de condiciones de entrada, precondiciones y resultado esperado que permite comprobar un requisito puntual tanto en escenarios válidos como en errores controlados.
+    \item[Assert] Sentencia que compara el valor real obtenido contra el esperado y detiene la prueba si no coinciden. En el proyecto se emplean \texttt{expect()->toBe()}, \texttt{toThrow()}, \texttt{assertOk()} y \texttt{assertSessionHasErrors()}, equivalentes a \texttt{assert} en Pytest o \texttt{assertEquals} en JUnit.
+\end{description}

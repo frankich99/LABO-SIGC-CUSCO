@@ -1,0 +1,16 @@
+\section{Conclusiones}\label{sec:conclusiones}
+
+\begin{enumerate}
+    \item Aplicar TDD en el módulo de consulta de horarios (\texttt{CourseScheduleService} y \path{/horarios}) permitió fijar el contrato esperado antes de programar y detectar a tiempo un acoplamiento innecesario con la base de datos en las pruebas unitarias.
+    \item Se validaron de forma automatizada e interactiva las funcionalidades de login (incluyendo acceso de administrador, 2FA y verificación de Passkeys), registro de cuentas y consulta de horarios en \textbf{SIGC-CUSCO}, logrando 43~pruebas focalizadas aprobadas (136~aserciones) y 184~pruebas totales aprobadas (807~aserciones) sin regresiones.
+    \item La ampliación con casos adicionales (cruce de horarios docentes, extracción de DNI con datasets, validación 2FA con TOTP y rechazo HTTP~422) permitió corregir un defecto latente en \path{UserFactory.php} y reforzar la estabilidad del sistema.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+    \bibitem{beck}
+    Beck, K. (2002). \textit{Test Driven Development: By Example}. Addison-Wesley.
+    \bibitem{sigc}
+    Equipo SIGC-CUSCO. (2026). \textit{Repositorio y suite de pruebas Pest/Vitest del proyecto SIGC-CUSCO}.
+    \bibitem{pest}
+    Pest PHP. (2026). \textit{Documentación oficial de Pest}. \url{https://pestphp.com/docs}.
+\end{thebibliography}

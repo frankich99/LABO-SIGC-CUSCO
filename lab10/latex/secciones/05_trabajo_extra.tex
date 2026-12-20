@@ -1,0 +1,27 @@
+\clearpage
+\section{Trabajo extra: pruebas adicionales}\label{sec:extra}
+
+Como complemento a los casos básicos se añadieron pruebas orientadas a reglas de negocio, casos límite y validación de entradas:
+
+\begin{description}
+    \item[Cruce de horarios docentes (\texttt{hasInstructorConflict})] Comprueba en \path{CourseScheduleServiceTest.php} que dos cursos activos del mismo docente con fechas y turnos solapados devuelvan conflicto (\texttt{true}), sin generar falsos positivos cuando un curso está concluido o pertenece a otro turno/modalidad.
+    \item[Extracción de DNI desde lector de barras (\texttt{AttendanceDniExtractorTest.php})] Suite unitaria parametrizada con 6~datasets para \texttt{AttendancePermanenceService::extractDni()}, validando lectura limpia con saltos de línea o prefijos y retorno \texttt{null} ante cadenas inválidas.
+    \item[Cobertura ampliada en 2FA, Login y API] Pruebas de código TOTP de 6~dígitos y consumo único de código de recuperación en \path{TwoFactorChallengeTest.php}, corrección del secreto Base32 en \path{UserFactory.php}, espacios laterales en DNI al iniciar sesión y error HTTP~422 ante formato de fecha inválido en \path{/api/schedules}.
+\end{description}
+
+El siguiente extracto muestra una de las pruebas unitarias con aserción sobre excepciones implementada en Pest:
+
+\begin{lstlisting}[language=PHP,caption={Caso de prueba unitaria con aserción de excepción en Pest.}]
+it('rejects inverted date range when end date is before start date', function () {
+    $course = new Course([
+        'code' => 'SIGC-2026-ERR1',
+        'start_date' => '2026-11-20',
+        'end_date' => '2026-11-10',
+        'hours' => 10,
+        'total_sessions' => 4,
+    ]);
+
+    expect(fn () => (new CourseScheduleService)->buildCourseSchedule($course))
+        ->toThrow(InvalidArgumentException::class);
+});
+\end{lstlisting}

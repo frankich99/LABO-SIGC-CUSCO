@@ -1,0 +1,63 @@
+\section{Casos de prueba implementados}\label{sec:casos}
+
+\subsection{Parte 2: Pruebas de login, registro y consulta de horarios}
+Los casos de prueba se integraron en la batería de \textbf{SIGC-CUSCO} cubriendo los tres flujos pedidos en la guía (incluyendo la verificación en dos pasos 2FA del módulo de acceso). La \cref{tab:casos_prueba} detalla los escenarios evaluados y el estado obtenido tras la implementación.
+
+\begingroup\small
+\begin{longtable}{P{1.25cm} P{1.65cm} P{4.8cm} P{4.8cm} P{1.3cm}}
+\caption{Casos de prueba implementados y verificados en SIGC-CUSCO.}\label{tab:casos_prueba}\\
+\toprule ID & Módulo & Caso / Entrada & Resultado esperado & Estado\\\midrule\endfirsthead
+\toprule ID & Módulo & Caso / Entrada & Resultado esperado & Estado\\\midrule\endhead
+\bottomrule\endfoot
+CP-L01 & Login & Correo o DNI válido y contraseña correcta & Inicia sesión y redirige a \path{/dashboard} & Passed \\
+CP-L02 & Login & DNI con espacios laterales (\texttt{"  70123459  "}) & Limpia espacios con \texttt{trim()} y autentica & Passed \\
+CP-L03 & Login & Clave errónea, DNI inexistente o campos vacíos & Rechaza acceso, mantiene invitado y marca error & Passed \\
+CP-L04 & Login & Más de 5 intentos fallidos seguidos & Bloquea temporalmente por rate limit (HTTP~429) & Passed \\
+CP-L05 & Login / 2FA & Desafío 2FA con código TOTP o código de recuperación & Valida OTP de 6~dígitos, consume código de recuperación único y rechaza códigos erróneos & Passed \\
+CP-R01 & Registro & Nombre, correo nuevo y clave confirmada & Registra cuenta, autentica y redirige a \path{/dashboard} & Passed \\
+CP-R02 & Registro & Correo ya registrado (\path{heall2099@gmail.com}) & Rechaza con mensaje \enquote{El correo electrónico ya ha sido registrado.} & Passed \\
+CP-R03 & Registro & Campos vacíos, correo inválido, clave $< 8$ o confirmación distinta & Rechaza alta y devuelve errores por campo & Passed \\
+CP-H01 & Horarios & Curso presencial de 12~h en 4~sesiones & Calcula bloque \texttt{08:30 - 11:30}, sede Auditorio MDSJ y 4~fechas distribuidas & Passed \\
+CP-H02 & Horarios & Curso virtual con enlace Meet y filtros activos & Bloque \texttt{18:30 - 20:30}, filtro exacto en \path{/horarios} y API~JSON & Passed \\
+CP-H03 & Horarios & Fechas invertidas, horas/sesiones $\leq 0$ o fecha malformada & Lanza \texttt{InvalidArgumentException} en servicio y HTTP~422 en API & Passed \\
+\end{longtable}
+\endgroup
+
+\subsection{Validación interactiva de Login y seguridad 2FA}
+En el entorno local (\url{http://localhost:8000}) comprobamos el inicio de sesión mediante el DNI del administrador (\texttt{13396200}) con clave incorrecta (\cref{fig:ui_login_validacion}), el ingreso correcto como participante (\cref{fig:ui_login_exitoso}) y el acceso del administrador (\path{heall2099@gmail.com}) hasta la pantalla protegida de configuración de \textbf{2FA (TOTP)} y \textbf{Passkeys} en \path{/settings/security} (\cref{fig:ui_seguridad_2fa}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{ui_login_validacion.png}
+\caption{Validación de credenciales inválidas en el modal de inicio de sesión usando DNI.}\label{fig:ui_login_validacion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{ui_login_exitoso.png}
+\caption{Ingreso exitoso al panel del participante (\texttt{/dashboard}) tras validar credenciales.}\label{fig:ui_login_exitoso}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{ui_seguridad_2fa.png}
+\caption{Opciones reales de autenticación en dos factores (2FA) y llaves de acceso (Passkeys) de la cuenta administradora en \texttt{/settings/security}.}\label{fig:ui_seguridad_2fa}
+\end{figure}
+
+\subsection{Validación interactiva de Registro}
+Al enviar el formulario de registro con el correo ya existente \path{heall2099@gmail.com} (\cref{fig:ui_registro_validacion}), el backend impidió el duplicado y devolvió la alerta esperada en pantalla, comprobando en interfaz la misma regla del caso \texttt{CP-R02}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{ui_registro_validacion.png}
+\caption{Validación de correo duplicado en el modal de registro de cuenta.}\label{fig:ui_registro_validacion}
+\end{figure}
+
+\subsection{Validación interactiva de Consulta de Horarios}
+En \url{http://localhost:8000/horarios} (\cref{fig:ui_horarios}) probamos el nuevo módulo de consulta con los cursos reales registrados en la base de datos. Al filtrar por estado \enquote{Abierto / Convocatoria}, la vista redujo el listado de 7~capacitaciones totales a los 3~programas vigentes con su bloque horario, sede y detalle por sesión.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{ui_horarios_consulta.png}
+\caption{Vista \texttt{/horarios} integrada en SIGC-CUSCO con el filtro aplicado y el cronograma por sesiones.}\label{fig:ui_horarios}
+\end{figure}

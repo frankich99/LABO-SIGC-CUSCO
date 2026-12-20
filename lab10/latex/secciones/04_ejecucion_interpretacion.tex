@@ -1,0 +1,29 @@
+\section{Ejecución de pruebas e interpretación de resultados}\label{sec:ejecucion}
+
+\subsection{Parte 3: Interpretación de Passed y Failed}
+\begin{description}
+    \item[Passed] Todas las aserciones de la prueba se cumplieron sin excepciones inesperadas; el comportamiento observado coincide con el contrato definido para el caso.
+    \item[Failed] Al menos una aserción falló o se produjo una excepción no prevista. Durante el desarrollo cumplió dos roles prácticos: en la fase inicial de TDD (\cref{fig:tdd_red}) confirmó que la prueba detectaba la ausencia del módulo; luego, al probar el rechazo OTP en \path{TwoFactorChallengeTest.php}, un \texttt{Failed} por \texttt{SecretKeyTooShortException} permitió descubrir que \path{UserFactory.php} generaba un secreto 2FA de prueba demasiado corto (\texttt{'secret'}) para la validación Base32 de \texttt{Google2FA}.
+\end{description}
+
+\subsection{Evidencia de ejecución final}
+Después de corregir los hallazgos y cerrar la refactorización, ejecutamos tanto los seis archivos del laboratorio como la suite completa del sistema (\cref{tab:resumen_ejecucion} y \cref{fig:tdd_green}).
+
+\begin{table}[H]
+\centering\small
+\caption{Resultados finales de ejecución en SIGC-CUSCO.}\label{tab:resumen_ejecucion}
+\begin{tabularx}{\textwidth}{P{4.8cm} C{1.7cm} C{2.1cm} C{1.8cm} Y}
+\toprule Ejecución & Pruebas & Aserciones & Duración & Resultado\\\midrule
+TDD Fase Red (inicial horarios) & 14 & 0 & 3.95~s & Failed (esperado)\\
+Suite focalizada Lab~10 (Pest) & 43 & 136 & 6.06~s & Passed (100\,\%)\\
+Suite completa backend (Pest) & 184 & 807 & 19.11~s & Passed (100\,\%)\\
+Suite frontend TypeScript (Vitest) & 55 & -- & 1.22~s & Passed (100\,\%)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{tdd_green_passed.png}
+\caption{Evidencia de ejecución final (\emph{Passed}): 43~pruebas focalizadas del laboratorio y 184~pruebas en la suite completa de SIGC-CUSCO.}\label{fig:tdd_green}
+\end{figure}
