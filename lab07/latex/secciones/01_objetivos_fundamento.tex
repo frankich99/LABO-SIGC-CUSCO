@@ -1,0 +1,45 @@
+\section{Objetivos del Laboratorio}
+
+\subsection{Objetivo General}
+Planificar y ejecutar el primer sprint del proyecto \textbf{SIGC-CUSCO} aplicando el marco Scrum, definiendo el Sprint Goal, seleccionando historias del Product Backlog, descomponiendo tareas técnicas y configurando el flujo Git, en coordinación con la \textbf{Municipalidad Distrital de San Jerónimo (MDSJ)}.
+
+\subsection{Objetivos Específicos}
+\begin{enumerate}
+    \item Definir un Sprint Goal orientado a resolver problemáticas validadas con la OTI de la MDSJ.
+    \item Seleccionar y estimar historias de usuario calibrando capacidad del equipo ($N=3$).
+    \item Descomponer cada historia en subtareas técnicas (BD, Backend, Frontend, QA).
+    \item Configurar el flujo Git con ramas por integrante (\texttt{ramaFRANKI}, \texttt{ramaALDO}, \texttt{ramaCAROLAY}).
+    \item Producir evidencias de código funcional desplegado en \url{http://127.0.0.1:8000/dashboard}.
+\end{enumerate}
+
+\section{Fundamento Teórico}
+
+\textbf{Scrum} es un marco ágil que organiza el trabajo en \textbf{Sprints} (1--4 semanas), entregando incrementos potencialmente desplegables. Se sustenta en tres pilares empíricos (\textit{Transparencia, Inspección, Adaptación}) y cinco valores (\textit{Compromiso, Foco, Apertura, Respeto, Coraje}).
+
+\textbf{Sprint Planning:} Evento que define \textit{qué} se entregará (selección del Backlog), \textit{cómo} se realizará (descomposición técnica) y el \textbf{Sprint Goal} como meta unificadora.
+
+\textbf{Definition of Done (DoD):} Acuerdo de calidad que define cuándo una historia está completa:
+\begin{equation}
+\text{DoD} = \text{Código Limpio} \land \text{Pruebas Aprobadas} \land \text{Code Review} \land \text{UI Responsiva} \land \text{Merge en Git}
+\end{equation}
+
+\section{Herramientas y Stack Tecnológico}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Stack tecnológico del proyecto SIGC-CUSCO.}
+\label{tab:herramientas}
+\begin{tabularx}{\textwidth}{P{2.8cm} P{3.2cm} Y}
+\toprule
+\textbf{Categoría} & \textbf{Tecnología} & \textbf{Rol en el Proyecto} \\
+\midrule
+Gestión Ágil & Jira Software Cloud & Sprint Backlog, tablero Scrum, métricas de velocidad. \\
+Control de Versiones & Git \& GitHub & Repositorio \texttt{SIGC-CUSCO}, feature branching, trazabilidad. \\
+Backend & Laravel 11 / PHP 8.3 & MVC, Eloquent ORM, Form Requests, firma HMAC, PDF. \\
+Frontend & React 19 + TypeScript + Inertia.js & SPA híbrida, tipado estricto, Tailwind CSS institucional. \\
+Hardware IoT & Lector de Código de Barras USB & Escáner de DNI en auditorio (modo HID Keyboard wedge). \\
+Base de Datos & PostgreSQL 16 & ACID, claves foráneas, índices para asistencia masiva. \\
+\bottomrule
+\end{tabularx}
+\end{table}

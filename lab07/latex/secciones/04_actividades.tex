@@ -1,0 +1,114 @@
+\section{Actividades del Laboratorio}
+
+\subsection{Parte 1: Definición del Sprint}
+
+\textbf{Duración:} 2 semanas, 10 días laborables. Timebox estándar para equipos pequeños ($N=3$) que permite validar incrementos con la OTI--MDSJ sin acumular inventario no probado.
+
+\textbf{Ceremonias:} Sprint Planning (Día 1, 3h), Daily Scrum (diario, 15min), Sprint Review y Retrospectiva (Día 10, 2h).
+
+\begin{cajainfo}{Sprint Goal Oficial -- SC Sprint 4}
+    \centering\bfseries
+    <<Implementar el núcleo del PDP (SERVIR), control de permanencia con lector de DNI, emisión de certificados con QR criptográfico e interoperabilidad SGD, y administración de roles en SIGC-CUSCO.>>
+\end{cajainfo}
+
+\subsection{Parte 2: Selección de Historias}
+
+\textbf{Capacidad del equipo:} $3 \times 10 \times 4.8 = 144$ horas brutas $\times 0.70$ (Focus Factor) $= \textbf{100}$ horas netas. Con velocidad de 2.1 h/SP, se comprometieron \textbf{48 Story Points}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{captura_jira_sprint_backlog.png}
+    \caption{Sprint Backlog en Jira Software Cloud -- Sprint 4 (48 SP, 23 incidencias).}
+    \label{fig:jira_sprint_backlog}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Sprint Backlog: Historias seleccionadas, prioridad y asignación.}
+\label{tab:sprint_backlog}
+\begin{tabularx}{\textwidth}{P{0.9cm} Y P{2.4cm} P{1.2cm} C{0.6cm}}
+\toprule
+\textbf{Clave} & \textbf{Historia de Usuario} & \textbf{Responsable} & \textbf{Prioridad} & \textbf{SP} \\
+\midrule
+\rowcolor{jiraOrange!10}
+SC-41 & HU-14: Registrar PDP anual y programar capacitaciones & Carolay Ccama & Must Have & \textbf{5} \\
+\rowcolor{jiraOrange!10}
+SC-13 & HU-10: Gestionar usuarios y roles institucionales & Carolay Ccama & Must Have & \textbf{3} \\
+\rowcolor{jiraOrange!10}
+SC-18 & HU-13: Iniciar sesión seguro con DNI y credenciales & Carolay Ccama & Must Have & \textbf{3} \\
+\rowcolor{jiraOrange!10}
+SC-24 & HU-09: Tablero de control de ejecución del PDP & Carolay Ccama & Should Have & \textbf{5} \\
+\rowcolor{jiraOrange!10}
+SC-42 & HU-15: Gestionar servidores por unidad orgánica & Carolay Ccama & Should Have & \textbf{3} \\
+\rowcolor{jiraOrange!10}
+SC-28 & HU-07.1: Registrar institución con RUC y logo & Carolay Ccama & Could Have & \textbf{2} \\
+\midrule
+\rowcolor{jiraGreen!10}
+SC-32 & HU-03.2: Registrar permanencia con lector de DNI & Aldo Yaranga & Must Have & \textbf{5} \\
+\rowcolor{jiraGreen!10}
+SC-20 & HU-03: Pasar asistencia escaneando código QR & Aldo Yaranga & Must Have & \textbf{3} \\
+\rowcolor{jiraGreen!10}
+SC-31 & HU-03.1: Generar QR dinámico proyectable por sesión & Aldo Yaranga & Should Have & \textbf{3} \\
+\rowcolor{jiraGreen!10}
+SC-33 & HU-03.3: Evitar marcaciones duplicadas en auditorio & Aldo Yaranga & Must Have & \textbf{2} \\
+\midrule
+\rowcolor{jiraBlue!10}
+SC-35 & HU-05.2: Emitir certificado con firma digital y SGD & Franki Choquenaira & Must Have & \textbf{5} \\
+\rowcolor{jiraBlue!10}
+SC-19 & HU-01: Inscribirme a capacitación usando DNI & Franki Choquenaira & Must Have & \textbf{3} \\
+\rowcolor{jiraBlue!10}
+SC-21 & HU-04: Registrar notas y calcular aprobación oficial & Franki Choquenaira & Must Have & \textbf{3} \\
+\rowcolor{jiraBlue!10}
+SC-22 & HU-05: Generar y descargar certificado PDF con QR & Franki Choquenaira & Must Have & \textbf{3} \\
+\rowcolor{jiraBlue!10}
+SC-23 & HU-08: Verificar autenticidad de certificado con QR & Franki Choquenaira & Should Have & \textbf{2} \\
+\rowcolor{jiraBlue!10}
+SC-44 & Spike: Integrar API de RENIEC provista por MDSJ & Franki Choquenaira & Must Have & \textbf{3} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Parte 3: Descomposición en Tareas Técnicas (WBS)}
+
+Cada historia fue descompuesta en subtareas por capa arquitectónica:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{captura_distribucion_capacidad_equipo.png}
+    \caption{Distribución de carga técnica (SP) y esfuerzo por integrante.}
+    \label{fig:distribucion_capacidad}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Gestión Institucional y PDP} (Carolay Ccama): Migración para campos PDP, controlador \texttt{UserController} con permisos, vista React \path{Users/Index.tsx} con filtros de rol y modal.
+
+    \item \textbf{Control de Asistencia y Hardware} (Aldo Yaranga): Migración \path{create_attendance_records} con índice único, endpoint \path{/attendance/permanence}, componente \path{PermanenceScannerTab.tsx} con debounce y filtro antiduplicados (30s).
+
+    \item \textbf{Certificación Digital y Criptografía} (Franki Choquenaira): Servicio \path{CertificateService.php} con hash SHA-256, endpoint de cierre de acta con flag \texttt{acta\_closed}, portal de verificación y pruebas PHPUnit.
+\end{enumerate}
+
+\subsection{Parte 4: Inicio de Desarrollo (Git)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{captura_git_branching_workflow.png}
+    \caption{Estrategia de ramificación Git del proyecto SIGC-CUSCO.}
+    \label{fig:git_branching}
+\end{figure}
+
+\begin{itemize}
+    \item \texttt{main}: Rama de producción y despliegues validados con MDSJ.
+    \item \texttt{ramaFRANKI}: Certificación digital, firmas criptográficas, cierre de actas.
+    \item \texttt{ramaALDO}: Control de asistencia, escáner USB, QR de sesión.
+    \item \texttt{ramaCAROLAY}: PDP--SERVIR, gestión de servidores, usuarios y roles.
+\end{itemize}
+
+\textbf{Políticas:} Commits semánticos (\texttt{<tipo>(<módulo>): <descripción>}) y Pull Request obligatorio con aprobación del líder técnico antes de merge a \texttt{main}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{captura_jira_scrum_board.png}
+    \caption{Tablero Scrum activo en Jira con tareas asignadas al equipo.}
+    \label{fig:jira_scrum_board}
+\end{figure}

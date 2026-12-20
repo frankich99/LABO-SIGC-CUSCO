@@ -1,0 +1,106 @@
+\section{Trabajo Extra: Incremento de Software del Sprint}
+
+\subsection{Módulo 1: Dashboard PDP -- SERVIR (HU-14, HU-09)}
+\textbf{Responsable: Carolay Ccama} --- Métricas de supervisión del Plan de Desarrollo de Personas:
+
+\begin{lstlisting}[language=PHP, caption={Métricas PDP en Laravel.}]
+$pdpTotal = Course::whereNotNull('pdp_code')->count();
+$pdpCompleted = Course::whereNotNull('pdp_code')
+    ->where('status', 'concluido')->count();
+$pdpRate = $pdpTotal > 0
+    ? round(($pdpCompleted / $pdpTotal) * 100, 1) : 0.0;
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{captura_dashboard_dark.png}
+    \caption{Dashboard SIGC-MDSJ en modo oscuro con supervisión PDP 2026.}
+    \label{fig:dashboard_dark}
+\end{figure}
+
+\subsection{Módulo 2: Usuarios y Roles (HU-10) y Login DNI (HU-13)}
+\textbf{Responsable: Carolay Ccama} --- Panel de administración de cuentas y acceso seguro:
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{captura_gestion_usuarios.png}
+        \caption{Gestión de usuarios y roles institucionales.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{captura_login_mdsj.png}
+        \caption{Login seguro con DNI -- MDSJ.}
+    \end{subfigure}
+    \caption{Módulos de administración de acceso institucional SIGC-CUSCO.}
+    \label{fig:usuarios_login}
+\end{figure}
+
+\subsection{Módulo 3: Control de Permanencia con Lector DNI (HU-03.2)}
+\textbf{Responsable: Aldo Yaranga} --- Escáner óptico USB para control de entrada/salida en auditorio:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{captura_curso_permanencia_dni.png}
+    \caption{Lectura óptica de DNI para control de permanencia en auditorio.}
+    \label{fig:permanencia_dni}
+\end{figure}
+
+\begin{lstlisting}[language=PHP, caption={Registro de permanencia con antiduplicados.}]
+public function recordPermanenceAttendance(Request $request, Course $course)
+{
+    $validated = $request->validate([
+        'dni' => 'required|digits:8',
+        'session_id' => 'required|exists:course_sessions,id',
+        'scan_type' => 'required|in:entrada,salida,auto',
+    ]);
+    $enrollment = $course->enrollments()
+        ->where('dni', $validated['dni'])->firstOrFail();
+    // Antiduplicados: ventana de 30 segundos
+    $last = AttendanceRecord::where('enrollment_id', $enrollment->id)
+        ->where('session_id', $validated['session_id'])
+        ->latest('scanned_at')->first();
+    if ($last && now()->diffInSeconds($last->scanned_at) < 30) {
+        return response()->json(['success' => false], 422);
+    }
+    AttendanceRecord::create([
+        'enrollment_id' => $enrollment->id,
+        'session_id' => $validated['session_id'],
+        'scan_type' => $validated['scan_type'],
+        'scanned_at' => now(),
+    ]);
+    return response()->json(['success' => true]);
+}
+\end{lstlisting}
+
+\subsection{Módulo 4: Calificaciones y Cierre de Actas (HU-04)}
+\textbf{Responsable: Franki Choquenaira} --- Evaluación vigesimal (aprobación $\ge 11.00/20$, asistencia $\ge 75\%$):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{captura_curso_acta_notas.png}
+    \caption{Acta oficial de calificaciones vigesimales con cierre de acta.}
+    \label{fig:acta_notas}
+\end{figure}
+
+\subsection{Módulo 5: Certificación Digital con QR Criptográfico (HU-05.2, HU-08)}
+\textbf{Responsable: Franki Choquenaira} --- Portal público con firma SHA-256 y QR dinámico:
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{captura_certificados_qr.png}
+        \caption{Portal de verificación SHA-256.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{captura_modal_proyectar_qr.png}
+        \caption{Proyección de QR en aula.}
+    \end{subfigure}
+    \caption{Certificación segura y proyección de asistencia.}
+    \label{fig:certificados_qr}
+\end{figure}

@@ -1,0 +1,30 @@
+\section{Definition of Done (DoD) y Verificación}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Verificación de la Definition of Done (DoD) -- Sprint 4.}
+\label{tab:dod}
+\begin{tabularx}{\textwidth}{P{3.5cm} P{2.8cm} Y C{1cm}}
+\toprule
+\textbf{Criterio} & \textbf{Herramienta} & \textbf{Evidencia SIGC-CUSCO} & \textbf{Estado} \\
+\midrule
+Revisión de Código & GitHub Pull Request & PR aprobado por líder técnico (\texttt{ramaFRANKI} $\rightarrow$ \texttt{main}). & 100\% \\
+Pruebas Automatizadas & PHPUnit / Pest & Tests de notas, hash SHA-256 y antiduplicados. & 100\% \\
+Tipado Estático & PHPStan \& TypeScript & Sin errores de tipos en backend y frontend. & 100\% \\
+Integridad de BD & Migraciones Laravel & FK, índices compuestos y restricciones creadas. & 100\% \\
+Diseño Responsivo & Tailwind CSS & Compatible con móvil, tablet y monitor de aula. & 100\% \\
+Seguridad & Form Requests & DNI (8 dígitos), HMAC y protección CSRF. & 100\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusiones}
+
+\begin{enumerate}
+    \item El Sprint Planning transformó requerimientos institucionales difusos en un Sprint Goal concreto con 23 historias priorizadas y 48 SP comprometidos.
+    \item El cálculo de capacidad neta (100 horas, Focus Factor 70\%) evitó sobrecarga y garantizó un compromiso realista validado por el Burndown Chart.
+    \item La descomposición WBS multicapa (BD, Backend, Frontend, QA) detectó tempranamente dependencias técnicas como la estructura de datos del lector DNI USB.
+    \item La estrategia Git con ramas individuales y Conventional Commits aseguró desarrollo paralelo sin conflictos y trazabilidad de autoría.
+    \item SIGC-CUSCO cuenta con módulos operativos funcionales desplegados localmente, respondiendo a los requerimientos del PDP (SERVIR) de la MDSJ.
+\end{enumerate}
