@@ -1,0 +1,157 @@
+\section{Actividades}\label{sec:actividades}
+
+\subsection{Parte 1: Introducción al Burndown}\label{subsec:parte1}
+
+\subsubsection*{¿Qué mide el Burndown Chart?}
+El \emph{Burndown Chart} registra cuánto \textbf{trabajo queda por completar} (medido en \emph{Story Points}, SP) a medida que pasan los días hábiles del sprint, comparando la curva real del equipo ($R_d$) contra la recta ideal ($I_d$) que nace del compromiso inicial~\cite{cohn,atlassian}. En vez de sumar horas trabajadas, muestra con claridad cuánto falta para cerrar las historias pactadas cumpliendo la \emph{Definition of Done}.
+
+\subsubsection*{¿Cómo se interpreta?}
+Al revisar el gráfico en cada \emph{Daily Scrum}, nos fijamos tanto en la \textbf{distancia diaria} respecto a la línea ideal ($\Delta_d = R_d - I_d$) como en la \textbf{forma que toma la curva} durante varios días seguidos. Una caída suave cerca de la diagonal refleja un ritmo sano; en cambio, una línea plana o un salto hacia arriba avisan de inmediato que hay un bloqueo o trabajo recién agregado. En la \cref{tab:interpretacion_burndown} resumimos los seis patrones principales y en la \cref{fig:patrones_burndown} los representamos de forma comparativa.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Guía práctica para interpretar posiciones y patrones en un Burndown Chart.}\label{tab:interpretacion_burndown}
+\begin{tabularx}{\textwidth}{P{3.0cm} P{3.6cm} Y}
+\toprule
+Patrón observado & Qué se ve en el gráfico & Lectura del equipo y medida sugerida \\
+\midrule
+En ritmo & Curva real pegada a la ideal ($-2 \leq \Delta_d \leq 0$~SP) & Avance parejo y predecible. Mantener cierres pequeños y pruebas al día. \\
+Adelantado & Curva real por debajo de la ideal ($\Delta_d < -2$~SP) & El equipo cierra más rápido que lo estimado. Revisar que se cumpla el DoD y aprovechar el margen frente a imprevistos. \\
+Atrasado / Crítico & Curva real por encima de la ideal ($\Delta_d > 0$ o $\Delta_d > 0.20\,C$) & Riesgo de no llegar al cierre. Priorizar las historias centrales, destrabar impedimentos o renegociar alcance con el PO. \\
+Meseta horizontal & $R_d$ no baja durante $\geq 2$~días hábiles seguidos & Bloqueo técnico, historias muy grandes o código acumulado sin integrar. Dividir tareas y hacer commits/PR más cortos. \\
+Escalón ascendente & $R_d$ sube entre un día y otro ($\Delta A_d > 0$) & Ingreso de alcance nuevo (\emph{scope creep}) o reestimación. Anotar el motivo y compensar alcance si pone en riesgo la entrega. \\
+Caída en acantilado & Varios días planos seguidos de una baja brusca al final & Integración tardía o tablero Jira sin actualizar durante la semana. Exigir cierre y registro diario tras el Daily Scrum. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=1.06\textwidth]{fig1_patrones_burndown.png}}
+\caption{Patrones típicos al leer un Burndown Chart: avance en ritmo, adelanto, atraso, meseta por bloqueo y subida por cambio de alcance (\emph{scope creep}).}\label{fig:patrones_burndown}
+\end{figure}
+
+\subsection{Parte 2: Construcción del gráfico}\label{subsec:parte2}
+
+\subsubsection*{Ejercicio base de la guía}
+Primero probamos la construcción paso a paso usando los datos exactos de la Guía~11: \emph{Día~1 = 30~SP}, \emph{Día~2 = 25~SP} y \emph{Día~3 = 20~SP}. Con esos tres puntos verificamos una pendiente constante de quemado:
+\[
+    m = \frac{20 - 30}{3 - 1} = -5\;\text{SP/día}
+\]
+Si el equipo mantiene ese ritmo de $-5$~SP por jornada, los $20$~SP que faltan al terminar el Día~3 se completan en exactamente $20 / 5 = 4$~días más, de modo que la recta ideal llega a $0$~SP en el \textbf{Día~7} (\cref{tab:ejemplo_guia} y \cref{fig:ejemplo_guia}).
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Datos base de la Guía 11 y proyección lineal al ritmo observado ($-5$~SP/día).}\label{tab:ejemplo_guia}
+\begin{tabularx}{0.94\textwidth}{C{1.4cm} C{2.6cm} C{2.6cm} C{2.2cm} Y}
+\toprule
+Día & Puntos restantes (Real) & Línea ideal ($-5$~SP/día) & Desviación ($\Delta_d$) & Tipo de registro \\
+\midrule
+1 & 30 & 30 & 0 & Dato guía \\
+2 & 25 & 25 & 0 & Dato guía \\
+3 & 20 & 20 & 0 & Dato guía \\
+\midrule
+4 & -- & 15 & -- & Proyección ideal \\
+5 & -- & 10 & -- & Proyección ideal \\
+6 & -- & 5 & -- & Proyección ideal \\
+7 & -- & 0 & -- & Cierre proyectado \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=1.00\textwidth]{fig2_ejemplo_guia.png}}
+\caption{Burndown Chart del ejemplo de la Guía 11 (Días~1--3) con su proyección lineal al ritmo de $-5$~SP/día hasta llegar a 0~SP en el Día~7.}\label{fig:ejemplo_guia}
+\end{figure}
+
+\subsubsection*{Aplicación a SIGC-CUSCO: SC Sprint 6 (30/11--11/12/2026)}
+Una vez comprobado el ejemplo base, armamos el \emph{Burndown Chart} real de nuestro \textbf{SC Sprint~6} en \textbf{SIGC-CUSCO}, programado para $D = 10$~días hábiles entre el lunes \textbf{30/11/2026} y el viernes \textbf{11/12/2026}, tomando como \textbf{corte real verificado el lunes 07/12/2026 (Día~6 hábil)}.
+
+Siguiendo el límite de capacidad que nos propusimos en el Laboratorio~08 ($\leq 28$~SP por sprint)~\cite{lab08}, arrancamos con un compromiso inicial de $C = \mathbf{27\text{ SP}}$ repartidos en 7~historias (\texttt{SC-26}, \texttt{SC-18}, \texttt{SC-13}, \texttt{SC-34}, \texttt{SC-23}, \texttt{SC-35} y \texttt{SC-44}). Esto define una línea ideal de $-2.70$~SP/día y un umbral de alerta del 20\,\% igual a $5.4$~SP. Sin embargo, el Día~3 (02/12/2026) decidimos incorporar \texttt{SC-16} ($+5$~SP) para unificar los formularios de cursos en \path{CourseForm.vue} sin duplicar código, lo que subió el alcance total del sprint a \textbf{32~SP} en 8~historias (\cref{tab:backlog_sprint6}).
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Backlog comprometido y cambio de alcance de SC Sprint 6 (corte real al 07/12/2026).}\label{tab:backlog_sprint6}
+\begin{tabularx}{\textwidth}{P{0.95cm} P{1.15cm} Y P{2.25cm} C{1.25cm} C{1.45cm} P{2.1cm}}
+\toprule
+Clave & HU & Resumen y evidencia técnica verificada & Responsable & SP Plan/Fin & Cierre & Estado corte \\
+\midrule
+SC-26 & HU-12 & Consulta de horarios, modalidades y cruce docente (\path{/horarios}); Lab~10 TDD + \texttt{3e996df}, 14~pruebas. & Choquenaira, N. & 3 / 3 & D1 (Real) & Listo (\texttt{ramaFRANKI}) \\
+SC-18 & HU-13 & Seguridad de acceso: login DNI, 2FA TOTP, rate limit y suite Auth; Lab~10 + \texttt{3e996df}. & Ccama, C. & 3 / 3 & D1 (Real) & Listo (\texttt{ramaFRANKI}) \\
+SC-13 & HU-10 & Gestión de usuarios, RBAC y Policies SOLID (arrastrada de Sprint~5); \texttt{3e996df}. & Ccama, C. & 5 / 5 & D2 (Real) & Listo (\texttt{ramaFRANKI}) \\
+SC-34 & HU-05.1 & Regla única de evaluación académica (0--100\,\%, nota $\geq 11$ y actas); \texttt{3e996df}, 8~pruebas unit. & Choquenaira, N. & 3 / 3 & D2 (Real) & Listo (\texttt{ramaFRANKI}) \\
+SC-23 & HU-08 & Portal público de verificación con QR SVG permanente (\texttt{?sig=} sin DNI); \texttt{3e996df}. & Yaranga, A. & 3 / 3 & D2 (Real) & Listo (\texttt{ramaFRANKI}) \\
+SC-35 & HU-05.2 & Personalización de diplomas (Diplomado, Corporativo, Vanguardia + QR real); \texttt{c1d7c2a}, 7~pruebas. & Choquenaira, N. & 5 / 5 & D3 (Real) & Listo (\texttt{ramaFRANKI}) \\
+SC-44 & Spike & Resiliencia API RENIEC/PeruDevs (fallback \texttt{complete} $\to$ \texttt{simple}, timeout, LSP); diff local 02/12 sin commit. & Yaranga, A. & 5 / 5 & D8 (Proy.) & En revisión (WIP local) \\
+SC-16 & HU-06 & Unificación DRY de formularios de cursos (\path{CourseForm.vue}, $-1\,651$~LOC); cambio de alcance D3 (+5~SP). & Choquenaira, N. & 0 / 5 & D9 (Proy.) & En revisión (WIP local) \\
+\midrule
+\multicolumn{4}{r}{\textbf{Totales SC Sprint 6 (6/8 historias verificadas al corte; 2/8 en WIP local):}} & \textbf{27 / 32} & \textbf{22~SP D6} & \textbf{10~SP pend.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Aplicando las \cref{eq:linea_ideal,eq:linea_real,eq:desviacion} a cada día hábil obtuvimos la tabla diaria de los Días~0 a~10 (\cref{tab:burndown_diario}) y su gráfico correspondiente (\cref{fig:burndown_sprint6}). Para que la lectura sea transparente, separamos con claridad el tramo \textbf{real verificado en Git y pruebas (Días~0--6)} del tramo \textbf{proyectado hacia el cierre (Días~7--10)}.
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Registro diario del Burndown Chart de SC Sprint 6: corte real (Días 0--6) y proyección (Días 7--10).}\label{tab:burndown_diario}
+\begin{tabularx}{\textwidth}{C{0.6cm} C{0.95cm} C{0.65cm} C{0.7cm} C{0.7cm} C{0.7cm} C{0.75cm} C{0.95cm} C{1.5cm} Y}
+\toprule
+Día & Fecha & $\Delta A$ & $A_d$ & $T_d$ & $R_d$ & $I_d$ & $\Delta_d$ & Semáforo & Fuente y evento del día \\
+\midrule
+\multicolumn{10}{l}{\textit{Tramo real verificado (Git \texttt{ramaFRANKI}, Pest/Vitest y revisión local al 07/12/2026)}} \\
+\midrule
+0 & 30/11 & 0 & 27 & 0 & 27 & 27.0 & 0.0 & En ritmo & \textbf{Real (Planning):} compromiso inicial 27~SP ($\leq 28$~SP Lab~08). \\
+1 & 30/11 & 0 & 27 & 6 & 21 & 24.3 & $-3.3$ & Adelantado & \textbf{Real (Git/Lab 10):} cierran SC-26 (3) y SC-18 (3); 184~Pest + 55~Vitest. \\
+2 & 01/12 & 0 & 27 & 17 & 10 & 21.6 & $-11.6$ & Adelantado & \textbf{Real (\texttt{3e996df}):} refactor SOLID (136 arch.); cierran SC-13, SC-34, SC-23. \\
+3 & 02/12 & $+5$ & 32 & 22 & 10 & 18.9 & $-8.9$ & Adelantado & \textbf{Real (\texttt{c1d7c2a}):} cierra SC-35 (5); entra SC-16 (+5); 221~Pest / 71~Vitest. \\
+4 & 03/12 & 0 & 32 & 22 & 10 & 16.2 & $-6.2$ & Adelantado & \textbf{Real (Git):} sin commits; 27~archivos de SC-44/SC-16 en local (D1 meseta). \\
+5 & 04/12 & 0 & 32 & 22 & 10 & 13.5 & $-3.5$ & Adelantado & \textbf{Real (Git):} sigue meseta sin PR a \texttt{main}; margen baja de $-6.2$ a $-3.5$~SP. \\
+6 & 07/12 & 0 & 32 & 22 & 10 & 10.8 & $-0.8$ & En ritmo & \textbf{Real (Corte 07/12):} prueba puerto 8000 (0~5xx, PHPStan N7 OK); fixes DoD. \\
+\midrule
+\multicolumn{10}{l}{\textit{Tramo proyectado hacia el cierre del Sprint 6 (Días 7--10)}} \\
+\midrule
+7 & 08/12 & 0 & 32 & 22 & 10 & 8.1 & $+1.9$ & Atrasado & \textbf{Proyectado:} feriado 08/12 sin cierres; la curva real cruza la ideal. \\
+8 & 09/12 & 0 & 32 & 27 & 5 & 5.4 & $-0.4$ & En ritmo & \textbf{Proyectado:} commit y cierre de SC-44 (5~SP, resiliencia DNI + pruebas LSP). \\
+9 & 10/12 & 0 & 32 & 32 & 0 & 2.7 & $-2.7$ & Adelantado & \textbf{Proyectado:} fix \texttt{instructor\_id} en \path{CourseForm.vue}, cierre SC-16 y merge a \texttt{main}. \\
+10 & 11/12 & 0 & 32 & 32 & 0 & 0.0 & 0.0 & En ritmo & \textbf{Proyectado:} cierre de Sprint~6, CI verde, actualización Jira Board~136 y Review. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=1.06\textwidth]{fig3_burndown_sprint6.png}}
+\caption{Burndown Chart de SC Sprint 6 (SIGC-CUSCO): línea ideal ($C=27$~SP), avance real verificado hasta el corte del Día~6 (07/12/2026), meseta de integración y proyección de cierre (Días~7--10).}\label{fig:burndown_sprint6}
+\end{figure}
+
+\subsubsection*{Construcción del libro en Microsoft Excel}
+Para trabajar el gráfico de forma práctica y reutilizable, organizamos \path{excel/Burndown_SIGC_CUSCO_Sprint6.xlsx} en \textbf{5~hojas enlazadas} con \textbf{211~fórmulas activas} y \textbf{4~gráficos nativos} (\cref{tab:estructura_excel}). En la hoja principal (\texttt{Burndown Sprint 6}) automatizamos las fechas hábiles con \texttt{WORKDAY}, sumamos los puntos cerrados acumulados desde el backlog con \texttt{SUMIFS} y calculamos el estado diario con funciones \texttt{IF} anidadas sobre el umbral del 20\,\% ($5.4$~SP). Antes de cerrar la versión final, verificamos directamente en Microsoft Excel que todas las fórmulas recalculen sin errores (\texttt{\#REF!}, \texttt{\#VALUE!}, \texttt{\#DIV/0!}). La \cref{fig:excel_burndown_real} muestra la captura de la hoja principal con sus fórmulas evaluadas y los dos gráficos nativos.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Estructura de las 5 hojas del libro \texttt{Burndown\_SIGC\_CUSCO\_Sprint6.xlsx} (211 fórmulas verificadas sin errores).}\label{tab:estructura_excel}
+\begin{tabularx}{\textwidth}{C{0.75cm} P{3.1cm} P{4.6cm} Y}
+\toprule
+N.$^\circ$ & Hoja & Fórmulas y reglas principales & Tablas y gráficos nativos \\
+\midrule
+1 & \texttt{Instrucciones} & Código de colores para diferenciar entradas editables, fórmulas y vínculos entre hojas. & Datos del proyecto MDSJ/UNSAAC, pasos del Daily de 5~min y aviso de brecha DoD (\texttt{ramaFRANKI} vs. \texttt{main}). \\
+2 & \texttt{Ejemplo Guia} & 41~fórmulas: cálculo de pendiente ($-5$~SP/día), quemado acumulado y proyección Días~4--7. & Tabla del ejemplo guía (Días~1--7) y gráfico nativo~1 (Burndown base). \\
+3 & \texttt{Backlog Sprint 6} & 42~fórmulas: \texttt{SUM}, \texttt{SUMIFS}, \texttt{COUNTIF}, estado por historia y carga por integrante. & Detalle de las 8~historias (\texttt{SC-26} a \texttt{SC-16}) con evidencia en Git y pruebas. \\
+4 & \texttt{Burndown Sprint 6} & 99~fórmulas: \texttt{WORKDAY}, \texttt{SUMIFS}, \texttt{IF} para semáforo (umbral 20\,\% = 5.4~SP), $I_d$, $R_d$, $\Delta_d$ y KPIs. & Tabla Días~0--10, nota de integración a \texttt{main}, gráfico nativo~2 (Burndown) y gráfico nativo~3 (Desviación $\Delta_d$). \\
+5 & \texttt{Historico Sprints} & 29~fórmulas: porcentajes $V/C$ y $V/A_D$, \texttt{AVERAGE} real y suma de Sprint~5 en \texttt{main} (31~SP). & Comparativa Sprints~4, 5 y~6, detalle de PR~\#3 y PR~\#4, y gráfico nativo~4 (Velocidad). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=1.08\textwidth]{fig6_excel_burndown_real.png}}
+\caption{Captura de la hoja \texttt{Burndown Sprint 6} del libro \texttt{Burndown\_SIGC\_CUSCO\_Sprint6.xlsx}, mostrando las fórmulas dinámicas (\texttt{WORKDAY}, \texttt{SUMIFS}, \texttt{IF}) y los gráficos nativos de SC Sprint~6.}\label{fig:excel_burndown_real}
+\end{figure}

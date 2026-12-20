@@ -1,0 +1,45 @@
+% ==============================================================================
+% UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO
+% FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA, INFORMÁTICA Y MECÁNICA
+% ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE SISTEMAS
+% INGENIERÍA DE SOFTWARE I - SEMESTRE 2026-II
+%
+% LABORATORIO 11: BURNDOWN CHART
+% PROYECTO: SIGC-CUSCO (MUNICIPALIDAD DISTRITAL DE SAN JERÓNIMO)
+% ==============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\input{config/packages.tex}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% Portada Oficial
+\input{secciones/00_portada.tex}
+
+\newpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+
+% Índice General
+\renewcommand{\contentsname}{Índice de Contenidos}
+\tableofcontents
+\newpage
+
+\pagenumbering{arabic}
+
+% Secciones del Informe Técnico
+\input{secciones/01_objetivo_fundamento.tex}
+
+\input{secciones/02_herramientas.tex}
+
+\input{secciones/03_actividades_parte1_parte2.tex}
+
+\input{secciones/04_actividades_parte3_analisis.tex}
+
+\input{secciones/05_entregables_trabajo_extra.tex}
+
+\input{secciones/06_conclusiones_referencias.tex}
+
+\end{document}

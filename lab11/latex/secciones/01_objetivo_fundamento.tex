@@ -1,0 +1,51 @@
+\section{Objetivo}\label{sec:objetivo}
+
+\subsection{Objetivo general}
+Monitorear el avance del sprint mediante el uso de métricas ágiles como el \emph{Burndown Chart}.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+    \item Construir el \emph{Burndown Chart} del \textbf{SC Sprint~6} (del 30/11/2026 al 11/12/2026, con corte real al 07/12/2026) de nuestro proyecto \textbf{SIGC-CUSCO} en un libro de Microsoft Excel con fórmulas dinámicas y gráficos nativos, probando primero el procedimiento con el ejemplo de la guía.
+    \item Comparar día a día la línea ideal con la línea real de esfuerzo restante en \emph{Story Points} (SP) para identificar a tiempo cambios de alcance (\emph{scope creep}), días sin avances integrados y brechas frente a nuestra \emph{Definition of Done} (DoD).
+    \item Revisar cómo ha evolucionado la velocidad real del equipo en los Sprints~4, 5 y~6, definir medidas correctivas concretas antes del cierre y dejar listo un procedimiento rápido para actualizar el gráfico todos los días.
+\end{enumerate}
+
+\section{Fundamento teórico}\label{sec:fundamento}
+
+\subsection{Métricas ágiles}
+Cuando un equipo trabaja de forma iterativa con Scrum~\cite{scrumguide}, no basta con estimar tareas al inicio y esperar al final del sprint para ver qué se logró terminar. Las métricas ágiles sirven justamente para medir el avance sobre el terreno y corregir el rumbo mientras todavía hay tiempo. A diferencia del seguimiento clásico basado solo en horas invertidas, aquí importa sobre todo cuánto \textbf{trabajo funcional queda pendiente} para entregar un incremento usable. Esa carga suele medirse en \emph{Story Points} (SP), una unidad relativa que reúne complejidad técnica, volumen de trabajo e incertidumbre~\cite{cohn}.
+
+En la práctica diaria, nuestro equipo se apoya en cuatro indicadores complementarios: el esfuerzo restante al cierre de cada jornada, la diferencia frente al ritmo planificado, los cambios de alcance que aparecen durante el sprint y la velocidad alcanzada en iteraciones anteriores. Revisar estos valores juntos evita depender de percepciones subjetivas durante el \emph{Daily Scrum} o la revisión del sprint.
+
+\subsection{Burndown Chart}
+El \emph{Burndown Chart} (o gráfico de trabajo pendiente) cruza en un plano los días hábiles del sprint ($d = 0, 1, \dots, D$) en el eje horizontal y los \emph{Story Points} pendientes en el eje vertical~\cite{cohn,atlassian}. De un solo vistazo permite responder una pregunta práctica: \emph{si seguimos a este ritmo, ¿llegaremos a cerrar todo lo comprometido antes del último día?}
+
+Para llevar el gráfico con orden y sin cálculos manuales aislados, trabajamos con cuatro relaciones básicas. Sea $C$ el compromiso inicial del sprint en SP, $D$ su duración en días hábiles, $\Delta A_k$ el cambio neto de alcance registrado el día $k$, $A_d$ el alcance acumulado hasta el día $d$, $T_d$ los SP terminados bajo DoD hasta ese mismo día y $V$ la velocidad obtenida al corte o cierre:
+
+\begin{equation}\label{eq:linea_ideal}
+    I_d = C \cdot \left(1 - \frac{d}{D}\right), \qquad d \in \{0, 1, \dots, D\}
+\end{equation}
+
+\begin{equation}\label{eq:linea_real}
+    R_d = A_d - T_d, \qquad \text{donde} \quad A_d = C + \sum_{k=1}^{d} \Delta A_k
+\end{equation}
+
+\begin{equation}\label{eq:desviacion}
+    \Delta_d = R_d - I_d
+\end{equation}
+
+\begin{equation}\label{eq:tasa_cumplimiento}
+    \eta = \frac{V}{C} \times 100\,\text{\%}
+\end{equation}
+
+La \cref{eq:linea_ideal} traza una recta de referencia con pendiente constante $-C/D$~SP/día, suponiendo un desgaste parejo del compromiso inicial. La \cref{eq:linea_real} recoge lo que realmente falta por terminar tras descontar las historias cerradas y sumar o restar cualquier cambio de alcance aprobado. Con la \cref{eq:desviacion} medimos la brecha diaria: si $\Delta_d < 0$, vamos por delante de lo previsto; si $\Delta_d > 0$, arrastramos atraso. Por último, la \cref{eq:tasa_cumplimiento} expresa el cumplimiento respecto al plan inicial; cuando el alcance crece a mitad del sprint ($A_D > C$), conviene mirar también la relación $V / A_D \times 100\,\text{\%}$ para no distorsionar la lectura del cierre.
+
+\subsection{Velocidad del equipo}
+La \textbf{velocidad} ($V$) es la suma de \emph{Story Points} de las historias que cumplen por completo la \emph{Definition of Done} al terminar un sprint~\cite{cohn}. Una historia a medio hacer, o con código todavía sin integrar ni probar, no suma puntos parciales a la velocidad del periodo.
+
+Con el paso de tres a cinco sprints, el promedio de velocidad deja de ser una suposición y pasa a ser un dato real de capacidad para el \emph{Sprint Planning}. En \textbf{SIGC-CUSCO}, llevar este historial fue clave para corregir la sobrecarga con la que planificamos el Sprint~4 y ajustar el compromiso del Sprint~6 a un rango realista para los tres integrantes.
+
+\subsection{Seguimiento de progreso}
+Un \emph{Burndown Chart} solo ayuda si el equipo lo mantiene al día y comparte criterios claros para dar por cerrada cada historia. En nuestro proyecto articulamos ese seguimiento en tres prácticas cotidianas.
+
+La primera es el \textbf{Daily Scrum}, una reunión corta de máximo 15~minutos en la que revisamos qué historias se cerraron, observamos cómo cambió la curva real respecto a la ideal y coordinamos cómo destrabar bloqueos técnicos sin dejar pasar días~\cite{scrumguide}. La segunda es nuestra \textbf{Definition of Done (DoD)}, que fija cuándo se pueden descontar SP de $R_d$: en \textbf{SIGC-CUSCO} exigimos código integrado en \texttt{main} mediante \emph{Pull Request}, pruebas automatizadas en verde (Pest y Vitest), análisis estático PHPStan nivel~7 sin errores y actualización de la tarjeta en Jira. La tercera consiste en definir \textbf{alertas tempranas}: fijamos un límite de atraso del 20\,\% del compromiso inicial ($5.4$~SP para $C=27$~SP) y vigilamos cualquier meseta de dos o más días seguidos sin bajar $R_d$, de modo que podamos corregir el rumbo antes de comprometer la entrega final.

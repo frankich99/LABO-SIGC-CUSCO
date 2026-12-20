@@ -1,0 +1,27 @@
+\clearpage
+\section{Conclusiones}\label{sec:conclusiones}
+
+\begin{enumerate}
+    \item Construir el \emph{Burndown Chart} primero con el ejemplo de la guía (ritmo de $-5$~SP/día desde 30~SP hasta el Día~7) y luego con los datos reales de nuestro \textbf{SC Sprint~6} en \textbf{SIGC-CUSCO} nos permitió ver con cifras exactas dónde estamos parados: partimos con un compromiso controlado de 27~SP ($\leq 28$~SP recomendados en el Laboratorio~08), absorbimos un ajuste a 32~SP y llegamos al corte del Día~6 (07/12/2026) con 22~SP avanzados y una desviación de $\Delta_6 = -0.8$~SP (\emph{En ritmo}).
+    \item Seguir la curva día a día nos sirvió realmente como alerta temprana. Aunque en el Día~2 llegamos a tener $-11.6$~SP de ventaja gracias al commit \texttt{3e996df}, sumar \texttt{SC-16} ($+5$~SP en el Día~3) y pasar luego tres días hábiles sin commits nuevos (con 27~archivos retenidos en copia local) consumió $10.8$~SP de ese margen y nos dejó ver con anticipación el cruce puntual sobre la línea ideal en el feriado del Día~7 ($\Delta_7 = +1.9$~SP).
+    \item Cruzar el gráfico con Git, nuestra suite de pruebas y la revisión en vivo en el puerto~\texttt{8000} dejó al descubierto la diferencia entre tener código funcionando y cumplir de verdad la \emph{Definition of Done}. Aunque ya contamos con 292~pruebas en verde (221~Pest y 71~Vitest), PHPStan nivel~7 sin errores y 0~errores HTTP~5xx, todavía tenemos 0~SP fusionados en \texttt{main} desde el 18/11/2026 y dos correcciones pendientes (\texttt{instructor\_id} en \path{CourseForm.vue} y la firma HMAC individual en \path{EnrollmentController}) que debemos cerrar antes del merge.
+    \item Separar nuestros resultados reales del escenario simulado del Laboratorio~08 nos dio una referencia honesta de capacidad. Frente al desajuste del Sprint~4 en Jira (8/86~SP, 9.3\,\%) y a la simulación académica de 28/30~SP, los 31~SP integrados realmente en \texttt{main} en el Sprint~5 (PR~\#3 y PR~\#4) junto a los 22~SP avanzados al corte del Sprint~6 (32~SP proyectados) marcan un promedio reciente de 26.50~SP/sprint y respaldan planificar entre 27 y 30~SP en los próximos sprints.
+    \item Dejar el seguimiento armado sobre \path{datos_lab11.py}, el libro de Excel de 5~hojas (\path{Burndown_SIGC_CUSCO_Sprint6.xlsx}, con 211~fórmulas verificadas sin errores) y el script \path{actualizar_burndown.py} nos permite actualizar el gráfico en menos de 5~minutos tras cada \emph{Daily Scrum} y evita que el tablero, las gráficas y el informe se desincronicen.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+    \bibitem{scrumguide}
+    Schwaber, K., \& Sutherland, J. (2020). \textit{La Guía de Scrum: La guía definitiva de Scrum: Las reglas del juego}. Scrum.org. \url{https://scrumguides.org/}.
+
+    \bibitem{cohn}
+    Cohn, M. (2005). \textit{Agile Estimating and Planning}. Prentice Hall PTR.
+
+    \bibitem{atlassian}
+    Atlassian. (2026). \textit{Jira Software Cloud Documentation: Burndown Chart and Velocity Report}. \url{https://support.atlassian.com/jira-software-cloud/}.
+
+    \bibitem{lab08}
+    Equipo SIGC-CUSCO. (2026). \textit{Informe Técnico de Laboratorio 08: Gestión de Sprints y Seguimiento en Jira (SC Sprint 4 y Proyección Sprint 5)}. Escuela Profesional de Ingeniería Informática y de Sistemas, UNSAAC.
+
+    \bibitem{sigc}
+    Equipo SIGC-CUSCO. (2026). \textit{Repositorio de código fuente y suite de pruebas automatizadas del proyecto SIGC-CUSCO}. GitHub. \url{https://github.com/frankich99/SIGC-CUSCO.git}.
+\end{thebibliography}

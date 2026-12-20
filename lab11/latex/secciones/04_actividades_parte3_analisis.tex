@@ -1,0 +1,92 @@
+\subsection{Parte 3: Análisis}\label{subsec:parte3}
+
+\subsubsection*{Comparación entre la línea ideal y la línea real}
+Al contrastar $I_d$ con $R_d$ en la \cref{tab:burndown_diario} y la \cref{fig:burndown_sprint6}, el recorrido de nuestro \textbf{SC Sprint~6} muestra cuatro momentos bien marcados que explican por qué, aun estando en ritmo al Día~6, no podemos confiarnos en la recta final.
+
+Durante los \textbf{Días~1 y~2} tuvimos un arranque mucho más rápido que la pendiente ideal de $-2.70$~SP/día. El Día~1 cerramos \texttt{SC-26} (3~SP) y \texttt{SC-18} (3~SP) aprovechando los tests que veníamos construyendo con TDD en el Laboratorio~10 ($\Delta_1 = -3.3$~SP). Al día siguiente, el commit \texttt{3e996df} (una refactorización SOLID de 136~archivos) nos permitió completar \texttt{SC-13} (5~SP), \texttt{SC-34} (3~SP) y \texttt{SC-23} (3~SP). En apenas dos días cerramos 17~SP y alcanzamos nuestra mayor ventaja del sprint: \textbf{$-11.6$~SP} ($R_2 = 10$ frente a $I_2 = 21.6$).
+
+En el \textbf{Día~3 (02/12)} apareció el primer quiebre. Con el commit \texttt{c1d7c2a} terminamos \texttt{SC-35} (5~SP, personalización de diplomas) y la batería de pruebas subió a 221~casos Pest y 71~Vitest; sin embargo, ese mismo día incorporamos \texttt{SC-16} ($+5$~SP) para eliminar duplicación en \path{CourseForm.vue}. Como los 5~SP que cerramos empataron exactamente con los 5~SP recién agregados, los pendientes quedaron fijos en $R_3 = 10$~SP y el margen bajó a \textbf{$-8.9$~SP}.
+
+Entre los \textbf{Días~4 y~6 (03/12 al 07/12)} entramos en una meseta clara. Al revisar nuestras ramas en Git notamos que no hubo nuevos commits en \texttt{ramaFRANKI}: los 27~archivos de avance de \texttt{SC-44} y \texttt{SC-16} quedaron en copias locales sin integrar. Aunque la curva real no llegó a cruzar la ideal en ese tramo, mantener $R_d = 10$~SP por tres días hábiles seguidos consumió casi todo el colchón acumulado ($-8.9 \to -6.2 \to -3.5 \to \mathbf{-0.8\text{ SP}}$ al corte del 07/12/2026).
+
+Para los \textbf{Días~7 a~10} la proyección muestra el punto de alerta inmediato: el martes 08/12 (Día~7) es feriado y no habrá cierres, por lo que $R_7$ seguirá en $10$~SP mientras la línea ideal baja a $I_7 = 8.1$~SP. Ese cruce deja una desviación de \textbf{$+1.9$~SP} (estado \emph{Atrasado}, todavía lejos del umbral crítico de $+5.4$~SP). Si el Día~8 cerramos \texttt{SC-44} (5~SP) volvemos a terreno favorable ($\Delta_8 = -0.4$~SP), y al completar \texttt{SC-16} (5~SP) junto con el merge a \texttt{main} en el Día~9 ($\Delta_9 = -2.7$~SP), podremos cerrar el sprint en $0$~SP el Día~10.
+
+\subsubsection*{Detección de desviaciones y medidas correctivas}
+En la \cref{fig:desviacion_sprint6} graficamos la desviación diaria $\Delta_d = R_d - I_d$ frente a nuestra banda de alerta de $+5.4$~SP (20\,\% de $C = 27$~SP). Cruzar esa curva con el estado real del repositorio y con la prueba que hicimos levantando \textbf{SIGC-CUSCO} localmente en el puerto~\texttt{8000} nos permitió identificar \textbf{cuatro desviaciones concretas} (\cref{tab:desviaciones}), con su causa raíz y la acción acordada para resolverlas antes del cierre.
+
+\begin{figure}[H]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=1.06\textwidth]{fig4_desviacion_sprint6.png}}
+\caption{Evolución de la desviación diaria ($\Delta_d = R_d - I_d$) en SC Sprint 6 frente al límite de alerta crítica ($+5.4$~SP, equivalente al 20\,\% del compromiso inicial).}\label{fig:desviacion_sprint6}
+\end{figure}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Desviaciones detectadas en SC Sprint 6 al corte del 07/12/2026 y acciones correctivas acordadas.}\label{tab:desviaciones}
+\begin{tabularx}{\textwidth}{C{0.55cm} P{3.0cm} P{5.2cm} Y}
+\toprule
+\# & Desviación detectada & Causa raíz y evidencia verificada & Medida correctiva acordada \\
+\midrule
+1 & Cambio de alcance en curso (\emph{scope creep} $+5$~SP) & Ingreso de \texttt{SC-16} en el Día~3 (+18.5\,\% sobre $C=27$~SP) para refactorizar \path{CourseForm.vue}, elevando $A_d$ a 32~SP y frenando el descenso de $R_d$. & Aplicar regla de intercambio con el PO: cualquier ingreso nuevo exige retirar SP equivalentes o justificar holgura, con tope máximo de 15\,\%. \\
+2 & Meseta de tres días sin commits (D4--D6) & 27~archivos de \texttt{SC-44} y \texttt{SC-16} retenidos en copia local de \texttt{ramaFRANKI}, consumiendo $10.8$~SP de ventaja ($-11.6 \to -0.8$~SP). & Trabajar con commits pequeños cada jornada verificados por pruebas y limitar a 1~historia activa por integrante antes de refactorizar. \\
+3 & Brecha de DoD (\texttt{ramaFRANKI} vs. \texttt{main}) y Jira atrasado & Hay 22~SP probados en \texttt{ramaFRANKI}, pero \textbf{0~SP fusionados en \texttt{main}} desde el 18/11/2026 y tarjetas del Board~136 aún sin pasar a \emph{Done}. & Abrir y revisar el PR \texttt{ramaFRANKI} $\to$ \texttt{main} en el Día~9 tras aplicar los fixes; incluir el movimiento de Jira en el checklist del PR. \\
+4 & Dos hallazgos técnicos en la prueba local (puerto~\texttt{8000}) & Al probar el aplicativo el 07/12 detectamos dos detalles previos al merge: manejo de \texttt{instructor\_id} en \path{CourseForm.vue} y firma HMAC individual en \path{EnrollmentController}. & Corregir ambos puntos con pruebas de regresión en Pest y Vitest antes del merge del Día~9, cuidando mantener 0~errores 5xx y PHPStan N7 limpio. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Evolución de la velocidad del equipo (Sprints 4, 5 y 6)}
+Para evaluar con objetividad cuánto somos capaces de entregar en un sprint de dos semanas, reunimos en la \cref{tab:velocidad_multisprint} y la \cref{fig:velocidad_multisprint} el desempeño de los tres sprints recientes de \textbf{SIGC-CUSCO}, cuidando de no mezclar escenarios simulados con entregas reales en producción.
+
+En el \textbf{SC Sprint~4} (26/10 al 09/11/2026) nuestro registro real en Jira fue muy bajo: apenas \textbf{8/86~SP} (9.3\,\%), correspondientes solo a \texttt{SC-19}. Como ya habíamos analizado en el Laboratorio~08~\cite{lab08}, ahí cometimos tres errores juntos: planificamos muy por encima de nuestra capacidad, dejamos 39~SP duplicados al dividir historias padre sin limpiarlas y no actualizamos el tablero durante la iteración.
+
+En el \textbf{SC Sprint~5} (16/11 al 27/11/2026) conviene hacer una aclaración honesta. En el Laboratorio~08 proyectamos un escenario académico simulado de \textbf{28/30~SP} (93.3\,\% sobre compromiso; 84.8\,\% sobre 33~SP ajustados)~\cite{lab08}, que conservamos en la tabla solo como referencia histórica pero \textbf{excluimos del promedio real}. Al auditar directamente la rama \texttt{main} de GitHub comprobamos que lo integrado realmente en ese sprint fueron \textbf{31~SP} entre el 16 y el 18/11/2026 mediante los \emph{Pull Requests}~\#3 y~\#4 (\cref{tab:sprint5_real}): 13~SP del módulo de asistencia con QR y kiosco DNI (\texttt{SC-31} a \texttt{SC-33}) más 18~SP de la épica \emph{offline-first} (\texttt{SC-37} a \texttt{SC-40}), mientras que 17~SP del alcance ampliado (48~SP) pasaron al Sprint~6.
+
+Finalmente, en el \textbf{SC Sprint~6} llevamos \textbf{22~SP verificados} al corte real del Día~6 (81.5\,\% del compromiso inicial de 27~SP y 68.8\,\% de los 32~SP ajustados), con un ritmo promedio de $3.67$~SP/día y una proyección de cierre completo de \textbf{32~SP} (118.5\,\% sobre $C$ y 100.0\,\% sobre $A_{10}$).
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Evolución de la velocidad del equipo SIGC-CUSCO a lo largo de los Sprints 4, 5 y 6.}\label{tab:velocidad_multisprint}
+\begin{tabularx}{\textwidth}{P{2.8cm} C{1.65cm} C{0.9cm} C{0.9cm} C{0.9cm} C{1.1cm} P{1.85cm} Y}
+\toprule
+Sprint & Periodo & Plan & Final & Vel. & $V/C$ & Tipo de dato & Observación verificada \\
+\midrule
+SC Sprint 4 & 26/10--09/11 & 86 & 86 & 8 & 9.3\,\% & Real (Jira) & Solo SC-19 cerrada; 39~SP duplicados y tablero sin actualizar~\cite{lab08}. \\
+SC Sprint 5 (Sim. Lab~08) & 16/11--27/11 & 30 & 33 & 28 & 93.3\,\% & Simulado (Ref.) & Proyección académica del 16/11; excluida del promedio real~\cite{lab08}. \\
+SC Sprint 5 (Real \texttt{main}) & 16/11--27/11 & 30 & 48 & 31 & 103.3\,\% & Real (Git \texttt{main}) & PR~\#3 (SC-31..33, 13~SP) + PR~\#4 (SC-37..40, 18~SP); 17~SP a S6. \\
+SC Sprint 6 (Corte D6) & 30/11--07/12 & 27 & 32 & 22 & 81.5\,\% & Real (En curso) & 6/8 historias con 221~Pest y 71~Vitest; 10~SP WIP y PR pendiente. \\
+SC Sprint 6 (Proyección) & 30/11--11/12 & 27 & 32 & 32 & 118.5\,\% & Proyectado & Cierre de SC-44 (D8) y SC-16 + merge a \texttt{main} (D9) tras fixes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Desglose de las 7 historias integradas realmente en \texttt{main} durante SC Sprint 5 (31~SP totales).}\label{tab:sprint5_real}
+\begin{tabularx}{\textwidth}{P{1.05cm} P{1.15cm} Y P{2.1cm} C{0.8cm} C{1.55cm} P{2.45cm}}
+\toprule
+Clave & HU & Alcance integrado en producción (\texttt{main}) & Responsable & SP & Fecha & Evidencia Git \\
+\midrule
+SC-31 & HU-03.1 & QR dinámico con renovación cada 5~minutos por sesión & Yaranga, Aldo & 5 & 18/11/2026 & PR~\#3 (\texttt{a8d3519}) \\
+SC-32 & HU-03.2 & Kiosco DNI entrada/salida y permanencia $\geq 80$\,\% & Yaranga, Aldo & 5 & 18/11/2026 & PR~\#3 (\texttt{a8d3519}) \\
+SC-33 & HU-03.3 & Lista en vivo de sesión sin marcaciones duplicadas & Yaranga, Aldo & 3 & 18/11/2026 & PR~\#3 (\texttt{a8d3519}) \\
+SC-37 & HU-11.1 & Spike almacenamiento offline (\texttt{idb} vs. Dexie) + ADR~0001 & Yaranga, Aldo & 2 & 18/11/2026 & PR~\#4 (\texttt{29e4a04}) \\
+SC-38 & HU-11.2 & Detección offline, timeout 8~s y cola IndexedDB local & Yaranga, Aldo & 5 & 18/11/2026 & PR~\#4 (\texttt{29e4a04}) \\
+SC-39 & HU-11.3 & Sincronización por lotes ($\leq 50$) idempotente con \texttt{client\_uuid} & Yaranga, Aldo & 8 & 18/11/2026 & PR~\#4 (\texttt{29e4a04}) \\
+SC-40 & HU-11.4 & Indicador de pendientes y almacén \texttt{rejected} (IDB~v2) & Yaranga, Aldo & 3 & 18/11/2026 & PR~\#4 (\texttt{29e4a04}) \\
+\midrule
+\multicolumn{4}{r}{\textbf{Total velocidad real integrada en \texttt{main} (SC Sprint 5):}} & \textbf{31} & \multicolumn{2}{l}{\textbf{2 PRs fusionados}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Al promediar únicamente los sprints reales obtenemos \textbf{20.33~SP/sprint} si incluimos el atípico Sprint~4 (8, 31 y 22~SP al corte), y \textbf{26.50~SP/sprint} al tomar los dos sprints recientes ya estabilizados (31~SP del Sprint~5 y 22~SP al corte del Sprint~6; subiría a \textbf{31.50~SP/sprint} si cerramos los 32~SP proyectados). Con esta base real, para el Sprint~7 nos conviene planificar entre \textbf{27 y 30~SP}, evitando repetir tanto la sobrecarga del Sprint~4 como subestimaciones innecesarias.
+
+\begin{figure}[H]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=1.06\textwidth]{fig5_velocidad_multisprint.png}}
+\caption{Comparativa de compromiso inicial, alcance final y velocidad en SIGC-CUSCO (Sprint~4 real, Sprint~5 simulado y real en \texttt{main}, y Sprint~6 al corte y proyectado).}\label{fig:velocidad_multisprint}
+\end{figure}

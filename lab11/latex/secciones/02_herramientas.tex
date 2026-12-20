@@ -1,0 +1,22 @@
+\section{Herramientas}\label{sec:herramientas}
+
+En este laboratorio utilizamos las dos herramientas principales que indica la guía (\textbf{Jira Software} y \textbf{Microsoft Excel}) junto con nuestro repositorio Git, scripts de apoyo en Python y el entorno de pruebas del sistema \textbf{SIGC-CUSCO}~\cite{atlassian,sigc}. Como trabajamos con varias tablas y gráficos sobre el mismo sprint, centralizamos los datos en \path{scripts/datos_lab11.py} para evitar diferencias entre el Excel, las figuras y el informe, y comprobamos directamente en Microsoft Excel que todas las fórmulas recalculen sin errores. La \cref{tab:herramientas} detalla cada herramienta y cómo la empleamos.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Herramientas utilizadas para construir, verificar y analizar el Burndown Chart.}\label{tab:herramientas}
+\begin{tabularx}{\textwidth}{P{3.0cm} P{5.1cm} Y}
+\toprule
+Herramienta & Configuración en SIGC-CUSCO & Uso en el Laboratorio 11 \\
+\midrule
+Jira Software Cloud & Instancia \path{unsaac-team-grupois.atlassian.net}, Proyecto \texttt{SC}, Board Scrum \texttt{136} (y Kanban \texttt{137}) & Consulta de claves de historias (\texttt{SC-13} a \texttt{SC-44}), estimaciones en SP, cierre histórico del Sprint~4 y seguimiento del backlog del Sprint~6. \\
+Microsoft Excel & Libro \path{excel/Burndown_SIGC_CUSCO_Sprint6.xlsx} (5~hojas, 211~fórmulas y 4~gráficos nativos) & Cálculo automático de línea ideal, puntos restantes, desviación y semáforos; gráficos del ejemplo guía, Sprint~6 y velocidad multi-sprint. \\
+Git / GitHub & Repositorio \texttt{SIGC-CUSCO} (\path{main} y \path{ramaFRANKI}, commits \texttt{3e996df}, \texttt{c1d7c2a}, PR~\#3 y PR~\#4) & Verificación de fechas reales de cierre, recuento de los 31~SP integrados en \texttt{main} en el Sprint~5 y revisión de 27~archivos locales sin commit. \\
+Python~3 y librerías de apoyo & \texttt{xlsxwriter}, \texttt{openpyxl}, \texttt{matplotlib}, \path{datos_lab11.py} y \path{actualizar_burndown.py} & Generación ordenada del libro Excel y de las figuras analíticas, además de la actualización diaria rápida desde consola (trabajo extra). \\
+Entorno y pruebas SIGC-CUSCO & Laravel~13, 221~Pest + 71~Vitest (292~pruebas), PHPStan nivel~7 y servidor local en puerto~\texttt{8000} & Comprobación técnica al corte del 07/12/2026: 151~archivos PHP sin errores de sintaxis, 15~migraciones, 96~rutas y 0~errores HTTP~5xx. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cruzar Jira con el historial de Git y las pruebas del sistema nos resultó muy útil durante el análisis. Gracias a eso pudimos separar con honestidad qué historias ya estaban terminadas y probadas en \texttt{ramaFRANKI}, cuáles habían llegado de verdad a \texttt{main} y qué tarjetas todavía faltaba mover en el tablero de Jira.

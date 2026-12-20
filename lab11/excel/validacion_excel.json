@@ -1,0 +1,90 @@
+﻿{
+    "timestamp_utc":  "2026-12-07T19:37:25Z",
+    "archivo_excel":  "F:\\unsaac\\Ing de Software\\labo 11\\excel\\Burndown_SIGC_CUSCO_Sprint6.xlsx",
+    "imagen_exportada":  "F:\\unsaac\\Ing de Software\\labo 11\\img\\fig6_excel_burndown_real.png",
+    "imagen_dimensiones":  "PNG_SIZE=7595x6068",
+    "hojas_auditadas":  [
+                            {
+                                "hoja":  "Instrucciones",
+                                "celdas_formula":  0,
+                                "errores":  0,
+                                "graficos":  0
+                            },
+                            {
+                                "hoja":  "Ejemplo Guia",
+                                "celdas_formula":  41,
+                                "errores":  0,
+                                "graficos":  1
+                            },
+                            {
+                                "hoja":  "Backlog Sprint 6",
+                                "celdas_formula":  42,
+                                "errores":  0,
+                                "graficos":  0
+                            },
+                            {
+                                "hoja":  "Burndown Sprint 6",
+                                "celdas_formula":  99,
+                                "errores":  0,
+                                "graficos":  2
+                            },
+                            {
+                                "hoja":  "Historico Sprints",
+                                "celdas_formula":  29,
+                                "errores":  0,
+                                "graficos":  1
+                            }
+                        ],
+    "total_celdas_formula":  211,
+    "total_errores":  0,
+    "valores_clave":  {
+                          "ejemplo_guia_burn_d1_d3":  10,
+                          "ejemplo_guia_ritmo":  5,
+                          "ejemplo_guia_dias_restantes":  4,
+                          "ejemplo_guia_dia_cierre":  7,
+                          "backlog_compromiso_E10":  27,
+                          "backlog_alcance_final_F10":  32,
+                          "backlog_reales_d6_E16":  22,
+                          "backlog_proyectados_E18":  32,
+                          "backlog_cumpl_plan_E19":  0.8148,
+                          "burndown_compromiso_B6":  27,
+                          "burndown_umbral_sp_B8":  5.4,
+                          "burndown_ritmo_ideal_B9":  2.7,
+                          "burndown_d6_fecha_text":  "07/12/2026",
+                          "burndown_d6_alcance_D18":  32,
+                          "burndown_d6_terminados_E18":  22,
+                          "burndown_d6_restantes_F18":  10,
+                          "burndown_d6_ideal_G18":  10.8,
+                          "burndown_d6_desviacion_H18":  -0.8,
+                          "burndown_d6_semaforo_I18":  "En ritmo",
+                          "burndown_d7_desviacion_H19":  1.9,
+                          "burndown_d7_semaforo_I19":  "Atrasado",
+                          "burndown_d10_restantes_F22":  0,
+                          "burndown_burn_rate_G7":  3.67,
+                          "burndown_min_desv_G8":  -11.6,
+                          "burndown_max_desv_G9":  1.9,
+                          "burndown_avg_desv_J7":  -5.72,
+                          "burndown_dod_pendiente_J9":  32,
+                          "historico_s5_main_E24":  31,
+                          "historico_avg_real3_F11":  20.33,
+                          "historico_avg_real2_F12":  26.5
+                      },
+    "prueba_recalculo_dinamico":  {
+                                      "escenario_A_atrasado":  {
+                                                                   "cambio_dia3_C15":  8,
+                                                                   "alcance_d6_D18":  35,
+                                                                   "restantes_d6_F18":  13,
+                                                                   "desv_d6_H18":  2.2,
+                                                                   "semaforo_d6_I18":  "Atrasado"
+                                                               },
+                                      "escenario_B_critico":  {
+                                                                  "cambio_dia3_C15":  12,
+                                                                  "alcance_d6_D18":  39,
+                                                                  "restantes_d6_F18":  17,
+                                                                  "desv_d6_H18":  6.2,
+                                                                  "semaforo_d6_I18":  "Crítico"
+                                                              },
+                                      "estado":  "OK"
+                                  },
+    "estado_global":  "APROBADO"
+}

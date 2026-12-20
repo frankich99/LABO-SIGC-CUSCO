@@ -1,0 +1,68 @@
+\section{Entregables}\label{sec:entregables}
+
+Para responder a los dos entregables que solicita la Guía~11, preparamos tanto el libro de cálculo como este informe a partir de los mismos datos centralizados en \path{scripts/datos_lab11.py}, de modo que todas las cifras coincidan al detalle:
+
+\begin{enumerate}
+    \item \textbf{Burndown Chart (\path{excel/Burndown_SIGC_CUSCO_Sprint6.xlsx}):} libro de Microsoft Excel con 5~hojas (\texttt{Instrucciones}, \texttt{Ejemplo Guia}, \texttt{Backlog Sprint 6}, \texttt{Burndown Sprint 6} e \texttt{Historico Sprints}), \textbf{211~fórmulas activas} verificadas directamente en Microsoft Excel sin errores de recálculo, semáforo condicional de desviación y 4~gráficos nativos.
+    \item \textbf{Análisis del avance (\path{latex/main.pdf}):} este informe técnico con el marco teórico, el ejercicio base de la guía, la construcción del gráfico para \textbf{SC Sprint~6}, el análisis de desviaciones y velocidad histórica, y nuestra rutina de actualización diaria.
+\end{enumerate}
+
+Cuando levantamos \textbf{SIGC-CUSCO} localmente en el puerto~\texttt{8000} el 07/12/2026 y corrimos toda la batería de pruebas~\cite{sigc}, reunimos los indicadores de avance y calidad que se resumen en la \cref{tab:kpis_calidad}.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Indicadores de avance de SC Sprint 6 y estado técnico verificado de SIGC-CUSCO al 07/12/2026.}\label{tab:kpis_calidad}
+\begin{tabularx}{\textwidth}{P{4.4cm} P{3.6cm} Y}
+\toprule
+Indicador / dimensión & Valor verificado & Lectura operativa al corte \\
+\midrule
+Compromiso / Alcance final & 27~SP / 32~SP ($+5$~SP) & Compromiso inicial $\leq 28$~SP (Lab~08); aumento de +18.5\,\% por \texttt{SC-16}. \\
+Avance real al Día~6 (07/12) & 22~SP cerrados / 10~SP rest. & 6/8 historias listas en \texttt{ramaFRANKI} (81.5\,\% de $C$, 68.8\,\% de $A_6$). \\
+Desviación / Semáforo al corte & $\Delta_6 = -0.8$~SP (En ritmo) & Aún bajo la línea ideal ($10.8$~SP), pero con margen casi agotado por la meseta D4--D6. \\
+Ritmo observado vs. requerido & 3.67~SP/día vs. 2.50~SP/día & Supera el ideal ($2.70$~SP/día); descontando el feriado 08/12 exige 3.33~SP/día efectivos. \\
+Análisis estático backend & 151~arch. PHP / PHPStan N7 & 0~errores de sintaxis (\texttt{php -l}) y PHPStan nivel~7 sin alertas. \\
+Suite automatizada total & \textbf{292~pruebas} (100\,\% OK) & 221~Pest (30~archivos, 1\,012~aserciones) + 71~Vitest (12~archivos); $+53$ vs. Día~1. \\
+Prueba local (puerto~\texttt{8000}) & 0~errores HTTP~5xx & 15~migraciones, 96~rutas, 7~cursos y 16~inscripciones activas; 27~archivos WIP locales. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Trabajo extra: Actualización diaria del gráfico}\label{sec:trabajo_extra}
+
+Una de las lecciones que nos dejó el Sprint~4 fue que un tablero o un gráfico de seguimiento pierde sentido si solo se actualiza al final de la semana. Para convertir la actualización diaria en un hábito ligero que no quite tiempo de programación, definimos una rutina de menos de 5~minutos justo después de nuestro \emph{Daily Scrum}, apoyada por un script en Python.
+
+\subsection{Rutina diaria de 5 minutos después del Daily Scrum}
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+    \item \textbf{Chequeo técnico (1~min):} revisar los commits del día en Git, confirmar que pasen las pruebas (Pest y Vitest) y verificar que las historias a cerrar cumplan el DoD.
+    \item \textbf{Registro del día (1~min):} anotar los \emph{Story Points} terminados ($T_d$), cualquier cambio de alcance aprobado ($\Delta A_d$) y una línea breve explicando lo ocurrido en la jornada.
+    \item \textbf{Actualización automática (1~min):} ejecutar \path{scripts/actualizar_burndown.py} para actualizar el libro de Excel sin tocar fórmulas a mano y volver a generar las gráficas PNG.
+    \item \textbf{Revisión rápida de alertas (2~min):} observar el semáforo de $\Delta_d$; si la curva pasa a positivo o se acumulan dos días en meseta, acordar de inmediato cómo destrabar la historia (dividirla, hacer \emph{pair programming} o priorizar el merge).
+\end{enumerate}
+
+\subsection{Automatización por línea de comandos}
+En el \cref{lst:actualizar_burndown} se muestra cómo usamos \path{scripts/actualizar_burndown.py} desde la terminal: permite consultar el estado del libro, simular un cierre sin modificar archivos (\texttt{-{}-dry-run}) y registrar el cierre definitivo de cada historia dejando sincronizados el Excel y los gráficos.
+
+\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Comandos de actualización diaria del Burndown Chart mediante CLI.},label=lst:actualizar_burndown]
+# 1. Consultar estado actual del libro Excel (Dias 0..10 y backlog)
+python scripts/actualizar_burndown.py --mostrar
+# 2. Simular en seco (--dry-run) el cierre diario de SC-44 en el Dia 8
+python scripts/actualizar_burndown.py --dia 8 --clave SC-44 --dry-run
+# 3. Registrar cierre final de SC-16 y merge a main en el Dia 9
+python scripts/actualizar_burndown.py --dia 9 --clave SC-16 --nota "PR main"
+\end{lstlisting}
+\end{minipage}
+\vspace{2pt}
+
+\subsection{Evolución progresiva en cuatro cortes del sprint}
+Para ilustrar por qué conviene mirar el gráfico cada día y no solo al cierre, en la \cref{fig:cortes_diarios_sprint6} comparamos cuatro cortes sucesivos de \textbf{SC Sprint~6}. En el \textbf{Día~2 (01/12)} el gráfico mostraba un escenario muy holgado ($\Delta_2 = -11.6$~SP) tras el cierre de 17~SP con el commit \texttt{3e996df}. Apenas una jornada después, el \textbf{Día~3 (02/12)} dejó ver enseguida que el ingreso de \texttt{SC-16} ($+5$~SP) anuló visualmente el avance de \texttt{SC-35} (5~SP), manteniendo $R_3 = 10$~SP.
+
+Al llegar al corte real del \textbf{Día~6 (07/12)}, la foto diaria vuelve evidente la meseta de tres días sin commits y avisa que nuestro colchón se redujo a apenas $-0.8$~SP antes de tocar la línea ideal. Por último, la vista del \textbf{Día~10 (11/12)} proyecta cómo el equipo absorbe el cruce breve del feriado del Día~7 ($+1.9$~SP) y llega a $0$~SP después de corregir los hallazgos de DoD y completar el merge hacia \texttt{main}.
+
+\begin{figure}[H]
+\centering
+\makebox[\textwidth][c]{\includegraphics[width=1.06\textwidth]{fig7_cortes_diarios_sprint6.png}}
+\caption{Evolución del Burndown Chart de SC Sprint 6 en cuatro cortes diarios (Días~2, 3, 6 real y 10 proyectado), mostrando cómo la actualización diaria permite detectar desvíos a tiempo.}\label{fig:cortes_diarios_sprint6}
+\end{figure}
